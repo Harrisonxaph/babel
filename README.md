@@ -1,2 +1,30 @@
-# babel
-Ai 3
+# Babel · AI Engineering Academy
+Build 03 · Catalogue 17 · M0–M1
+
+A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
+
+![Word Laboratory](docs/1440.png)
+
+[Phone](docs/375.png) · [Tablet](docs/820.png)
+
+## Run locally
+
+Use Node 24, npm and Python 3.12. In a terminal in the project directory run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the address Vite prints. For the offline build use `npm run build` then `npx vite preview`. Serve dist at the root of an HTTPS origin or on localhost. Vercel's Vite preset works without server functions. Visit once online before trying offline. On iOS use Safari’s Share menu and Add to Home Screen. Storage may be evicted or separate between the browser and installed app. Export a backup from Settings.
+
+## First session
+
+1. Open Start Here. Change Indie to a dog’s name and expand the assignment to compare quoted and unquoted names.
+2. Step through Python. Watch text appear, then result. Predict what will be printed before you move again.
+3. Choose Length. Remove the space before the rocket and compare the count. Repair the line and try Implement with the lesson out of sight.
+4. Reopen to resume the last lesson. Review attempts in Learning Progress. No login, telemetry or cloud sync.
+
+The live preview uses browser string operations. Only the fixed examples are CPython recordings. Exercises check a specific course form, never run typed code and cannot certify independent mastery. No document uploads or models in this release.
+
+See [testing](TESTING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [progress](PROGRESS.md) and [contributor rules](AGENTS.md).

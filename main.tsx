@@ -1,0 +1,369 @@
+import { useState, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Compass,
+  FlaskConical,
+  SquareTerminal,
+  Files,
+  Orbit,
+  Trophy,
+  BookOpen,
+  ChartNoAxesColumn,
+  Settings,
+  Menu,
+  CheckCheck,
+  ArrowRight,
+  ChevronRight,
+  X,
+} from "lucide-react";
+import { Lab, Practice } from "./Lab";
+import { lessons, parse, type Progress, type Entry } from "./lessons";
+import "./style.css";
+const names = [
+  "Start Here",
+  "Language Laboratory",
+  "Python Workshop",
+  "Document Workspace",
+  "Experiment Lab",
+  "Challenges",
+  "Knowledge Library",
+  "Learning Progress",
+  "Settings",
+];
+const icons = [
+  Compass,
+  FlaskConical,
+  SquareTerminal,
+  Files,
+  Orbit,
+  Trophy,
+  BookOpen,
+  ChartNoAxesColumn,
+  Settings,
+];
+const key = "babel.v1";
+function read() {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) return parse(raw);
+  } catch {
+    return null;
+  }
+}
+const stored = read();
+const blank: Progress = { version: 1, lesson: 0, events: [] };
+function Wave() {
+  return (
+    <svg className="wave" viewBox="0 0 420 130" aria-hidden="true">
+      <defs>
+        <linearGradient id="g">
+          <stop stopColor="#9273ff" stopOpacity="0" />
+          <stop offset=".36" stopColor="#a483ff" />
+          <stop offset=".83" stopColor="#55ebff" />
+          <stop offset="1" stopColor="#55ebff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {Array.from({ length: 26 }, (_, i) => (
+        <path
+          key={i}
+          fill="none"
+          stroke="url(#g)"
+          opacity=".58"
+          d={`M0 65 Q80 ${-10 + i * 5} 155 65 T285 65 Q350 ${-43 + i * 8} 420 65`}
+        />
+      ))}
+    </svg>
+  );
+}
+function App() {
+  const [p, update] = useState(stored ?? blank),
+    [page, setPage] = useState(stored?.events.length ? 1 : 0),
+    [menu, open] = useState(false),
+    [saved, save] = useState(false),
+    [notice, tell] = useState("");
+  const i = p.lesson,
+    events = p.events;
+  useEffect(() => {
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") open(false);
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, []);
+  const done = new Set(
+    events.filter((e) => e.kind === "Guided").map((e) => e.lesson),
+  ).size;
+  useEffect(() => {
+    try {
+      if (stored === null && !notice.startsWith("Imported")) return;
+      localStorage.setItem(key, JSON.stringify(p));
+      save(true);
+    } catch {
+      save(false);
+    }
+  }, [p]);
+  function log(kind: Entry["kind"], pass = true, lesson = i) {
+    update((old) => ({
+      ...old,
+      lesson,
+      events: [...old.events, { kind, pass, time: Date.now(), lesson }],
+    }));
+  }
+  function nav(k: number, n = i) {
+    open(false);
+    setPage(k);
+    if (k === 1) log("Viewed", true, n);
+    window.scrollTo(0, 0);
+  }
+  const go = (n: number) => nav(1, n);
+  return (
+    <>
+      <div className="top" role="banner">
+        <button aria-label="Navigation" onClick={() => open(!menu)}>
+          {menu ? <X /> : <Menu />}
+        </button>
+        <b>Babel</b>
+        <ChevronRight />
+        {names[page]}
+        <small>
+          <CheckCheck />
+          {saved ? "Saved locally" : "Unsaved"}
+        </small>
+      </div>
+      {menu && (
+        <button
+          aria-label="Close navigation"
+          className="shade"
+          onClick={() => open(false)}
+        />
+      )}
+      <aside className={menu ? "open" : ""}>
+        <div className="brand">
+          <img src="/mark.svg" alt="" />
+          Babel
+        </div>
+        <div className="academy">AI Engineering Academy</div>
+        <nav>
+          <button className="dismiss" onClick={() => open(false)}>
+            Close menu
+          </button>
+          {names.map((x, k) => {
+            const Icon = icons[k],
+              planned = [3, 4].includes(k);
+            return (
+              <button
+                key={k}
+                disabled={planned}
+                aria-current={page === k ? "page" : undefined}
+                onClick={() => nav(k)}
+              >
+                <Icon />
+                {x}
+                {planned && <small>Planned</small>}
+              </button>
+            );
+          })}
+        </nav>
+        <footer>
+          <label>Word Laboratory</label>
+          <progress max={7} value={done} aria-label="Recordings completed" />
+          <p>{done} of 7 recordings completed</p>Build 03 · Catalogue 17
+        </footer>
+      </aside>
+      <main inert={menu}>
+        <div className="hero">
+          <Wave />
+          <label>MODULE 01 / NLP FOUNDATIONS</label>
+          <h1>{page <= 1 ? "Word Laboratory" : names[page]}</h1>
+        </div>
+        {page === 0 && (
+          <>
+            <h2>How does a computer read a sentence?</h2>
+            <p>
+              Natural language processing (NLP) means using computers to work
+              with human language. Even counting the letters and spaces in a
+              message is a useful first step.
+            </p>
+            <section>
+              <label>Your first experiment · 10 minutes</label>
+              <h2>Start with Indie</h2>
+              <p>
+                Give a sentence a name, then change one word and see what Python
+                would store. Play the recording to see how the sample works, one
+                line at a time.
+              </p>
+              <button className="primary" onClick={() => go(0)}>
+                Open Word Laboratory <ArrowRight />
+              </button>
+            </section>
+            <p>
+              Move at your own pace. Babel remembers your last lesson and
+              attempts on this device. Your sentences and typed answers stay out
+              of the save file.
+            </p>
+          </>
+        )}
+        {page === 1 && <Lab key={i} i={i} log={log} go={go} />}
+        {[2, 5].includes(page) && (
+          <>
+            <label>Practise a lesson</label>
+            <select
+              value={i}
+              onChange={(e) => update({ ...p, lesson: +e.target.value })}
+            >
+              {lessons.map(([x], k) => (
+                <option value={k} key={x}>
+                  {x}
+                </option>
+              ))}
+            </select>
+            <Practice
+              start={page === 2 ? 2 : 3}
+              key={i + "-" + page}
+              i={i}
+              log={log}
+            />
+            <button onClick={() => go(i)}>Review lesson</button>
+          </>
+        )}
+        {page === 6 && (
+          <>
+            <p>
+              Python is a programming language. Its built-in functions accept
+              values directly. String methods are tools attached to text. Both
+              follow exact rules and cannot tell what a sentence means.
+            </p>
+            {lessons.map((l, k) => (
+              <details key={k}>
+                <summary>{l[0]}</summary>
+                <p>
+                  {l[2]} {l[3]} {l[4]}
+                </p>
+                <button onClick={() => go(k)}>Explore</button>
+              </details>
+            ))}
+          </>
+        )}
+        {page === 7 && (
+          <>
+            <p>
+              Python practice · Attempts are evidence, not certified mastery.
+              Levels show the highest guided or checked activity. Open a skill
+              to see retries. Levels 6 and 7 require independent validation
+              outside these templates. AI engineering observations are separate.
+            </p>
+            {lessons.map(([x], k) => {
+              const items = events.filter(
+                (e) => e.lesson === k && e.kind !== "AI observation",
+              );
+              const level = Math.max(
+                0,
+                ...items
+                  .filter((e) => e.pass)
+                  .map(
+                    (e) =>
+                      ({
+                        Guided: 1,
+                        Prediction: 3,
+                        Repair: 5,
+                        Implementation: 4,
+                        Transfer: 4,
+                        Assisted: 1,
+                        Viewed: 0,
+                        "Self-report": 0,
+                        "AI observation": 0,
+                      })[e.kind],
+                  ),
+              );
+              return (
+                <details key={k}>
+                  <summary>
+                    {x} ·{" "}
+                    {
+                      [
+                        "0 Unfamiliar",
+                        "1 Recognition",
+                        "2 Understanding",
+                        "3 Prediction",
+                        "4 Application",
+                        "5 Diagnosis",
+                      ][level]
+                    }{" "}
+                    · {items.length} records
+                  </summary>
+                  {items
+                    .slice()
+                    .reverse()
+                    .map((e, j) => (
+                      <p key={j}>
+                        {new Date(e.time).toLocaleString()} · {e.kind} ·{" "}
+                        {e.pass ? "Recorded ✓" : "Try again"}
+                      </p>
+                    ))}
+                  <button onClick={() => go(k)}>Resume {x}</button>
+                </details>
+              );
+            })}
+            <h2>AI engineering</h2>
+            <p>
+              Text segmentation comparisons reported ·{" "}
+              {events.filter((e) => e.kind === "AI observation").length}
+            </p>
+            <button onClick={() => nav(8)}>Manage backup</button>
+          </>
+        )}
+        {page === 8 && (
+          <>
+            <p>
+              Progress stays in this browser. Clearing site data removes it.
+              Export a copy before switching devices. Import replaces the
+              current history.
+            </p>
+            <a
+              download="babel-progress.json"
+              href={
+                "data:application/json;charset=utf-8," +
+                encodeURIComponent(JSON.stringify(p))
+              }
+            >
+              Export progress
+            </a>
+            <label>
+              Import progress (v1 JSON)
+              <input
+                type="file"
+                accept=".json"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  e.target.value = "";
+                  try {
+                    const next = parse(await file.text());
+                    if (confirm("Replace current progress?")) {
+                      tell("Imported backup");
+                      update(next);
+                    }
+                  } catch {
+                    tell("Invalid backup. Progress unchanged.");
+                  }
+                }}
+              />
+            </label>
+            <p role="status">{notice}</p>
+            <p>
+              Use your device’s reduced motion preference to disable
+              transitions. Offline access requires one successful online load of
+              the production build.
+            </p>
+          </>
+        )}
+        {!saved && (
+          <p>Saving unavailable. Export progress in Settings before leaving.</p>
+        )}
+      </main>
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
+if (import.meta.env.PROD && "serviceWorker" in navigator)
+  navigator.serviceWorker.register("/sw.js");

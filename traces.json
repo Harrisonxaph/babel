@@ -1,0 +1,247 @@
+[
+  {
+    "steps": [
+      {
+        "line": "text = \"Indie likes tennis balls\"",
+        "values": {
+          "text": "Indie likes tennis balls"
+        },
+        "output": ""
+      },
+      {
+        "line": "result = text",
+        "values": {
+          "text": "Indie likes tennis balls",
+          "result": "Indie likes tennis balls"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Indie likes tennis balls",
+          "result": "Indie likes tennis balls"
+        },
+        "output": "Indie likes tennis balls\n"
+      }
+    ],
+    "prompt": "Hi",
+    "prediction": "Hi",
+    "answers": [
+      "result = text",
+      "result = signal"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"A 🚀\"",
+        "values": {
+          "text": "A 🚀"
+        },
+        "output": ""
+      },
+      {
+        "line": "result = len(text)",
+        "values": {
+          "text": "A 🚀",
+          "result": 3
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "A 🚀",
+          "result": 3
+        },
+        "output": "3\n"
+      }
+    ],
+    "prompt": "A B",
+    "prediction": 3,
+    "answers": [
+      "result = len(text)",
+      "result = len(signal)"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"Mars Rover\"",
+        "values": {
+          "text": "Mars Rover"
+        },
+        "output": ""
+      },
+      {
+        "line": "result = text.lower()",
+        "values": {
+          "text": "Mars Rover",
+          "result": "mars rover"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Mars Rover",
+          "result": "mars rover"
+        },
+        "output": "mars rover\n"
+      }
+    ],
+    "prompt": "Ai!",
+    "prediction": "ai!",
+    "answers": [
+      "result = text.lower()",
+      "result = signal.lower()"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"alert!\"",
+        "values": {
+          "text": "alert!"
+        },
+        "output": ""
+      },
+      {
+        "line": "result = text.upper()",
+        "values": {
+          "text": "alert!",
+          "result": "ALERT!"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "alert!",
+          "result": "ALERT!"
+        },
+        "output": "ALERT!\n"
+      }
+    ],
+    "prompt": "go!",
+    "prediction": "GO!",
+    "answers": [
+      "result = text.upper()",
+      "result = signal.upper()"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"  AI lab  \"",
+        "values": {
+          "text": "  AI lab  "
+        },
+        "output": ""
+      },
+      {
+        "line": "result = text.strip()",
+        "values": {
+          "text": "  AI lab  ",
+          "result": "AI lab"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "  AI lab  ",
+          "result": "AI lab"
+        },
+        "output": "AI lab\n"
+      }
+    ],
+    "prompt": "  a b  ",
+    "prediction": "a b",
+    "answers": [
+      "result = text.strip()",
+      "result = signal.strip()"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"dog Dog dog\"",
+        "values": {
+          "text": "dog Dog dog"
+        },
+        "output": ""
+      },
+      {
+        "line": "result = text.replace(\"dog\", \"bot\")",
+        "values": {
+          "text": "dog Dog dog",
+          "result": "bot Dog bot"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "dog Dog dog",
+          "result": "bot Dog bot"
+        },
+        "output": "bot Dog bot\n"
+      }
+    ],
+    "prompt": "Dog dog",
+    "prediction": "Dog bot",
+    "answers": [
+      "result = text.replace(\"dog\", \"bot\")",
+      "result = signal.replace(\"dog\", \"bot\")"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"Moon\"",
+        "values": {
+          "text": "Moon"
+        },
+        "output": ""
+      },
+      {
+        "line": "text.lower()",
+        "values": {
+          "text": "Moon"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(text)",
+        "values": {
+          "text": "Moon"
+        },
+        "output": "Moon\n"
+      },
+      {
+        "line": "result = text.lower()",
+        "values": {
+          "text": "Moon",
+          "result": "moon"
+        },
+        "output": "Moon\n"
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Moon",
+          "result": "moon"
+        },
+        "output": "Moon\nmoon\n"
+      }
+    ],
+    "prompt": "Sun",
+    "prediction": "sun",
+    "answers": [
+      "result = text.lower()",
+      "result = signal.lower()"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+# Teaching Python
+
+Start with three to ten lines, one new idea and an everyday motivation. Offer a small counterexample. Explain the right side of assignment first. Trace only real completed operations and label the mode. Distinguish output, return value and mutation.
+
+|Syntax|First explanation|
+|---|---|
+|Quotes and names|Quotes delimit literal characters. A bare variable looks up its value.|
+|= and ==|One equals sign assigns a value to a name. Two compare values and produce True or False. Explain != and ordering before use.|
+|() and .|Parentheses call a function with supplied inputs. A dot selects a tool on a value. Empty parentheses run it without extra inputs.|
+|Comma|Separates inputs. In replace, give the old text first and new text second.|
+|[]|Square brackets make a list or select a position. Explain zero-based indexing and boundaries before slicing.|
+|{}|Curly brackets can hold a dictionary pairing keys with values. Explain the colon between each pair’s parts.|
+|Colon and indentation|A colon after a loop, condition or function header starts a block. Indent its body four spaces to show which lines belong together.|
+|Parameters and return|Parameters are local names for inputs. A call supplies actual values. return ends the function and hands a value to the caller. print displays text and returns None.|
+
+Introduce future syntax in its own worked lesson before testing it. Explain object and method relationships before classes. Translate formulas into tiny manual calculations. Provide optional depth and a diagnosis prompt before showing a solution.

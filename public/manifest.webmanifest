@@ -1,0 +1,9 @@
+{
+  "name": "Babel Word Laboratory",
+  "short_name": "Babel",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c1020",
+  "theme_color": "#0c1020",
+  "icons": [{ "src": "/mark.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

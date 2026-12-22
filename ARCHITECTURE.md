@@ -1,0 +1,15 @@
+# Architecture
+
+React renders a single static page. Vite bundles TypeScript and local SVG icons. main.tsx owns navigation and the progress ledger. Lab.tsx separates editable experiments, immutable recording playback and constrained answer checks. lessons.ts contains teaching copy, preview operations and backup validation.
+
+## Data paths
+
+* At authoring time generate.py executes only repository-owned straight-line Python, one statement at a time, retaining locals and capturing stdout. It checks candidate assignment forms against multiple inputs. traces.json contains the resulting snapshots and accepted forms. No endpoint accepts code. A change to a script requires review and regeneration.
+* At runtime the stepper indexes snapshots after completed statements. A single cancellable timeout advances playback. Changing lessons remounts the stepper. No claim is made about interpreter internals.
+* Edits affect React state and the browser preview only. Length and character selection iterate code points. Whitespace removal includes Python’s extra control separators. Literal replacement avoids replacement-template expansion and handles empty searches. Browser Unicode versions may differ. Inputs are limited to 240 UTF-16 units and replacement fields to 24. Render text as text nodes. Selection processes one piece independently, so context may differ.
+* Store a small versioned event history in localStorage under babel.v1. Restore only supported fields after validation. Import requires confirmation. Failed writes surface a warning. One active tab is assumed. Export contains timestamps and assessment results, no source text, code or identifiers. Treat backups as personal files. Browser storage is origin-local and can be cleared or read by other scripts on the same origin. Use a dedicated origin.
+* cache.mjs fingerprints the production shell. A service worker precaches the asset list, serves matching same-origin paths and replaces old Babel caches after old clients close. No remote fonts, models, telemetry or external requests. No offline guarantee before installation or after eviction. Use localhost or HTTPS at the origin root.
+
+## Evolution
+
+Use IndexedDB transactions before adding large corpora or multi-tab writes. Put expensive parsing or optional inference in disposable workers with input limits and cancellation. Keep evidence spans tied to original documents. Do not add a backend for learner execution. Detailed runtime evaluation lives in DECISIONS.md.

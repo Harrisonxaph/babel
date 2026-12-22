@@ -1,0 +1,11 @@
+# Learning design
+
+A 10–20 minute visit covers one small change. Start Here connects human language to computation. The first example uses a dog and a sentence. Later examples use a space message, rover, security alert, job title and game text. The learner controls the pace.
+
+1. Observe the sample and read its everyday purpose. Identify the input type. Read the active line and explain the next effect in your own words.
+2. Predict a new example before revealing the answer. Step through the recording and inspect values and printed output. The recording always uses the original sample.
+3. Edit one thing. Compare the input and result, then isolate a word or code point. Describe information lost and when the method would be unsuitable.
+4. Repair an error, then close the worked example by using Python Workshop. Write the assignment from memory. Transfer the operation to a sensor message under a different name. A revealed example is assisted evidence.
+5. Review the attempt history. A mistaken prediction calls for a smaller example, then another attempt. Do not advance automatically or lock exploration.
+
+The target is an explanation plus reproducible work. A learner who predicts well but cannot write the line should practise from a blank field. M1 transfer is near transfer. Independent evaluation on unseen tasks belongs to M12.
