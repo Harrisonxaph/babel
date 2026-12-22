@@ -1,0 +1,36 @@
+{
+  "name": "babel",
+  "version": "1.0.0",
+  "description": "Babel Word Laboratory",
+  "scripts": {
+    "test": "python -m unittest && npm run build && playwright test",
+    "dev": "vite",
+    "build": "tsc && vite build && node cache.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Harrisonxaph/babel.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Harrisonxaph/babel/issues"
+  },
+  "homepage": "https://github.com/Harrisonxaph/babel#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

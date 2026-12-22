@@ -1,0 +1,18 @@
+# Competency register v1
+
+Each event contains a zero-based lesson index, evidence kind, success flag and timestamp in milliseconds since the Unix epoch. Attempts append, including retries. No raw submissions. Imports are user-editable and carry no credential value.
+
+Python skill tracks cover string literals and naming, length, lowercase, uppercase, trimming, replacement and immutability. Printing and reading assignment recur across these tracks. AI engineering currently records only a learner-reported comparison of isolated text pieces, separately from Python. Statistical and model competencies start later.
+
+|Level|Meaning and evidence policy|
+|---|---|
+|0 Unfamiliar|No checked work. Viewed records access only.|
+|1 Recognition|Guided recording reached its final line or an assisted answer matched. A proxy for exposure.|
+|2 Understanding|Reserve for an evaluated explanation. Self-report is separate.|
+|3 Prediction|An unrevealed output matched the CPython sample.|
+|4 Application|A blank implementation or near-transfer line matched a tested form.|
+|5 Diagnosis|A supplied broken line was corrected in the constrained exercise.|
+|6 Independent implementation|Requires independently tested code on unseen cases. Unavailable in M1.|
+|7 Transfer|Requires validated independent work in a new setting. Unavailable in M1.|
+
+The display takes the highest observed activity per track. This does not prove earlier levels or unaided work. Reveal flags apply to the current prompt. Template answers can be memorised. Multiple choice is unused and must remain a separate recognition signal if added. Never equate self-report or a score with independent validation.
