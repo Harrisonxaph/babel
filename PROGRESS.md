@@ -36,3 +36,11 @@ Inspected Chromium captures at [375](docs/375.png), [820](docs/820.png) and [144
 * Mobile review found an accessible name in a different order from the visible word and position. Removed the override. [Phone](docs/m3-375.png), [tablet](docs/m3-820.png) and [desktop](docs/m3-1440.png) show the third update of the manual dictionary.
 * No physical iOS device, screen reader or learner study. No hosted code execution. Next proposed gate is M4 Cleaning Laboratory.
 * npm test passed with five Python tests, TypeScript, production build and 16 Playwright project cases across Chromium and WebKit. All four M3 cases passed again after adjusting screenshot scroll position. Seven widths checked. Limited axe scans passed. Lucide client directive warnings remain.
+
+## M4 · Cleaning Laboratory
+
+* Engineering review traced parameter binding, local reassignment, return, caller assignment and printing separately in CPython 3.12. Reconstructing the missing lines restores the original scripts. Browser tests compare each rule with a Python sample, preserve the source across combinations and restore exact whitespace. Renamed the component to avoid a case-insensitive module resolution conflict.
+* Beginner review added complete two-line function practice with an indentation control, a warning about removing “not” and counterexamples for suffix stripping and unknown dictionary entries. These English rules are deliberately limited. Template matching still cannot establish independent mastery.
+* Mobile review covered the [phone](docs/m4-375.png), [tablet](docs/m4-820.png) and [desktop](docs/m4-1440.png) captures. Re-centred the active lesson on resize, arranged module buttons in two columns on smaller screens and explained line wrapping beside the stepper.
+* No physical iOS or assistive technology session. No model files or hosted execution. M5 Pattern Detective is the next proposed milestone.
+* Final npm test passed with seven Python tests, TypeScript, production build and 20 Playwright cases across Chromium and WebKit. All seven requested viewport widths passed. Limited axe scans passed. Main JavaScript was 95.79 kB gzip. Lucide client directive warnings persist.

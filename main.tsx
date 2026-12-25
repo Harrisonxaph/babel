@@ -17,7 +17,14 @@ import {
   X,
 } from "lucide-react";
 import { Lab, Practice } from "./Lab";
-import { lessons, parse, type Progress, type Entry } from "./lessons";
+import {
+  modules,
+  moduleOf,
+  lessons,
+  parse,
+  type Progress,
+  type Entry,
+} from "./lessons";
 import "./style.css";
 const names = [
   "Start Here",
@@ -81,6 +88,7 @@ function App() {
     [menu, open] = useState(false),
     [saved, save] = useState(false),
     [notice, tell] = useState("");
+  const currentModule = moduleOf(page === 0 ? 0 : p.lesson);
   const i = p.lesson,
     events = p.events;
   useEffect(() => {
@@ -181,19 +189,9 @@ function App() {
         <div className="hero">
           <Wave />
           <label>
-            MODULE{" "}
-            {i >= 13 && page !== 0 ? "03" : i >= 7 && page !== 0 ? "02" : "01"}{" "}
-            / NLP FOUNDATIONS
+            MODULE 0{modules.indexOf(currentModule) + 1} / NLP FOUNDATIONS
           </label>
-          <h1>
-            {page <= 1
-              ? page === 1 && i >= 7
-                ? i >= 13
-                  ? "Word Intelligence"
-                  : "Text Disassembly"
-                : "Word Laboratory"
-              : names[page]}
-          </h1>
+          <h1>{page <= 1 ? currentModule.title : names[page]}</h1>
         </div>
         {page === 0 && (
           <>
@@ -337,7 +335,18 @@ function App() {
               Frequency comparisons reported ·{" "}
               {
                 events.filter(
-                  (e) => e.kind === "AI observation" && e.lesson >= 13,
+                  (e) =>
+                    e.kind === "AI observation" &&
+                    e.lesson >= 13 &&
+                    e.lesson < 19,
+                ).length
+              }
+            </p>
+            <p>
+              Cleaning comparisons reported ·{" "}
+              {
+                events.filter(
+                  (e) => e.kind === "AI observation" && e.lesson >= 19,
                 ).length
               }
             </p>

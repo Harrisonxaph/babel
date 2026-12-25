@@ -14,3 +14,5 @@ Start with three to ten lines, one new idea and an everyday motivation. Offer a 
 |Parameters and return|Parameters are local names for inputs. A call supplies actual values. return ends the function and hands a value to the caller. print displays text and returns None.|
 
 Introduce future syntax in its own worked lesson before testing it. Explain object and method relationships before classes. Translate formulas into tiny manual calculations. Provide optional depth and a diagnosis prompt before showing a solution.
+
+In M4 name the caller, call inputs, local parameters and returned value separately. Explain that def creates a function and skips over its body until called. Demonstrate the difference between returning and printing. Use four spaces per level in these lessons. When a narrow display wraps a line, its single line number still identifies the whole statement.

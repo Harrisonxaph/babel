@@ -1,8 +1,10 @@
+import cleaning from "./cleaning.json" with { type: "json" };
 import recordings from "./intelligence.json" with { type: "json" };
 import traces from "./traces.json" with { type: "json" };
 import { lessons } from "./lessons";
 export type Step = {
   number: number;
+  note?: string;
   line: string;
   output: string;
   values: Record<string, unknown>;
@@ -10,11 +12,13 @@ export type Step = {
   types?: Record<string, string | undefined>;
 };
 export function recording(i: number): { steps: Step[]; lines: string[] } {
+  if (i >= 19) return cleaning[i - 19];
   if (i >= 13) return recordings[i - 13];
   const steps = traces[i].steps.map((s, k) => ({ ...s, number: k + 1 }));
   return { steps, lines: steps.map((s) => s.line) };
 }
 export function reasoning(i: number, step: Step, next?: Step) {
+  if (step.note) return step.note;
   const line = step.line.trim(),
     word = JSON.stringify(step.values.word);
   if (line.startsWith("for ")) {

@@ -60,3 +60,31 @@ class Intelligence(unittest.TestCase):
                 self.assertEqual(final(5)["ranking"], [])
             if message.startswith("stop"):
                 self.assertEqual(final(5)["ranking"], [["stop", 2], ["go", 2]])
+
+
+class CleaningLab(unittest.TestCase):
+    def test_recordings_and_exercises(self):
+        from cleaning import build_cleaning, record, RULES, script
+        data = build_cleaning()
+        self.assertEqual(data, json.loads(Path("cleaning.json").read_text()))
+        expected = ["Mars rover", "red alert", "Café", "C or C",
+                    "robot not safe", "play runn spr sing", "dog go run home"]
+        for i, lesson in enumerate(data):
+            last = lesson["steps"][-1]
+            self.assertEqual(last["output"], expected[i] + "\n")
+            self.assertEqual(last["values"]["text"], lesson["sample"])
+            self.assertEqual(record(i, "")[-1]["output"], "\n")
+            for variant in (0, 1):
+                restored = lesson["questions"][variant].replace("___", lesson["answers"][variant])
+                self.assertEqual(restored, "\n".join(script(i, RULES[i][2 if variant else 0], variant)[0]))
+
+    def test_return_scope(self):
+        from cleaning import record
+        steps = record(0, " moon ")
+        self.assertEqual([s["number"] for s in steps], [1, 3, 4, 2, 4, 5])
+        self.assertEqual(steps[2]["values"]["local value"], " moon ")
+        self.assertNotIn("result", steps[3]["values"])
+        self.assertEqual(steps[3]["values"]["returned"], "moon")
+        self.assertNotIn("local value", steps[4]["values"])
+        self.assertEqual(steps[4]["output"], "")
+        self.assertEqual(steps[5]["output"], "moon\n")

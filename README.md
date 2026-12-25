@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M3
+Build 03 · Catalogue 17 · M0–M4
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -42,3 +42,13 @@ Select **03 · Word Intelligence**. Visit the robot’s commands in order. Step 
 The command reader previews an editable prefix of your sentence. The Python stepper runs through a fixed recording and has its own position. Selecting Read all shows the preview for the whole sentence.
 
 [Phone](docs/m3-375.png) · [Tablet](docs/m3-820.png) · [Desktop](docs/m3-1440.png)
+
+## Cleaning Laboratory
+
+Open **04 · Cleaning Laboratory**. Step into a Python function, inspect its parameters, then watch the return value reach the caller. In Implement, type the function header and use New indented line to insert a newline and four spaces.
+
+In Stop words, switch on removal of “not” and compare the warning with the original. Expand Combine rules, try punctuation and whitespace changes together, then Restore original. Reset loads the lesson sample again. Edits stay in memory only.
+
+The suffix and lemma lessons demonstrate one English ending and a four-entry dictionary. They deliberately expose errors, including damage to “spring”. They cannot infer sentence meaning.
+
+[Phone](docs/m4-375.png) · [Tablet](docs/m4-820.png) · [Desktop](docs/m4-1440.png)

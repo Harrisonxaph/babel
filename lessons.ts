@@ -189,9 +189,85 @@ export const lessons = [
     "ranking = counts.most_common",
     "Give the larger count first. Use [('word', 2), ('other', 1)] with the actual words.",
   ],
+  [
+    "Functions",
+    "Make a reusable text tool",
+    "Instead of trimming every message by hand, define a function once. Call it whenever you need a clean copy.",
+    "def names the function. The indented return passes back a trimmed string. Printing alone would leave the caller with None.",
+    "Add spaces inside the message and at both ends. Which spaces does strip preserve?",
+    "Define clean with parameter value. Return the result of strip.",
+    "def clean(value):\n    print(value.strip())",
+    "Remove spaces at the edges only.",
+  ],
+  [
+    "Parameters",
+    "Give the tool another input",
+    "A parameter is a temporary name for an input. A second one lets the caller choose which separator to replace.",
+    "The first input is the text. The second supplies the separator. In the indented body, replace that separator with one space and return the copy.",
+    "Replace the underscore in red_alert. Try an input with two underscores. Each one becomes a space.",
+    "Define clean with parameters value and separator. Return a copy with that separator replaced by a single space.",
+    'def clean(value, separator):\n    return value.replace("separator", " ")',
+    "Replace the underscore with one space. Quoting the parameter name would search for the letters in separator.",
+  ],
+  [
+    "Unicode",
+    "Compare two spellings of é",
+    "A letter and its accent may be stored separately. Unicode normalisation can give equivalent spellings the same sequence of code points.",
+    'Call normalize with the form name "NFC" first and the text second. Return the resulting text. NFC keeps accents.',
+    "Each U+ label identifies one Unicode code point. The e and its accent become one é. A visual check alone would miss this change.",
+    "Return the NFC form using normalize and the function’s input.",
+    'return normalize(value, "NFC")',
+    "Enter the single composed letter é. NFC combines e with the accent.",
+  ],
+  [
+    "Punctuation",
+    "Keep meaningful symbols",
+    "Punctuation can be part of a name. A job description that mentions C++ can change meaning if you delete every plus sign.",
+    "replace returns a copy. Assign it to the local name so the next iteration starts from that copy.",
+    "Compare C++ and C. Try a robot warning with a question mark. Can you recover the question from the result alone?",
+    "Replace each current mark with an empty string and save the copy under the same input name.",
+    'value.replace(mark, "")',
+    "Remove the listed punctuation while keeping the letters.",
+  ],
+  [
+    "Stop words",
+    "Protect the word not",
+    "A stop word is a common word you choose to leave out. That choice depends on the question you want to answer.",
+    "Use not in to keep words absent from the stop list. The colon starts the block that appends a kept word.",
+    "Try removing not as well. Would you send the resulting safety message to a robot?",
+    "Test whether the current item is absent from stop.",
+    "if word in stop:",
+    "Skip the and is. Join the remaining words with one space.",
+  ],
+  [
+    "Stemming",
+    "Test a shortcut for endings",
+    "A stemmer cuts words down to help match related forms. This tiny English rule removes one final ing. It can produce fragments.",
+    "removesuffix checks the end of a string. It leaves the rest intact, even when the remaining letters make no sense.",
+    "Compare playing, running and spring without commas. Which shortened forms could mislead a search?",
+    "Assign the current item without a final ing to stem.",
+    'stem = word.replace("ing", "")',
+    "Remove the last ing once. A word with ing in the middle keeps it.",
+  ],
+  [
+    "Lemmas",
+    "Look up a base form",
+    "A lemma is a dictionary form. A small lookup can connect went to go without slicing letters. Our example knows only four forms.",
+    "Use get with the current item as both the lookup key and the fallback. Unknown words survive unchanged.",
+    "Try running shoes. Running might describe the shoes. Our four-entry table does not inspect context. Compare with the suffix rule.",
+    "Look up the current item in forms and use that same item as the fallback. Save it as lemma.",
+    'lemma = forms.get(word, "")',
+    "Look up both words. Mice becomes mouse and went becomes go.",
+  ],
 ];
-export function moduleStart(i: number) {
-  return i >= 13 ? 13 : i >= 7 ? 7 : 0;
+export const modules = [
+  { start: 0, title: "Word Laboratory" },
+  { start: 7, title: "Text Disassembly" },
+  { start: 13, title: "Word Intelligence" },
+  { start: 19, title: "Cleaning Laboratory" },
+];
+export function moduleOf(i: number) {
+  return modules.reduce((active, m) => (i >= m.start ? m : active), modules[0]);
 }
 export function preview(i: number, s: string, a = "dog", b = "bot") {
   switch (i) {

@@ -687,3 +687,48 @@ mark {
     padding: 8px;
   }
 }
+.rules button {
+  width: 100%;
+  justify-content: flex-start;
+  margin-bottom: 6px;
+}
+.change {
+  border-left: 2px solid var(--v);
+  padding-left: 12px;
+  margin: 14px 0 18px;
+}
+.change strong {
+  font-size: 14px;
+  color: var(--v);
+}
+.warning {
+  border-left: 3px solid #ffc378;
+  padding: 12px;
+  background: #302338;
+  color: #ffdfa9;
+}
+label select {
+  margin-left: 14px;
+  font-size: 16px;
+}
+.practice textarea {
+  min-height: 132px;
+  font: 16px/1.6 monospace;
+}
+@media (max-width: 620px) {
+  .modules {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+#source + button {
+  margin-top: 12px;
+}
+.codeHelp {
+  margin-bottom: 0;
+}
+@media (min-width: 621px) and (max-width: 1080px) {
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

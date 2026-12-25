@@ -81,5 +81,7 @@ def build():
 
 if __name__ == "__main__":
     from intelligence import write_intelligence
+    from cleaning import write_cleaning
+    write_cleaning()
     write_intelligence()
     Path("traces.json").write_text(json.dumps(build(), ensure_ascii=False, indent=2) + "\n")
