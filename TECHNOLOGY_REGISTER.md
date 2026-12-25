@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. Working examples through M11 include Python, scikit-learn, spaCy, Sentence Transformers, Hugging Face Transformers and PyTorch. The browser uses recorded model outputs where indicated.
+Mode refers to the learner’s device. Working examples through M12 include Python, scikit-learn, spaCy, Sentence Transformers, Hugging Face Transformers and PyTorch. The browser uses recorded model outputs where indicated.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -23,6 +23,7 @@ Mode refers to the learner’s device. Working examples through M11 include Pyth
 |PyTorch 2.8.0 · recorded CPU authoring|Runs the pretrained BERT tensors, returns attention and hidden states, and applies softmax along the vocabulary axis. A head mask enables a controlled second run.|Exposes the actual tensor shapes and numerical distribution. The browser examines recordings and recomputes the probability experiment in TypeScript.|
 |Python csv and json · recorded|DictReader reads a header and yields a dictionary for each CSV row. json.loads decodes structured text into Python lists, dictionaries and scalar values.|CSV quoting keeps commas and line breaks inside fields. JSON names fields directly and can nest records. Either format still needs checks for expected fields and size.|
 |TypeScript and IndexedDB · live|Built-in browser tools decode and parse local files. Fixed extraction rules return values and source ranges. IndexedDB stores validated document records within the browser origin.|Fixed rules are inspectable and can miss varied wording or confuse ambiguous technology names. IndexedDB supports transactions and works offline. Browser storage can be cleared or evicted.|
+|Pyodide 0.27.7 · optional live CPython 3.12.7|Runs a short course function with fixed test inputs in a dedicated Web Worker. Python parses the function, executes supported code and returns checked values or bounded errors.|Can validate different Python solutions on cases. The initial runtime costs bandwidth and memory, and the editor intentionally supports a restricted set of Python statements and methods. Recorded lessons remain available without the runtime.|
 
 Before adding a model, record exact revision, licence, compressed and installed sizes, peak memory, target hardware, supported engine, consent, offline fallback and deletion procedure.
 
@@ -45,3 +46,9 @@ Inference was run on Linux with Python 3.12 and one CPU thread. The pipeline acc
 The authoring workflow uses google/bert_uncased_L-2_H-128_A-2 at revision `30b0a37ccaaa32f332884b96992754e246e48c5f`. The licence is Apache-2.0. The safetensors weight file is 17,739,144 bytes (about 16.9 MiB). The vocabulary and configuration add about 232 kB. This is the two-layer English uncased model with two heads per layer and a hidden size of 128. PyTorch’s tested Linux CPU wheel is about 184 MB. The explicit authoring run uses Python 3.12 on CPU with one PyTorch thread. The browser bundles neither the Python runtime nor the checkpoint. [Model card and checkpoint](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2/tree/30b0a37ccaaa32f332884b96992754e246e48c5f)
 
 A short local authoring run that loaded the checkpoint and recorded the eight-token Rover landing prompt peaked at roughly 404 MiB process RSS on the tested Linux environment. This includes the Python libraries, model and output tensors.
+
+### M12 browser Python
+
+The five self-hosted files total 13,848,106 bytes (about 13.2 MiB) before HTTP content encoding. The version-pinned distribution is staged from the npm package. Pyodide is MPL-2.0 and includes CPython. Test cases use only the included standard library. Pyodide has optional package support, but the Academy exposes no installer and permits no imports in submissions. The core app has no runtime download.
+
+The Python engine starts in a module worker on browsers with WebAssembly support and can be stopped with worker termination. Cache Storage keeps the optional download separately when the learner asks. CPython's interpreter and WebAssembly heap require memory in addition to the files. Startup and offline operation are verified in Chromium and WebKit on Linux. Peak memory and startup performance on physical iPhones and installed iOS Safari are still unmeasured. [Pyodide source](https://github.com/pyodide/pyodide/tree/0.27.7) · [Pyodide licence](public/licenses/Pyodide.txt) · [CPython licence](public/licenses/CPython.txt)

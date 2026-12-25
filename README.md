@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M11
+Build 03 · Catalogue 17 · M0–M12
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -25,7 +25,7 @@ Open the address Vite prints. For the offline build use `npm run build` then `np
 3. Choose Length. Remove the space before the rocket and compare the count. Repair the line and try Implement with the lesson out of sight.
 4. Reopen to resume the last lesson. Review attempts in Learning Progress. No login, telemetry or cloud sync.
 
-The live preview uses browser string operations. Only the fixed examples are CPython recordings. Exercises check a specific course form, never run typed code and cannot certify independent mastery.
+The live lesson previews use browser operations. Their steppers replay fixed CPython recordings, and their exercises check specific Python forms. Challenges also offers a separate editor that runs supported Python in your browser.
 
 See [testing](TESTING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [progress](PROGRESS.md) and [contributor rules](AGENTS.md).
 
@@ -122,3 +122,13 @@ Saved documents stay in this browser. Export JSON to retain the original documen
 Choose **Open Python lessons** to replay four small CPython examples covering CSV, JSON, source slices and spreadsheet-safe export.
 
 [Phone](docs/m11-375.png) · [Tablet](docs/m11-820.png) · [Desktop](docs/m11-1440.png)
+
+## Independent Engineering Academy
+
+Open **Challenges → Independent exercises**. Choose **Word frequencies** or **Source evidence** and start at any stage. In Debug, run the supplied function and compare its returned value with the expected value. Implement starts with an empty editor. Transfer asks you to reuse the technique in a different setting. Checks include additional cases, such as repeated matches, Unicode and empty input.
+
+Select **Enable Python** to load about 13 MiB of CPython through Pyodide from this app's origin. Choose **Save Python for offline use** to keep a separate copy for future sessions. The regular lessons work without this download. The editor supports a defined Python subset for the course. Imports and access to the browser, files or network are unavailable to learner code.
+
+Opening a hint or worked solution marks future attempts on that exercise as assisted. Learning Progress keeps failed and successful attempts without storing source code. Settings exports version 2 progress and imports both version 1 and version 2 backups. These local records describe performance on Babel's checks.
+
+[Phone](docs/m12-375.png) · [Tablet](docs/m12-820.png) · [Desktop](docs/m12-1440.png)

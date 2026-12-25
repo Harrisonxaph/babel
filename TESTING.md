@@ -61,3 +61,11 @@ On an ordinary run, the optional BERT regeneration test skips when BABEL_TRANSFO
 ## M11 workspace verification
 
 The Python suite regenerates and checks the four document recordings and their solved practice forms. Playwright checks UTF-8 handling, CSV quoting and multiline fields, malformed inputs and limits, salary cues, missing fields, alias boundaries, exact ranges after emoji, mention counts, comparison and spreadsheet protections. The browser walkthrough installs the offline cache, exercises both downloads, edits and restores a document offline, confirms deletion and opens the Python lessons. It also verifies an offline first visit with TXT, CSV and JSON imports. The workspace runs at all seven widths and axe scans it at 375 and 1440. Set SHOTS=1 to capture the source highlight at 375, 820 and 1440.
+
+## M12 Academy verification
+
+After editing academy_tasks.json, run `python academy_fixtures.py`. The generated cases and the runner are covered by unittest. The tests reject sample-only answers and disallowed syntax, cover return types and Unicode, accept alternate valid implementations and exercise runtime bounds.
+
+Playwright starts the pinned browser interpreter in both engines, checks the faulty starter and a repair, confirms that a sample-only solution fails the additional cases, saves and restarts the worker offline, removes the optional cache and imports a version 1 backup. The suite covers hint history before and after resuming, preservation of independent evidence, worker cancellation and version 2 export without source code. The Academy is checked at all seven widths, with axe scans at 375 and 1440. SHOTS=1 captures a checked exercise at 375, 820 and 1440.
+
+Browser tests on Linux do not substitute for a WebKit memory and interaction pass on physical iPhones and iPads. For M13, measure initiation time and peak memory with and without the offline copy, and check quota eviction and tab restoration using the actual devices.

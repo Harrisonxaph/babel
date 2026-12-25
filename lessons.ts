@@ -1,3 +1,9 @@
+import {
+  emptyAcademy,
+  parseAcademy,
+  type AcademyProgress,
+} from "./academyProgress";
+
 export const lessons = [
   [
     "Strings",
@@ -775,12 +781,21 @@ export type Entry = {
   pass: boolean;
   time: number;
 };
-export type Progress = { version: 1; lesson: number; events: Entry[] };
+export type Progress = {
+  version: 2;
+  lesson: number;
+  events: Entry[];
+  academy: AcademyProgress;
+};
 const validLesson = (i: number) =>
   Number.isInteger(i) && i >= 0 && i < lessons.length;
 export function parse(raw: string): Progress {
   const p = JSON.parse(raw);
-  if (p.version !== 1 || !validLesson(p.lesson) || !Array.isArray(p.events))
+  if (
+    (p.version !== 1 && p.version !== 2) ||
+    !validLesson(p.lesson) ||
+    !Array.isArray(p.events)
+  )
     throw Error();
   const events = p.events.map(({ lesson, kind, pass, time }: Entry) => {
     if (
@@ -794,5 +809,10 @@ export function parse(raw: string): Progress {
       throw Error();
     return { lesson, kind, pass, time };
   });
-  return { version: 1, lesson: p.lesson, events };
+  return {
+    version: 2,
+    lesson: p.lesson,
+    events,
+    academy: p.version === 1 ? emptyAcademy : parseAcademy(p.academy),
+  };
 }

@@ -51,3 +51,9 @@ Start by finding the source characters for a continuation piece in “robodog”
 ## M11 session
 
 Load the fictional adverts. Predict which of the two pound amounts describes pay. Open the salary finding and recover the exact words that make it a match. Compare two adverts and explain how one skill can gain a mention without appearing in another document. Inspect the research advert where the salary is absent. In the Python lessons, predict the result of reading a quoted title, repair a dictionary key, reconstruct a source slice, then practise protecting a spreadsheet cell. Transfer the source-slice technique to a different fictional advert.
+
+## M12 session
+
+Start in Challenges with one track. Complete a dictionary update or a source slice to recall the pattern. In Debug, predict which example will fail and run the faulty function before editing. Trace one repeated word by hand or point to the excluded position. Repair the function and rerun every case.
+
+In Implement, write the function from an empty editor. Read the example first and state which value must be returned. In Transfer, use counts from a second game session or recover the latest sensor alert from a log. If an additional case fails, choose a small example that checks the same rule. Learners choose when to reveal help and can retry without erasing evidence. Review the earlier Language Laboratory trace when an operation needs a refresher.
