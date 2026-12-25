@@ -7,3 +7,5 @@
 5. Introductory design draws on read-only reference READMEs. Newton puts explanations before tests. Refinery opens with one concrete experiment and optional depth. Babel starts with a sentence and offers code playback beside the preview. No code or dependencies are shared.
 
 6. Reuse M1 recordings and append M2 lesson IDs to preserve v1 backups. Keep a shared message for direct comparisons. Record Python stdout for predictions so list quoting matches print. Use lightweight browser English segmentation for comparison. It offers language-specific boundaries without a dependency or model download. Do not equate it with grammatical analysis.
+
+7. Use whole-script CPython recording for M3. A loop cannot be replayed correctly by running isolated lines. Keep the earlier linear fixtures for compatibility. Preserve insertion order with Map and use the original order to break ties as Counter.most_common does. Keep the editable prefix controls separate from recorded line playback.

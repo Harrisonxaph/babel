@@ -1,4 +1,3 @@
-import traces from "./traces.json" with { type: "json" };
 export const lessons = [
   [
     "Strings",
@@ -130,7 +129,70 @@ export const lessons = [
     "text.split()",
     "The ! gets its own place in the list.",
   ],
+  [
+    "Loops",
+    "Visit one word at a time",
+    "A robot reads commands in order. A loop repeats the same instruction for each item, even if the same command appears twice.",
+    "for starts a loop. The name before in holds one item from the list after in. A colon starts the block. Four spaces indent the line that repeats.",
+    "Select the second go. Notice how the same word returns at a different position. Clear the sentence to skip the loop entirely.",
+    "Start a loop over the list. Use the singular form of its name for each item.",
+    "for word words:",
+    "Follow the commands in order. The last item is printed last.",
+  ],
+  [
+    "Conditions",
+    "Print only the go commands",
+    "Sometimes a robot should act only when a test passes. A condition decides whether the next indented lines run.",
+    "if asks a yes or no question. Two equals signs compare values. One equals sign assigns a value. The colon opens a block indented four more spaces.",
+    "Change go to Go. Compare exact matching with lowercase matching. Which commands disappear?",
+    "Check whether the current item equals the string go.",
+    'if word = "go":',
+    "The first item fails the test. Only the exact lowercase match prints.",
+  ],
+  [
+    "Dictionaries",
+    "Keep a tally for one word",
+    "Give a total a label, like go. A dictionary pairs each label (a key) with its current value.",
+    "Square brackets look up a key. Read its old count on the right, add one with + and store the new count on the left with =.",
+    "Add two go commands. Follow the count from zero. Try a sentence without go and inspect the starting value.",
+    "Increase the stored go count by one. Read and write the same key.",
+    'counts["go"] = 1',
+    "Only lowercase go adds one. Go does not match.",
+  ],
+  [
+    "Frequencies",
+    "Count every distinct word",
+    "The number of times a word appears is its frequency. Give every new command its own tally as you encounter it.",
+    "Use the current item as the dictionary key. Store the old count plus one. Quoting the variable name would put every item under the same literal key.",
+    "Try go go! Go. A space separates items but punctuation stays attached. Are those three different commands?",
+    "Store old plus one under the current item in the dictionary.",
+    'counts["word"] = old + 1',
+    "Repeated words share a key. Print the dictionary with curly brackets, single quotes and one space after the colon.",
+  ],
+  [
+    "Counter",
+    "Count with a Python tool",
+    "Python includes a ready-made counting tool. Compare its totals with the dictionary you built one step at a time.",
+    "Call Counter with the list in parentheses and assign the returned collection of counts. It stores each distinct item and its frequency.",
+    "Try an empty sentence. Looking up a missing key in Counter gives zero. Ordinary dictionary brackets would raise KeyError.",
+    "Create the count collection with Counter and the list. Use the name read by print.",
+    'counts = Counter("words")',
+    "The script asks for go. A missing key in Counter gives zero.",
+  ],
+  [
+    "Ranking",
+    "Sort by frequency",
+    "Which command occurs most often? Put larger counts first. When two totals tie, keep the word seen first ahead.",
+    "The dot selects most_common. Empty parentheses request every pair. The returned list holds tuples, fixed pairs written as (word, count).",
+    "Try stop go go stop. Both occur twice. Reverse the first two words and see what breaks the tie.",
+    "Assign the list of all pairs to ranking using the counting tool’s sorting method.",
+    "ranking = counts.most_common",
+    "Give the larger count first. Use [('word', 2), ('other', 1)] with the actual words.",
+  ],
 ];
+export function moduleStart(i: number) {
+  return i >= 13 ? 13 : i >= 7 ? 7 : 0;
+}
 export function preview(i: number, s: string, a = "dog", b = "bot") {
   switch (i) {
     case 1:
@@ -172,7 +234,7 @@ export type Entry = {
 };
 export type Progress = { version: 1; lesson: number; events: Entry[] };
 const validLesson = (i: number) =>
-  Number.isInteger(i) && i >= 0 && i < traces.length;
+  Number.isInteger(i) && i >= 0 && i < lessons.length;
 export function parse(raw: string): Progress {
   const p = JSON.parse(raw);
   if (p.version !== 1 || !validLesson(p.lesson) || !Array.isArray(p.events))

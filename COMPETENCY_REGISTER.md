@@ -18,3 +18,5 @@ Python skill tracks cover string literals and naming, length, lowercase, upperca
 The display takes the highest observed activity per track. This does not prove earlier levels or unaided work. Reveal flags apply to the current prompt. Template answers can be memorised. Multiple choice is unused and must remain a separate recognition signal if added. Never equate self-report or a score with independent validation.
 
 M2 appends IDs 7–12 for split and list construction, first-item indexing, negative indexing, slicing, joining and punctuation handling. The same evidence policy applies. Comparing segmentation rules records an AI observation only. A constrained assignment in Tokens is Python evidence. Existing IDs and v1 backups remain valid.
+
+M3 appends IDs 13–18 for iteration, conditional branching, dictionary updates, manual word frequencies, Counter construction and frequency sorting. Blank-line responses and renamed satellite variants remain constrained. A self-reported frequency comparison is a separate AI observation. Older v1 backups import without remapping.

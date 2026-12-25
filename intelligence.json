@@ -1,0 +1,2695 @@
+[
+  {
+    "lines": [
+      "text = \"go stop go turn stop go\"",
+      "words = text.split()",
+      "for word in words:",
+      "    print(word)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "text = \"go stop go turn stop go\"",
+        "values": {
+          "text": "go stop go turn stop go"
+        },
+        "types": {
+          "text": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 2,
+        "line": "words = text.split()",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']"
+        },
+        "output": ""
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "    print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'stop'"
+        },
+        "output": "go\n"
+      },
+      {
+        "number": 4,
+        "line": "    print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'stop'"
+        },
+        "output": "go\nstop\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\nstop\n"
+      },
+      {
+        "number": 4,
+        "line": "    print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\nstop\ngo\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "turn"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'turn'"
+        },
+        "output": "go\nstop\ngo\n"
+      },
+      {
+        "number": 4,
+        "line": "    print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "turn"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'turn'"
+        },
+        "output": "go\nstop\ngo\nturn\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'stop'"
+        },
+        "output": "go\nstop\ngo\nturn\n"
+      },
+      {
+        "number": 4,
+        "line": "    print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'stop'"
+        },
+        "output": "go\nstop\ngo\nturn\nstop\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\nstop\ngo\nturn\nstop\n"
+      },
+      {
+        "number": 4,
+        "line": "    print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\nstop\ngo\nturn\nstop\ngo\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\nstop\ngo\nturn\nstop\ngo\n"
+      }
+    ],
+    "questions": [
+      "text = \"go stop go turn stop go\"\nwords = text.split()\n___\n    print(word)",
+      "text = \"go scan go\"\nsignals = text.split()\n___\n    print(signal)"
+    ],
+    "answers": [
+      "for word in words:",
+      "for signal in signals:"
+    ],
+    "prompt": "go turn",
+    "prediction": "turn"
+  },
+  {
+    "lines": [
+      "text = \"go stop go turn stop go\"",
+      "words = text.split()",
+      "for word in words:",
+      "    if word == \"go\":",
+      "        print(word)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "text = \"go stop go turn stop go\"",
+        "values": {
+          "text": "go stop go turn stop go"
+        },
+        "types": {
+          "text": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 2,
+        "line": "words = text.split()",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']"
+        },
+        "output": ""
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "        print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'stop'"
+        },
+        "output": "go\n"
+      },
+      {
+        "number": 4,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'stop'"
+        },
+        "output": "go\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\n"
+      },
+      {
+        "number": 4,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\n"
+      },
+      {
+        "number": 5,
+        "line": "        print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\ngo\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "turn"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'turn'"
+        },
+        "output": "go\ngo\n"
+      },
+      {
+        "number": 4,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "turn"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'turn'"
+        },
+        "output": "go\ngo\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'stop'"
+        },
+        "output": "go\ngo\n"
+      },
+      {
+        "number": 4,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'stop'"
+        },
+        "output": "go\ngo\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\ngo\n"
+      },
+      {
+        "number": 4,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\ngo\n"
+      },
+      {
+        "number": 5,
+        "line": "        print(word)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\ngo\ngo\n"
+      },
+      {
+        "number": 3,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "word": "'go'"
+        },
+        "output": "go\ngo\ngo\n"
+      }
+    ],
+    "questions": [
+      "text = \"go stop go turn stop go\"\nwords = text.split()\nfor word in words:\n    ___\n        print(word)",
+      "text = \"go scan go\"\nsignals = text.split()\nfor signal in signals:\n    ___\n        print(signal)"
+    ],
+    "answers": [
+      "if word == \"go\":",
+      "if signal == \"go\":"
+    ],
+    "prompt": "stop go",
+    "prediction": "go"
+  },
+  {
+    "lines": [
+      "text = \"go stop go turn stop go\"",
+      "words = text.split()",
+      "counts = {\"go\": 0}",
+      "for word in words:",
+      "    if word == \"go\":",
+      "        counts[\"go\"] = counts[\"go\"] + 1",
+      "print(counts[\"go\"])"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "text = \"go stop go turn stop go\"",
+        "values": {
+          "text": "go stop go turn stop go"
+        },
+        "types": {
+          "text": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 2,
+        "line": "words = text.split()",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']"
+        },
+        "output": ""
+      },
+      {
+        "number": 3,
+        "line": "counts = {\"go\": 0}",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 0
+          }
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 0}"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 0
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 0}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 0
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 0}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "        counts[\"go\"] = counts[\"go\"] + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1
+          },
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1}",
+          "word": "'stop'"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1
+          },
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1}",
+          "word": "'stop'"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "        counts[\"go\"] = counts[\"go\"] + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2
+          },
+          "word": "turn"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2}",
+          "word": "'turn'"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2
+          },
+          "word": "turn"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2}",
+          "word": "'turn'"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2
+          },
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2}",
+          "word": "'stop'"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2
+          },
+          "word": "stop"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2}",
+          "word": "'stop'"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    if word == \"go\":",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "        counts[\"go\"] = counts[\"go\"] + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 3}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 3}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 7,
+        "line": "print(counts[\"go\"])",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3
+          },
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 3}",
+          "word": "'go'"
+        },
+        "output": "3\n"
+      }
+    ],
+    "questions": [
+      "text = \"go stop go turn stop go\"\nwords = text.split()\ncounts = {\"go\": 0}\nfor word in words:\n    if word == \"go\":\n        ___\nprint(counts[\"go\"])",
+      "text = \"go scan go\"\nsignals = text.split()\ntotals = {\"go\": 0}\nfor signal in signals:\n    if signal == \"go\":\n        ___\nprint(totals[\"go\"])"
+    ],
+    "answers": [
+      "counts[\"go\"] = counts[\"go\"] + 1",
+      "totals[\"go\"] = totals[\"go\"] + 1"
+    ],
+    "prompt": "go Go go",
+    "prediction": "2"
+  },
+  {
+    "lines": [
+      "text = \"go stop go turn stop go\"",
+      "words = text.split()",
+      "counts = {}",
+      "for word in words:",
+      "    old = counts.get(word, 0)",
+      "    counts[word] = old + 1",
+      "print(counts)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "text = \"go stop go turn stop go\"",
+        "values": {
+          "text": "go stop go turn stop go"
+        },
+        "types": {
+          "text": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 2,
+        "line": "words = text.split()",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']"
+        },
+        "output": ""
+      },
+      {
+        "number": 3,
+        "line": "counts = {}",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {}
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{}"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {},
+          "word": "go"
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{}",
+          "word": "'go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    old = counts.get(word, 0)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {},
+          "word": "go",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{}",
+          "word": "'go'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "    counts[word] = old + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1
+          },
+          "word": "go",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1}",
+          "word": "'go'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1
+          },
+          "word": "stop",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1}",
+          "word": "'stop'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    old = counts.get(word, 0)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1
+          },
+          "word": "stop",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1}",
+          "word": "'stop'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "    counts[word] = old + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1,
+            "stop": 1
+          },
+          "word": "stop",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1, 'stop': 1}",
+          "word": "'stop'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1,
+            "stop": 1
+          },
+          "word": "go",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1, 'stop': 1}",
+          "word": "'go'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    old = counts.get(word, 0)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 1,
+            "stop": 1
+          },
+          "word": "go",
+          "old": 1
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 1, 'stop': 1}",
+          "word": "'go'",
+          "old": "1"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "    counts[word] = old + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 1
+          },
+          "word": "go",
+          "old": 1
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 1}",
+          "word": "'go'",
+          "old": "1"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 1
+          },
+          "word": "turn",
+          "old": 1
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 1}",
+          "word": "'turn'",
+          "old": "1"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    old = counts.get(word, 0)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 1
+          },
+          "word": "turn",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 1}",
+          "word": "'turn'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "    counts[word] = old + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 1,
+            "turn": 1
+          },
+          "word": "turn",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 1, 'turn': 1}",
+          "word": "'turn'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 1,
+            "turn": 1
+          },
+          "word": "stop",
+          "old": 0
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 1, 'turn': 1}",
+          "word": "'stop'",
+          "old": "0"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    old = counts.get(word, 0)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 1,
+            "turn": 1
+          },
+          "word": "stop",
+          "old": 1
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 1, 'turn': 1}",
+          "word": "'stop'",
+          "old": "1"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "    counts[word] = old + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 2,
+            "turn": 1
+          },
+          "word": "stop",
+          "old": 1
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 2, 'turn': 1}",
+          "word": "'stop'",
+          "old": "1"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 2,
+            "turn": 1
+          },
+          "word": "go",
+          "old": 1
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 2, 'turn': 1}",
+          "word": "'go'",
+          "old": "1"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "    old = counts.get(word, 0)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 2,
+            "stop": 2,
+            "turn": 1
+          },
+          "word": "go",
+          "old": 2
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 2, 'stop': 2, 'turn': 1}",
+          "word": "'go'",
+          "old": "2"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "    counts[word] = old + 1",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3,
+            "stop": 2,
+            "turn": 1
+          },
+          "word": "go",
+          "old": 2
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 3, 'stop': 2, 'turn': 1}",
+          "word": "'go'",
+          "old": "2"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "for word in words:",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3,
+            "stop": 2,
+            "turn": 1
+          },
+          "word": "go",
+          "old": 2
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 3, 'stop': 2, 'turn': 1}",
+          "word": "'go'",
+          "old": "2"
+        },
+        "output": ""
+      },
+      {
+        "number": 7,
+        "line": "print(counts)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3,
+            "stop": 2,
+            "turn": 1
+          },
+          "word": "go",
+          "old": 2
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "dict",
+          "word": "str",
+          "old": "int"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "{'go': 3, 'stop': 2, 'turn': 1}",
+          "word": "'go'",
+          "old": "2"
+        },
+        "output": "{'go': 3, 'stop': 2, 'turn': 1}\n"
+      }
+    ],
+    "questions": [
+      "text = \"go stop go turn stop go\"\nwords = text.split()\ncounts = {}\nfor word in words:\n    old = counts.get(word, 0)\n    ___\nprint(counts)",
+      "text = \"go scan go\"\nsignals = text.split()\ntotals = {}\nfor signal in signals:\n    old = totals.get(signal, 0)\n    ___\nprint(totals)"
+    ],
+    "answers": [
+      "counts[word] = old + 1",
+      "totals[signal] = old + 1"
+    ],
+    "prompt": "go go",
+    "prediction": "{'go': 2}"
+  },
+  {
+    "lines": [
+      "text = \"go stop go turn stop go\"",
+      "words = text.split()",
+      "from collections import Counter",
+      "counts = Counter(words)",
+      "print(counts[\"go\"])"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "text = \"go stop go turn stop go\"",
+        "values": {
+          "text": "go stop go turn stop go"
+        },
+        "types": {
+          "text": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 2,
+        "line": "words = text.split()",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']"
+        },
+        "output": ""
+      },
+      {
+        "number": 3,
+        "line": "from collections import Counter",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "counts = Counter(words)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3,
+            "stop": 2,
+            "turn": 1
+          }
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "Counter"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "Counter({'go': 3, 'stop': 2, 'turn': 1})"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "print(counts[\"go\"])",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3,
+            "stop": 2,
+            "turn": 1
+          }
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "Counter"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "Counter({'go': 3, 'stop': 2, 'turn': 1})"
+        },
+        "output": "3\n"
+      }
+    ],
+    "questions": [
+      "text = \"go stop go turn stop go\"\nwords = text.split()\nfrom collections import Counter\n___\nprint(counts[\"go\"])",
+      "text = \"go scan go\"\nsignals = text.split()\nfrom collections import Counter\n___\nprint(totals[\"go\"])"
+    ],
+    "answers": [
+      "counts = Counter(words)",
+      "totals = Counter(signals)"
+    ],
+    "prompt": "turn turn",
+    "prediction": "0"
+  },
+  {
+    "lines": [
+      "text = \"go stop go turn stop go\"",
+      "words = text.split()",
+      "from collections import Counter",
+      "counts = Counter(words)",
+      "ranking = counts.most_common()",
+      "print(ranking)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "text = \"go stop go turn stop go\"",
+        "values": {
+          "text": "go stop go turn stop go"
+        },
+        "types": {
+          "text": "str"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'"
+        },
+        "output": ""
+      },
+      {
+        "number": 2,
+        "line": "words = text.split()",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']"
+        },
+        "output": ""
+      },
+      {
+        "number": 3,
+        "line": "from collections import Counter",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']"
+        },
+        "output": ""
+      },
+      {
+        "number": 4,
+        "line": "counts = Counter(words)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3,
+            "stop": 2,
+            "turn": 1
+          }
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "Counter"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "Counter({'go': 3, 'stop': 2, 'turn': 1})"
+        },
+        "output": ""
+      },
+      {
+        "number": 5,
+        "line": "ranking = counts.most_common()",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3,
+            "stop": 2,
+            "turn": 1
+          },
+          "ranking": [
+            [
+              "go",
+              3
+            ],
+            [
+              "stop",
+              2
+            ],
+            [
+              "turn",
+              1
+            ]
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "Counter",
+          "ranking": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "Counter({'go': 3, 'stop': 2, 'turn': 1})",
+          "ranking": "[('go', 3), ('stop', 2), ('turn', 1)]"
+        },
+        "output": ""
+      },
+      {
+        "number": 6,
+        "line": "print(ranking)",
+        "values": {
+          "text": "go stop go turn stop go",
+          "words": [
+            "go",
+            "stop",
+            "go",
+            "turn",
+            "stop",
+            "go"
+          ],
+          "counts": {
+            "go": 3,
+            "stop": 2,
+            "turn": 1
+          },
+          "ranking": [
+            [
+              "go",
+              3
+            ],
+            [
+              "stop",
+              2
+            ],
+            [
+              "turn",
+              1
+            ]
+          ]
+        },
+        "types": {
+          "text": "str",
+          "words": "list",
+          "counts": "Counter",
+          "ranking": "list"
+        },
+        "display": {
+          "text": "'go stop go turn stop go'",
+          "words": "['go', 'stop', 'go', 'turn', 'stop', 'go']",
+          "counts": "Counter({'go': 3, 'stop': 2, 'turn': 1})",
+          "ranking": "[('go', 3), ('stop', 2), ('turn', 1)]"
+        },
+        "output": "[('go', 3), ('stop', 2), ('turn', 1)]\n"
+      }
+    ],
+    "questions": [
+      "text = \"go stop go turn stop go\"\nwords = text.split()\nfrom collections import Counter\ncounts = Counter(words)\n___\nprint(ranking)",
+      "text = \"go scan go\"\nsignals = text.split()\nfrom collections import Counter\ntotals = Counter(signals)\n___\nprint(ranking)"
+    ],
+    "answers": [
+      "ranking = counts.most_common()",
+      "ranking = totals.most_common()"
+    ],
+    "prompt": "go turn turn",
+    "prediction": "[('turn', 2), ('go', 1)]"
+  }
+]

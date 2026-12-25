@@ -13,3 +13,7 @@ The target is an explanation plus reproducible work. A learner who predicts well
 ## M2 session
 
 Select the second occurrence of a repeated word. Explain its position in the source and in the split list. Predict which action keeps it. Compare selecting from either end with slicing a range. Try an empty source and explain the error. Rejoin with a different separator and identify which spacing you cannot recover. Decide whether punctuation belongs inside tokens for a fictional robot command.
+
+## M3 session
+
+Read the robot commands aloud. Predict which word comes next and why Python returns to the header. Compare a failed condition with a successful one. Follow one key through a second encounter, then replace the manual loop with Counter. Explain why an uppercase or punctuated command can change a ranking. Repair an update, implement the line from memory and transfer it to a satellite signal list.

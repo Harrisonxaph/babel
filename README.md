@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M2
+Build 03 · Catalogue 17 · M0–M3
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -34,3 +34,11 @@ See [testing](TESTING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md
 Open Language Laboratory and choose **02 · Text Disassembly**. Select a word, then try First, Last, Slice and Join with the same sentence. In Tokens, compare three ways to break a message into pieces. Edits persist between these six lessons until you leave the module or reset.
 
 [Phone](docs/m2-375.png) · [Tablet](docs/m2-820.png) · [Desktop](docs/m2-1440.png)
+
+## Word Intelligence
+
+Select **03 · Word Intelligence**. Visit the robot’s commands in order. Step through Loops to see Python return to the same line, then use Conditions to skip commands. Build up a dictionary, compare it with Python’s Counter and inspect the order when two commands tie.
+
+The command reader previews an editable prefix of your sentence. The Python stepper runs through a fixed recording and has its own position. Selecting Read all shows the preview for the whole sentence.
+
+[Phone](docs/m3-375.png) · [Tablet](docs/m3-820.png) · [Desktop](docs/m3-1440.png)

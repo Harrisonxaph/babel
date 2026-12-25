@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. The first four entries have working examples through M2. Planned entries are a guide to future choices, with no model files or inference in this build.
+Mode refers to the learner’s device. The first five entries have working examples through M3. Planned entries are a guide to future choices, with no model files or inference in this build.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -8,7 +8,7 @@ Mode refers to the learner’s device. The first four entries have working examp
 |Python str · recorded|Built-in text tools. lower and upper change case, strip removes outer whitespace, replace swaps literal matches. Strings go in and string values come back.|Faster to express than manual character handling. Cannot understand meaning. M2 adds split from string to list and join from strings to string.|
 |JavaScript · live|Browser operations transform edited strings into a number or string immediately.|No Python download. Unicode versions may differ. Fixed previews only.|
 |Intl.Segmenter · live when supported|The browser uses English word boundaries to turn a string into segments. The comparison hides whitespace.|Separates more punctuation than the explicit ! rule. Can divide names and varies by locale and browser. No trained model runs.|
-|collections.Counter · planned|Standard-library counter turns items into a mapping from item to count.|Replaces a manual counting loop. Depends on token quality.|
+|collections.Counter · recorded|Standard-library counter turns items into a mapping from item to count.|Replaces a manual counting loop. most_common returns ranked pairs with first-seen ties. Counts depend on token quality and ignore meaning.|
 |re · planned|Python regular expressions turn a pattern and text into matches with positions.|More flexible than literal replacement. Ambiguity and expensive patterns need care.|
 |Pandas · planned|Table library turns records into DataFrames and text columns into derived columns.|Convenient over row loops. Memory and missing values need explicit handling.|
 |NumPy · planned|Numerical arrays turn sequences into vectors and array arithmetic into scores.|More compact than nested loops. Requires compatible shapes and numeric precision.|

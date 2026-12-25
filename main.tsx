@@ -181,12 +181,16 @@ function App() {
         <div className="hero">
           <Wave />
           <label>
-            MODULE {i >= 7 && page !== 0 ? "02" : "01"} / NLP FOUNDATIONS
+            MODULE{" "}
+            {i >= 13 && page !== 0 ? "03" : i >= 7 && page !== 0 ? "02" : "01"}{" "}
+            / NLP FOUNDATIONS
           </label>
           <h1>
             {page <= 1
               ? page === 1 && i >= 7
-                ? "Text Disassembly"
+                ? i >= 13
+                  ? "Word Intelligence"
+                  : "Text Disassembly"
                 : "Word Laboratory"
               : names[page]}
           </h1>
@@ -323,7 +327,19 @@ function App() {
             <h2>AI engineering</h2>
             <p>
               Text segmentation comparisons reported ·{" "}
-              {events.filter((e) => e.kind === "AI observation").length}
+              {
+                events.filter(
+                  (e) => e.kind === "AI observation" && e.lesson < 13,
+                ).length
+              }
+            </p>
+            <p>
+              Frequency comparisons reported ·{" "}
+              {
+                events.filter(
+                  (e) => e.kind === "AI observation" && e.lesson >= 13,
+                ).length
+              }
             </p>
             <button onClick={() => nav(8)}>Manage backup</button>
           </>

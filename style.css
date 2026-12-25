@@ -630,3 +630,60 @@ mark {
     top: -27px;
   }
 }
+.modules {
+  flex-wrap: wrap;
+}
+.advance {
+  margin-top: 14px;
+}
+.pending {
+  background: transparent;
+  border-style: dashed;
+  color: var(--quiet);
+}
+.bars {
+  background: #0c1121;
+  padding: 16px;
+  border-radius: 12px;
+}
+.bars div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 47% 3ch;
+  gap: 12px;
+  align-items: center;
+  margin: 6px 0;
+}
+.bars meter {
+  width: 100%;
+  height: 18px;
+  background: transparent;
+}
+.bars meter::-webkit-meter-bar {
+  background: #252c48;
+  border: none;
+}
+.bars meter::-webkit-meter-optimum-value {
+  background: var(--c);
+  border-radius: 5px;
+}
+.bars strong {
+  text-align: right;
+  color: var(--c);
+}
+.code code {
+  white-space: pre-wrap;
+}
+@media (max-width: 620px) {
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .modules button {
+    font-size: 12px;
+    padding: 6px;
+    line-height: 1.4;
+  }
+  .advance button {
+    padding: 8px;
+  }
+}
