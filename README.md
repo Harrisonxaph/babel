@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M12
+Build 03 · Catalogue 17 · M13 release candidate
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -28,6 +28,8 @@ Open the address Vite prints. For the offline build use `npm run build` then `np
 The live lesson previews use browser operations. Their steppers replay fixed CPython recordings, and their exercises check specific Python forms. Challenges also offers a separate editor that runs supported Python in your browser.
 
 See [testing](TESTING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [progress](PROGRESS.md) and [contributor rules](AGENTS.md).
+
+See the [release notes](RELEASE_NOTES.md) and [qualification record](RELEASE_QUALIFICATION.md) for verified capabilities, offline recovery, and the remaining physical-device checks.
 
 ## Text Disassembly
 

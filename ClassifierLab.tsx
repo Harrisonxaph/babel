@@ -370,7 +370,9 @@ function Prediction({
           {model.model === "logistic"
             ? "The logistic function turns this difference into a probability between zero and one."
             : "Naive Bayes adds log probabilities. A report with only one known word can receive a high model probability."}{" "}
-          These probabilities come from a tiny fictional corpus.
+          These scores come from a tiny fictional corpus. A score of 80% does
+          not establish that the model is correct eight times out of ten on new
+          reports.
         </p>
       </details>
     </>

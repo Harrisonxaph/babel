@@ -1,25 +1,56 @@
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import {
+  copyFileSync,
+  readFileSync,
+  writeFileSync,
+  readdirSync,
+} from "node:fs";
 import { createHash } from "node:crypto";
 import python from "./academy_runtime.json" with { type: "json" };
+
+copyFileSync("LICENSE", "dist/licenses/Babel.txt");
 const files = [
   "index.html",
   "mark.svg",
   "manifest.webmanifest",
-  ...readdirSync("dist/assets").map((x) => "assets/" + x),
+  ...["assets", "icons", "licenses"].flatMap((directory) =>
+    readdirSync("dist/" + directory)
+      .sort()
+      .map((name) => directory + "/" + name),
+  ),
 ];
 const hash = createHash("sha256");
-files.forEach((x) => hash.update(readFileSync("dist/" + x)));
+for (const path of files)
+  hash.update(path + "\0").update(readFileSync("dist/" + path));
 writeFileSync(
   "dist/sw.js",
-  `const key="babel-${hash.digest("hex")}",files=${JSON.stringify(files)}
-const pythonCache="babel-python-${python.version}",pythonFiles=${JSON.stringify(python.files.map((file) => "python/" + python.version + "/" + file))}
-self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)))
-self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("babel-")&&k!==key&&k!==pythonCache).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
-self.onfetch=e=>{
-const url=new URL(e.request.url)
-const path=url.pathname==='/'?'index.html':url.pathname.slice(1)
-if(url.origin!==location.origin||e.request.method!=="GET")return
-if(files.includes(path))e.respondWith(caches.open(key).then(c=>c.match(path)).then(r=>r||fetch(e.request)))
-else if(pythonFiles.includes(path))e.respondWith(caches.match(path,{cacheName:pythonCache,ignoreVary:true}).then(r=>r||fetch(e.request)))
-}`,
+  `const key = "babel-${hash.digest("hex")}";
+const files = ${JSON.stringify(files)};
+const pythonCache = "babel-python-${python.version}";
+const pythonFiles = ${JSON.stringify(python.files.map((file) => "python/" + python.version + "/" + file))};
+const retiredCache = /^babel-(?:[a-f0-9]{64}|python-\\d+\\.\\d+\\.\\d+)$/;
+
+self.oninstall = (event) => {
+  event.waitUntil(caches.open(key).then((cache) =>
+    cache.addAll(files.map((path) => new Request(path, { cache: "reload" }))),
+  ));
+};
+self.onactivate = (event) => {
+  event.waitUntil(caches.keys().then(async (keys) => {
+    await Promise.all(keys
+      .filter((name) => name !== key && name !== pythonCache && retiredCache.test(name))
+      .map((name) => caches.delete(name)));
+    await self.clients.claim();
+  }));
+};
+self.onfetch = (event) => {
+  const url = new URL(event.request.url);
+  if (url.origin !== location.origin || event.request.method !== "GET") return;
+  const path = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+  const cacheName = files.includes(path) ? key : pythonFiles.includes(path) ? pythonCache : undefined;
+  if (cacheName) {
+    event.respondWith(caches.match(path, { cacheName, ignoreVary: true })
+      .then((response) => response || fetch(event.request)));
+  }
+};
+`,
 );

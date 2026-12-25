@@ -36,7 +36,9 @@ test("function scope, multiline implementation and reversible cleaning", async (
   const next = page.getByLabel("Next step", { exact: true });
   await next.tap();
   await next.tap();
-  const state = page.locator("[aria-live=polite]").last();
+  const state = page
+    .getByRole("region", { name: "Python stepper" })
+    .locator(".step-state");
   await expect(state).toContainText("local value");
   await next.tap();
   await expect(state).toContainText("returned");

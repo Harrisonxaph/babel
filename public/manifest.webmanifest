@@ -1,9 +1,19 @@
 {
-  "name": "Babel Word Laboratory",
+  "id": "/",
+  "name": "Babel · AI Engineering Academy",
   "short_name": "Babel",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0c1020",
   "theme_color": "#0c1020",
-  "icons": [{ "src": "/mark.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "/icons/babel-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/babel-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icons/babel-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

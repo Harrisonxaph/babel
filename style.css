@@ -86,7 +86,7 @@ svg {
   height: 19px;
   flex: none;
 }
-aside {
+.sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   width: 254px;
@@ -141,7 +141,7 @@ nav button:disabled {
   font-size: 13px;
   gap: 7px;
 }
-footer {
+.sidebar-progress {
   margin-top: auto;
   padding: 20px 12px 0;
   color: var(--quiet);
@@ -163,6 +163,16 @@ progress {
 .top button,
 .shade {
   display: none;
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus {
+  transform: translateY(0);
 }
 .top b {
   color: var(--quiet);
@@ -459,7 +469,7 @@ details {
   margin-bottom: 16px;
 }
 @media (max-width: 1180px) {
-  aside {
+  .sidebar {
     display: none;
   }
   .top,
@@ -476,7 +486,7 @@ details {
   .top button svg {
     width: 21px;
   }
-  .open {
+  .sidebar.open {
     display: flex;
   }
   .shade {
@@ -487,6 +497,9 @@ details {
     height: 100%;
     background: #030512ad;
     z-index: 2;
+  }
+  body:has(.sidebar.open) {
+    overflow: hidden;
   }
 }
 @media (max-width: 900px) {
@@ -585,7 +598,7 @@ details {
   .dismiss {
     display: flex;
   }
-  .open {
+  .sidebar.open {
     width: min(310px, 88vw);
   }
 }
