@@ -367,3 +367,31 @@ class TransformerExplorer(unittest.TestCase):
             for field in ("lines", "questions", "answers", "prediction"):
                 self.assertEqual(old[field], new[field])
             self.assertEqual(old["steps"][-1]["output"], new["steps"][-1]["output"])
+
+
+class DocumentWorkspace(unittest.TestCase):
+    def test_recorded_document_lessons(self):
+        from document_lessons import build_document_lessons, example
+        from lesson_trace import record_script
+
+        current = build_document_lessons()
+        self.assertEqual(
+            current,
+            json.loads(Path("document_lessons.json").read_text(encoding="utf-8")),
+        )
+        expected = [
+            ("Engineer", "Analyst"),
+            ("SQL", "Docker"),
+            ("SQL", "York"),
+            ("'=SUM(A1:A2)", "'+123"),
+        ]
+        for stage, lesson in enumerate(current):
+            self.assertEqual(lesson["prediction"], expected[stage][1])
+            attempts = zip(lesson["questions"], lesson["answers"], strict=True)
+            for alternate, (question, answer) in enumerate(attempts):
+                program, _ = example(stage, alternate)
+                lines, notes = map(list, zip(*program))
+                solved = question.replace("___", answer).splitlines()
+                self.assertEqual(solved, lines)
+                result = record_script(solved, notes, "", branch_notes=False)
+                self.assertEqual(result[-1]["output"], expected[stage][alternate] + "\n")

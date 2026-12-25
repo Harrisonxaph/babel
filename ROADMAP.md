@@ -1,6 +1,6 @@
 # Milestone gates
 
-M0 through M10 are in this build. Each later gate also requires the teaching, privacy, accessibility, local backup, offline fallback and viewport checks in AGENTS.md and TESTING.md. Teach with fictional examples. A learner must be able to reproduce a result and diagnose a failure at every gate.
+M0 through M11 are in this build. Each later gate also requires the teaching, privacy, accessibility, local backup, offline fallback and viewport checks in AGENTS.md and TESTING.md. Teach with fictional examples. A learner must be able to reproduce a result and diagnose a failure at every gate.
 
 |Gate|Acceptance checks|
 |---|---|
@@ -15,6 +15,6 @@ M0 through M10 are in this build. Each later gate also requires the teaching, pr
 |M8 Entity Explorer|Inspect spaCy entities, parts of speech and dependency links with offsets. Contrast ambiguous sentences and flag missing or incorrect entities against annotated fixtures. Show model version and mode.|
 |M9 Meaning Laboratory|Inspect Sentence Transformer vectors and rank fictional passages by similarity. Compare lexical and semantic scores, demonstrate an error and report model provenance. Exclude candidate ranking, retrieval systems and RAG.|
 |M10 Transformer Explorer|Map subwords to IDs, inspect contextual embeddings, attention and probabilities from a pinned pretrained model. Verify dimensions and probability totals. Explain why attention alone cannot establish causal explanations. No pretraining.|
-|M11 Document Intelligence|Locally parse pasted text, TXT, CSV and JSON with malformed-file and size checks. Optional PDF/DOCX only after safe extraction review. Compare fictional job descriptions, advertised salaries, locations, technologies and skills frequencies. Highlight evidence for every extracted field, preserve missing values, export safe CSV and JSON. No hiring decisions.|
+|M11 Document Intelligence|Add pasted text and locally parse UTF-8 TXT, CSV and JSON. Preserve quoted and multiline fields. Validate malformed files and size and capacity limits before saving. Restore saved originals offline, allow edits and removal, and keep workspace files out of learning backups. Link each advertised pay, location and tracked technology finding to an exact source span. Leave missing fields empty. Compare two adverts and distinguish mentions from document frequency. Export a spreadsheet-safe findings CSV and reimportable JSON with originals. Reproduce parsing, offsets and spreadsheet safeguards in CPython lessons. Optional PDF/DOCX requires a separate safe extraction review. No hiring decisions.|
 |M12 Independent Engineering|Fade hints from completion through debugging, blank-editor implementation and unseen transfer. Evaluate on independent cases, retain failed attempts and separate assisted performance. Demonstrate portability of older progress.|
 |M13 Qualification|Audit scientific claims, learner accessibility, privacy and licences. Test offline upgrades, performance on target hardware, keyboard, assistive technology and mobile touch. Record measured results, known limitations, recovery steps and release notes before sign-off.|

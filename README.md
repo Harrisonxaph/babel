@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M10
+Build 03 · Catalogue 17 · M0–M11
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -25,7 +25,7 @@ Open the address Vite prints. For the offline build use `npm run build` then `np
 3. Choose Length. Remove the space before the rocket and compare the count. Repair the line and try Implement with the lesson out of sight.
 4. Reopen to resume the last lesson. Review attempts in Learning Progress. No login, telemetry or cloud sync.
 
-The live preview uses browser string operations. Only the fixed examples are CPython recordings. Exercises check a specific course form, never run typed code and cannot certify independent mastery. No document uploads or models in this release.
+The live preview uses browser string operations. Only the fixed examples are CPython recordings. Exercises check a specific course form, never run typed code and cannot certify independent mastery.
 
 See [testing](TESTING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [progress](PROGRESS.md) and [contributor rules](AGENTS.md).
 
@@ -110,3 +110,15 @@ Open **10 · Transformer Explorer**. Start with the subwords in “robodog” an
 The browser uses recorded output from a small pretrained BERT masked-language model. The Intervention lesson compares two recorded runs of the same prompt, with one attention head removed for the second run. [Optional authoring setup](TESTING.md)
 
 [Phone](docs/m10-375.png) · [Tablet](docs/m10-820.png) · [Desktop](docs/m10-1440.png)
+
+## Document Intelligence Workspace
+
+Open **Document Workspace** and choose **Load fictional adverts**. Select a salary, location or technology finding to highlight the words that triggered it. Compare two adverts for shared technologies and word-count similarity. In **Skills**, inspect how many times a name appears and how many documents mention it. A mention may be a preference, an example or an exclusion. Check the source before relying on it.
+
+Paste fictional or authorised text or import a UTF-8 TXT, CSV or JSON file. Use CSV columns named `title` and `text`, or JSON objects with those string fields in an array or a `documents` array. Import TXT and CSV files up to 256 KiB and JSON files up to 8 MiB. The library holds up to 12 documents of 12,000 UTF-16 units each. The fixed rules look for explicit pay and location cues and a list of technology names. Formats outside those rules may be missed. An equipment budget does not qualify as advertised pay.
+
+Saved documents stay in this browser. Export JSON to retain the original documents and their evidence. Export CSV to work with findings and source ranges in a spreadsheet. The learning progress backup is separate. PDF and DOCX import are deferred.
+
+Choose **Open Python lessons** to replay four small CPython examples covering CSV, JSON, source slices and spreadsheet-safe export.
+
+[Phone](docs/m11-375.png) · [Tablet](docs/m11-820.png) · [Desktop](docs/m11-1440.png)

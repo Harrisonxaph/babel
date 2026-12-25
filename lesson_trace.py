@@ -5,7 +5,7 @@ import json
 import sys
 
 
-def record_script(lines, notes, call_note, encode_value=None):
+def record_script(lines, notes, call_note, encode_value=None, branch_notes=True):
     assert len(lines) == len(notes)
     code = compile("\n".join(lines), "<babel-lesson>", "exec")
     steps, pending, output = [], {}, io.StringIO()
@@ -42,7 +42,7 @@ def record_script(lines, notes, call_note, encode_value=None):
                 note = notes[previous-1]
                 if lines[previous-1].strip().startswith("for ") and frame.f_lineno != previous+1:
                     note = "No more items. Leave the loop and continue at the smaller indentation."
-                if lines[previous-1].strip().startswith("if "):
+                if branch_notes and lines[previous-1].strip().startswith("if "):
                     note += " Keep this word." if frame.f_lineno == previous+1 else " Skip this word."
                 snapshot(frame, previous, note, arg if event == "return" else None)
             if event == "line":

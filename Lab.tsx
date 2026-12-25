@@ -33,6 +33,7 @@ const transferInstructions = [
   "Return findall using the two local parameters in order.",
   "Assign the raw slash-date rule for two, two and four digits between word boundaries.",
 ];
+const WorkspaceLesson = lazy(() => import("./WorkspaceLesson"));
 const TransformerLab = lazy(() => import("./TransformerLab"));
 
 type Log = (kind: Entry["kind"], pass?: boolean) => void;
@@ -530,10 +531,12 @@ export function Lab({
   i,
   log,
   go,
+  openWorkspace,
 }: {
   i: number;
   log: Log;
   go: (n: number) => void;
+  openWorkspace: () => void;
 }) {
   const [selection, selectExample] = useState({ lesson: -1, example: 0 });
   const example = selection.lesson === i ? selection.example : 0;
@@ -583,7 +586,17 @@ export function Lab({
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        {i >= 61 ? (
+        {i >= 68 ? (
+          <Suspense
+            fallback={
+              <section>
+                <p>Loading the document exercise…</p>
+              </section>
+            }
+          >
+            <WorkspaceLesson key={i} i={i} open={openWorkspace} />
+          </Suspense>
+        ) : i >= 61 ? (
           <Suspense
             fallback={
               <section>

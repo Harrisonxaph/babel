@@ -28,3 +28,6 @@
 
 18. Use Google’s two-layer pretrained BERT checkpoint to expose real WordPiece IDs, token states and masked-token probabilities at teaching scale. Record all heads for the curated prompts. Keep numeric snapshots separate from checkpoint files and load them with the inspector.
 19. Quantify the rest of the vocabulary as a single log-sum-exp so the softmax experiment preserves probability mass. Record a one-head intervention with a fixed prompt to distinguish attention visualisation from changing model computation.
+
+20. Store document originals and source metadata in IndexedDB. Keep progress backups separate and recompute findings on use. Support a bounded set of text formats and defer PDF and DOCX pending a local extraction and safety review.
+21. Report explicit pay and location cues and tracked technology mentions using deterministic browser rules. Preserve the wording and evidence of each match. Reuse lexical cosine for comparisons. Treat a missing result as absence of a rule match and a technology match as a mention. The CSV report is for inspection in a spreadsheet. JSON preserves exact originals for backup and reimport.

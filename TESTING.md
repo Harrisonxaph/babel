@@ -57,3 +57,7 @@ BABEL_TRANSFORMER_MODEL_DIR=/tmp/babel-bert-tiny python -m unittest
 ```
 
 On an ordinary run, the optional BERT regeneration test skips when BABEL_TRANSFORMER_MODEL_DIR is unset. With the directory supplied it checks actual logits, hidden states, attention rows and the head-removal result. Browser tests cover subword source offsets after emoji, changing context, attention controls and matrix scrolling, softmax adjustments, the intervention, all seven widths and a scoped axe check. They also verify that the lazy tensor chunk opens offline after the cache installs, including on the first visit to the module.
+
+## M11 workspace verification
+
+The Python suite regenerates and checks the four document recordings and their solved practice forms. Playwright checks UTF-8 handling, CSV quoting and multiline fields, malformed inputs and limits, salary cues, missing fields, alias boundaries, exact ranges after emoji, mention counts, comparison and spreadsheet protections. The browser walkthrough installs the offline cache, exercises both downloads, edits and restores a document offline, confirms deletion and opens the Python lessons. It also verifies an offline first visit with TXT, CSV and JSON imports. The workspace runs at all seven widths and axe scans it at 375 and 1440. Set SHOTS=1 to capture the source highlight at 375, 820 and 1440.

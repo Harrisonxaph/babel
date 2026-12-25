@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. Working examples through M10 include Python, scikit-learn, spaCy, Sentence Transformers, Hugging Face Transformers and PyTorch. The browser uses recorded model outputs where indicated.
+Mode refers to the learner’s device. Working examples through M11 include Python, scikit-learn, spaCy, Sentence Transformers, Hugging Face Transformers and PyTorch. The browser uses recorded model outputs where indicated.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -21,6 +21,8 @@ Mode refers to the learner’s device. Working examples through M10 include Pyth
 |Sentence Transformers 5.1.2 · recorded CPU inference|all-MiniLM-L6-v2 turns a lightweight sentence example into a 384-coordinate embedding. Browser cosine compares recorded unit vectors.|Can match paraphrases with low word overlap. Negation, order reversals and other changes in meaning can still receive high scores. Individual coordinates have no assigned topics.|
 |Hugging Face Transformers 4.57.3 · recorded authoring|BertTokenizerFast produces WordPiece strings, IDs and offsets. BertForMaskedLM uses the IDs to produce hidden states, attention tensors and logits over vocabulary at each position.|Shows per-token information beyond a sentence vector. The masked model scores a blank with surrounding context. Its guesses can be wrong.|
 |PyTorch 2.8.0 · recorded CPU authoring|Runs the pretrained BERT tensors, returns attention and hidden states, and applies softmax along the vocabulary axis. A head mask enables a controlled second run.|Exposes the actual tensor shapes and numerical distribution. The browser examines recordings and recomputes the probability experiment in TypeScript.|
+|Python csv and json · recorded|DictReader reads a header and yields a dictionary for each CSV row. json.loads decodes structured text into Python lists, dictionaries and scalar values.|CSV quoting keeps commas and line breaks inside fields. JSON names fields directly and can nest records. Either format still needs checks for expected fields and size.|
+|TypeScript and IndexedDB · live|Built-in browser tools decode and parse local files. Fixed extraction rules return values and source ranges. IndexedDB stores validated document records within the browser origin.|Fixed rules are inspectable and can miss varied wording or confuse ambiguous technology names. IndexedDB supports transactions and works offline. Browser storage can be cleared or evicted.|
 
 Before adding a model, record exact revision, licence, compressed and installed sizes, peak memory, target hardware, supported engine, consent, offline fallback and deletion procedure.
 
