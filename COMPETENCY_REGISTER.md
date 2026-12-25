@@ -16,3 +16,5 @@ Python skill tracks cover string literals and naming, length, lowercase, upperca
 |7 Transfer|Requires validated independent work in a new setting. Unavailable in M1.|
 
 The display takes the highest observed activity per track. This does not prove earlier levels or unaided work. Reveal flags apply to the current prompt. Template answers can be memorised. Multiple choice is unused and must remain a separate recognition signal if added. Never equate self-report or a score with independent validation.
+
+M2 appends IDs 7–12 for split and list construction, first-item indexing, negative indexing, slicing, joining and punctuation handling. The same evidence policy applies. Comparing segmentation rules records an AI observation only. A constrained assignment in Tokens is Python evidence. Existing IDs and v1 backups remain valid.

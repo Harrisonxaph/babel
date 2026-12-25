@@ -13,3 +13,7 @@ React renders a single static page. Vite bundles TypeScript and local SVG icons.
 ## Evolution
 
 Use IndexedDB transactions before adding large corpora or multi-tab writes. Put expensive parsing or optional inference in disposable workers with input limits and cancellation. Keep evidence spans tied to original documents. Do not add a backend for learner execution. Detailed runtime evaluation lives in DECISIONS.md.
+
+## M2 span tracking
+
+Disassembly.tsx stays mounted while the lesson changes inside module 02. Its source and selected code point remain local. Each stepper and exercise resets independently. pieces.ts matches non-whitespace runs with Python-compatible separators. The punctuation rule also isolates each ! without inserting synthetic source positions. Convert browser offsets into half-open Unicode code point ranges. Keep matching token objects through filtering, so repeated words remain distinguishable. Recompute the destination using surviving pieces and the separator. The language-aware comparison is separate and uses the browser’s English word segmentation where available.

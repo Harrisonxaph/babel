@@ -9,3 +9,7 @@ A 10–20 minute visit covers one small change. Start Here connects human langua
 5. Review the attempt history. A mistaken prediction calls for a smaller example, then another attempt. Do not advance automatically or lock exploration.
 
 The target is an explanation plus reproducible work. A learner who predicts well but cannot write the line should practise from a blank field. M1 transfer is near transfer. Independent evaluation on unseen tasks belongs to M12.
+
+## M2 session
+
+Select the second occurrence of a repeated word. Explain its position in the source and in the split list. Predict which action keeps it. Compare selecting from either end with slicing a range. Try an empty source and explain the error. Rejoin with a different separator and identify which spacing you cannot recover. Decide whether punctuation belongs inside tokens for a fictional robot command.

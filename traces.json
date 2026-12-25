@@ -59,7 +59,7 @@
       }
     ],
     "prompt": "A B",
-    "prediction": 3,
+    "prediction": "3",
     "answers": [
       "result = len(text)",
       "result = len(signal)"
@@ -242,6 +242,316 @@
     "answers": [
       "result = text.lower()",
       "result = signal.lower()"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"Indie  found Mars!\"",
+        "values": {
+          "text": "Indie  found Mars!"
+        },
+        "output": ""
+      },
+      {
+        "line": "result = text.split()",
+        "values": {
+          "text": "Indie  found Mars!",
+          "result": [
+            "Indie",
+            "found",
+            "Mars!"
+          ]
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Indie  found Mars!",
+          "result": [
+            "Indie",
+            "found",
+            "Mars!"
+          ]
+        },
+        "output": "['Indie', 'found', 'Mars!']\n"
+      }
+    ],
+    "prompt": "Go  now!",
+    "prediction": "['Go', 'now!']",
+    "answers": [
+      "result = text.split()",
+      "result = signal.split()"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"Indie  found Mars!\"",
+        "values": {
+          "text": "Indie  found Mars!"
+        },
+        "output": ""
+      },
+      {
+        "line": "words = text.split()",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ]
+        },
+        "output": ""
+      },
+      {
+        "line": "result = words[0]",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ],
+          "result": "Indie"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ],
+          "result": "Indie"
+        },
+        "output": "Indie\n"
+      }
+    ],
+    "prompt": "AI lab",
+    "prediction": "AI",
+    "answers": [
+      "result = words[0]",
+      "result = signal[0]"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"Indie  found Mars!\"",
+        "values": {
+          "text": "Indie  found Mars!"
+        },
+        "output": ""
+      },
+      {
+        "line": "words = text.split()",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ]
+        },
+        "output": ""
+      },
+      {
+        "line": "result = words[-1]",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ],
+          "result": "Mars!"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ],
+          "result": "Mars!"
+        },
+        "output": "Mars!\n"
+      }
+    ],
+    "prompt": "AI lab",
+    "prediction": "lab",
+    "answers": [
+      "result = words[-1]",
+      "result = signal[-1]"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"Indie  found Mars!\"",
+        "values": {
+          "text": "Indie  found Mars!"
+        },
+        "output": ""
+      },
+      {
+        "line": "words = text.split()",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ]
+        },
+        "output": ""
+      },
+      {
+        "line": "result = words[1:3]",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ],
+          "result": [
+            "found",
+            "Mars!"
+          ]
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ],
+          "result": [
+            "found",
+            "Mars!"
+          ]
+        },
+        "output": "['found', 'Mars!']\n"
+      }
+    ],
+    "prompt": "A B C D",
+    "prediction": "['B', 'C']",
+    "answers": [
+      "result = words[1:3]",
+      "result = signal[1:3]"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"Indie  found Mars!\"",
+        "values": {
+          "text": "Indie  found Mars!"
+        },
+        "output": ""
+      },
+      {
+        "line": "words = text.split()",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ]
+        },
+        "output": ""
+      },
+      {
+        "line": "result = \"-\".join(words)",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ],
+          "result": "Indie-found-Mars!"
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Indie  found Mars!",
+          "words": [
+            "Indie",
+            "found",
+            "Mars!"
+          ],
+          "result": "Indie-found-Mars!"
+        },
+        "output": "Indie-found-Mars!\n"
+      }
+    ],
+    "prompt": "Go now",
+    "prediction": "Go-now",
+    "answers": [
+      "result = \"-\".join(words)",
+      "result = \"-\".join(signal)"
+    ]
+  },
+  {
+    "steps": [
+      {
+        "line": "text = \"Indie  found Mars!\"",
+        "values": {
+          "text": "Indie  found Mars!"
+        },
+        "output": ""
+      },
+      {
+        "line": "result = text.replace(\"!\", \" ! \").split()",
+        "values": {
+          "text": "Indie  found Mars!",
+          "result": [
+            "Indie",
+            "found",
+            "Mars",
+            "!"
+          ]
+        },
+        "output": ""
+      },
+      {
+        "line": "print(result)",
+        "values": {
+          "text": "Indie  found Mars!",
+          "result": [
+            "Indie",
+            "found",
+            "Mars",
+            "!"
+          ]
+        },
+        "output": "['Indie', 'found', 'Mars', '!']\n"
+      }
+    ],
+    "prompt": "Go!",
+    "prediction": "['Go', '!']",
+    "answers": [
+      "result = text.replace(\"!\", \" ! \").split()",
+      "result = signal.replace(\"!\", \" ! \").split()"
     ]
   }
 ]

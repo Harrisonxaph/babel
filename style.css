@@ -588,3 +588,45 @@ details {
     width: min(310px, 88vw);
   }
 }
+.modules {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tiles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tiles button {
+  display: block;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font: 16px monospace;
+}
+.tiles small {
+  justify-content: center;
+  margin-top: 6px;
+}
+.origin {
+  white-space: pre-wrap;
+  margin-top: 18px;
+  font-family: monospace;
+}
+mark {
+  background: #68e4de;
+  color: #131a2c;
+  border-radius: 4px;
+}
+@media (max-width: 620px) {
+  .modules button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 29px;
+  }
+  .wave {
+    top: -27px;
+  }
+}
