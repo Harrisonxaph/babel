@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Compass,
@@ -26,6 +26,7 @@ import {
   type Entry,
 } from "./lessons";
 import "./style.css";
+const DocumentWorkspace = lazy(() => import("./DocumentWorkspace"));
 const names = [
   "Start Here",
   "Language Laboratory",
@@ -135,7 +136,7 @@ function App() {
         {names[page]}
         <small>
           <CheckCheck />
-          {saved ? "Saved locally" : "Unsaved"}
+          {page === 3 ? "Local workspace" : saved ? "Saved locally" : "Unsaved"}
         </small>
       </div>
       {menu && (
@@ -157,7 +158,7 @@ function App() {
           </button>
           {names.map((x, k) => {
             const Icon = icons[k],
-              planned = [3, 4].includes(k);
+              planned = k === 4;
             return (
               <button
                 key={k}
@@ -189,8 +190,11 @@ function App() {
         <div className="hero">
           <Wave />
           <label>
-            MODULE {String(modules.indexOf(currentModule) + 1).padStart(2, "0")}{" "}
-            / NLP FOUNDATIONS
+            {page === 3
+              ? "LOCAL DOCUMENT ANALYSIS"
+              : "MODULE " +
+                String(modules.indexOf(currentModule) + 1).padStart(2, "0") +
+                " / NLP FOUNDATIONS"}
           </label>
           <h1>{page <= 1 ? currentModule.title : names[page]}</h1>
         </div>
@@ -221,7 +225,20 @@ function App() {
             </p>
           </>
         )}
-        {page === 1 && <Lab key={Math.min(i, 7)} i={i} log={log} go={go} />}
+        {page === 1 && (
+          <Lab
+            key={Math.min(i, 7)}
+            i={i}
+            log={log}
+            go={go}
+            openWorkspace={() => nav(3)}
+          />
+        )}
+        {page === 3 && (
+          <Suspense fallback={<p>Opening Document Workspace…</p>}>
+            <DocumentWorkspace learn={() => go(68)} />
+          </Suspense>
+        )}
         {[2, 5].includes(page) && (
           <>
             <label htmlFor="lesson">Practise a lesson</label>
@@ -413,7 +430,10 @@ function App() {
               Transformer output checks reported ·{" "}
               {
                 events.filter(
-                  (e) => e.kind === "AI observation" && e.lesson >= 61,
+                  (e) =>
+                    e.kind === "AI observation" &&
+                    e.lesson >= 61 &&
+                    e.lesson < 68,
                 ).length
               }
             </p>

@@ -679,6 +679,46 @@ export const lessons = [
     "result = before == after",
     "The Rover landing example keeps the same leading piece after this intervention.",
   ],
+  [
+    "CSV",
+    "Read a row without breaking its fields",
+    "A comma can separate two columns or belong inside a quoted cell. A CSV reader tracks where quotation opens and closes.",
+    "The CSV reader maps header names to cell values. Use the title key on the row dictionary to get the document title.",
+    "Inspect the sample. Remove the quotes around Python, SQL and check why that row now has too many columns.",
+    "Read the title from row and store it in result.",
+    'result = row["text"]',
+    "Read the first row’s title column.",
+  ],
+  [
+    "JSON",
+    "Find a document inside a record",
+    "JSON text can contain objects and arrays. A document report can keep all the originals together alongside their findings.",
+    "After parsing, read documents to get the list. Read position zero for the first document and use text to access its contents.",
+    "Change the text value and inspect the result. Remove a closing brace to see how the importer handles malformed JSON.",
+    "Read the source text from first and store it in result.",
+    'result = first["title"]',
+    "The text field contains Docker in the alternate example.",
+  ],
+  [
+    "Evidence",
+    "Recover the wording behind a finding",
+    "A reviewable extraction includes its source coordinates. With a start and an exclusive end you can recover the same wording even when a passage contains repeated terms.",
+    "Python indexes Unicode code points. Put start and end on either side of the colon to recover the evidence substring.",
+    "Add an emoji before the job advert. Compare the salary evidence’s offsets while its wording stays the same.",
+    "Slice text from start to the exclusive end and store it in result.",
+    "result = text[end:start]",
+    "The original substring in the alternate example is York.",
+  ],
+  [
+    "Export",
+    "Keep spreadsheet text as text",
+    "Some spreadsheet apps interpret a cell that begins with an equals sign or plus sign as a formula. An exported title can start with those characters by chance.",
+    "When the title has one of the checked prefixes, add an apostrophe in front and keep the original separately. A CSV writer then quotes the whole field.",
+    "Inspect the formula-like example, then try an ordinary job title. Compare the quoted CSV fields.",
+    "Prefix an apostrophe to title and store the updated title. The blank supplies the indentation.",
+    'title = title + "\'"',
+    "The safe field begins with an apostrophe before the plus sign.",
+  ],
 ];
 export const modules = [
   { start: 0, title: "Word Laboratory" },
@@ -691,6 +731,7 @@ export const modules = [
   { start: 47, title: "Entity Explorer" },
   { start: 54, title: "Meaning Laboratory" },
   { start: 61, title: "Transformer Explorer" },
+  { start: 68, title: "Document Intelligence" },
 ];
 export function moduleOf(i: number) {
   return modules.reduce((active, m) => (i >= m.start ? m : active), modules[0]);

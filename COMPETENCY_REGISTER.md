@@ -34,3 +34,5 @@ M8 appends IDs 47–53 for token attributes, parts of speech, dependency links, 
 M9 appends IDs 54–60 for encoding, coordinate inspection, embedding cosine, lexical comparison, ranking, diagnosing model errors and handling undefined scores. Similarity comparisons are self-reported AI observations. The regular evidence categories still cover predictions and constrained Python practice.
 
 M10 appends IDs 61–67 for subword tokenisation, vocabulary IDs, contextual states, attention rows, logits, full probability distributions and intervention. Inspecting a model output records a self-reported AI observation. Prediction, repair and coding checks use the existing evidence categories.
+
+M11 appends IDs 68–71 for CSV field lookup, JSON parsing, source slicing and spreadsheet text protection. Prediction, repair and constrained implementation use the existing evidence policy. Saving, comparing and exporting documents grants no competency credit. Workspace data is excluded from version 1 progress backups.

@@ -1,0 +1,612 @@
+[
+  {
+    "lines": [
+      "from csv import DictReader",
+      "from io import StringIO",
+      "source = 'title,text\\nEngineer,\"Python, SQL\"'",
+      "row = next(DictReader(StringIO(source)))",
+      "result = row[\"title\"]",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from csv import DictReader",
+        "note": "Load Python’s CSV reader for rows with named columns.",
+        "values": {
+          "DictReader": "DictReader"
+        },
+        "output": "",
+        "types": {
+          "DictReader": "type"
+        },
+        "display": {
+          "DictReader": "'DictReader'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "from io import StringIO",
+        "note": "Import a helper that lets a string act like a text file.",
+        "values": {
+          "DictReader": "DictReader",
+          "StringIO": "StringIO"
+        },
+        "output": "",
+        "types": {
+          "DictReader": "type",
+          "StringIO": "type"
+        },
+        "display": {
+          "DictReader": "'DictReader'",
+          "StringIO": "'StringIO'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "source = 'title,text\\nEngineer,\"Python, SQL\"'",
+        "note": "The escape sequence backslash n represents a line break. The double quotes around Python, SQL belong to the CSV field.",
+        "values": {
+          "source": "title,text\nEngineer,\"Python, SQL\"",
+          "DictReader": "DictReader",
+          "StringIO": "StringIO"
+        },
+        "output": "",
+        "types": {
+          "source": "str",
+          "DictReader": "type",
+          "StringIO": "type"
+        },
+        "display": {
+          "source": "'title,text\\nEngineer,\"Python, SQL\"'",
+          "DictReader": "'DictReader'",
+          "StringIO": "'StringIO'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "row = next(DictReader(StringIO(source)))",
+        "note": "Read the nested calls from the inside. StringIO wraps the source as a file, DictReader reads the column names, and next fetches one row as a dictionary.",
+        "values": {
+          "source": "title,text\nEngineer,\"Python, SQL\"",
+          "row": {
+            "title": "Engineer",
+            "text": "Python, SQL"
+          },
+          "DictReader": "DictReader",
+          "StringIO": "StringIO"
+        },
+        "output": "",
+        "types": {
+          "source": "str",
+          "row": "dict",
+          "DictReader": "type",
+          "StringIO": "type"
+        },
+        "display": {
+          "source": "'title,text\\nEngineer,\"Python, SQL\"'",
+          "row": "{'title': 'Engineer', 'text': 'Python, SQL'}",
+          "DictReader": "'DictReader'",
+          "StringIO": "'StringIO'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "result = row[\"title\"]",
+        "note": "Use the exact header name as the dictionary key.",
+        "values": {
+          "source": "title,text\nEngineer,\"Python, SQL\"",
+          "row": {
+            "title": "Engineer",
+            "text": "Python, SQL"
+          },
+          "result": "Engineer",
+          "DictReader": "DictReader",
+          "StringIO": "StringIO"
+        },
+        "output": "",
+        "types": {
+          "source": "str",
+          "row": "dict",
+          "result": "str",
+          "DictReader": "type",
+          "StringIO": "type"
+        },
+        "display": {
+          "source": "'title,text\\nEngineer,\"Python, SQL\"'",
+          "row": "{'title': 'Engineer', 'text': 'Python, SQL'}",
+          "result": "'Engineer'",
+          "DictReader": "'DictReader'",
+          "StringIO": "'StringIO'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "print(result)",
+        "note": "The parentheses pass result to print. Python displays the current value.",
+        "values": {
+          "source": "title,text\nEngineer,\"Python, SQL\"",
+          "row": {
+            "title": "Engineer",
+            "text": "Python, SQL"
+          },
+          "result": "Engineer",
+          "DictReader": "DictReader",
+          "StringIO": "StringIO"
+        },
+        "output": "Engineer\n",
+        "types": {
+          "source": "str",
+          "row": "dict",
+          "result": "str",
+          "DictReader": "type",
+          "StringIO": "type"
+        },
+        "display": {
+          "source": "'title,text\\nEngineer,\"Python, SQL\"'",
+          "row": "{'title': 'Engineer', 'text': 'Python, SQL'}",
+          "result": "'Engineer'",
+          "DictReader": "'DictReader'",
+          "StringIO": "'StringIO'"
+        }
+      }
+    ],
+    "answers": [
+      "result = row[\"title\"]",
+      "result = row[\"title\"]"
+    ],
+    "questions": [
+      "from csv import DictReader\nfrom io import StringIO\nsource = 'title,text\\nEngineer,\"Python, SQL\"'\nrow = next(DictReader(StringIO(source)))\n___\nprint(result)",
+      "from csv import DictReader\nfrom io import StringIO\nsource = 'title,text\\nAnalyst,\"Python, SQL\"'\nrow = next(DictReader(StringIO(source)))\n___\nprint(result)"
+    ],
+    "prompt": "Change the row title to Analyst. What title prints? Enter the text without quotes.",
+    "prediction": "Analyst"
+  },
+  {
+    "lines": [
+      "from json import loads",
+      "source = '{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}'",
+      "report = loads(source)",
+      "first = report[\"documents\"][0]",
+      "result = first[\"text\"]",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from json import loads",
+        "note": "Import loads to turn JSON text into Python values.",
+        "values": {
+          "loads": "loads"
+        },
+        "output": "",
+        "types": {
+          "loads": "function"
+        },
+        "display": {
+          "loads": "'loads'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "source = '{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}'",
+        "note": "Hold the original JSON as a string. Its double quotes surround keys and text values.",
+        "values": {
+          "source": "{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}",
+          "loads": "loads"
+        },
+        "output": "",
+        "types": {
+          "source": "str",
+          "loads": "function"
+        },
+        "display": {
+          "source": "'{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}'",
+          "loads": "'loads'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "report = loads(source)",
+        "note": "Parse the JSON. Curly brackets become a dictionary and square brackets become a list.",
+        "values": {
+          "source": "{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}",
+          "report": {
+            "documents": [
+              {
+                "title": "Example",
+                "text": "SQL"
+              }
+            ]
+          },
+          "loads": "loads"
+        },
+        "output": "",
+        "types": {
+          "source": "str",
+          "report": "dict",
+          "loads": "function"
+        },
+        "display": {
+          "source": "'{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}'",
+          "report": "{'documents': [{'title': 'Example', 'text': 'SQL'}]}",
+          "loads": "'loads'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "first = report[\"documents\"][0]",
+        "note": "Read the documents list, then use index zero for its first item.",
+        "values": {
+          "source": "{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}",
+          "report": {
+            "documents": [
+              {
+                "title": "Example",
+                "text": "SQL"
+              }
+            ]
+          },
+          "first": {
+            "title": "Example",
+            "text": "SQL"
+          },
+          "loads": "loads"
+        },
+        "output": "",
+        "types": {
+          "source": "str",
+          "report": "dict",
+          "first": "dict",
+          "loads": "function"
+        },
+        "display": {
+          "source": "'{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}'",
+          "report": "{'documents': [{'title': 'Example', 'text': 'SQL'}]}",
+          "first": "{'title': 'Example', 'text': 'SQL'}",
+          "loads": "'loads'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "result = first[\"text\"]",
+        "note": "Read the text key of that first document.",
+        "values": {
+          "source": "{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}",
+          "report": {
+            "documents": [
+              {
+                "title": "Example",
+                "text": "SQL"
+              }
+            ]
+          },
+          "first": {
+            "title": "Example",
+            "text": "SQL"
+          },
+          "result": "SQL",
+          "loads": "loads"
+        },
+        "output": "",
+        "types": {
+          "source": "str",
+          "report": "dict",
+          "first": "dict",
+          "result": "str",
+          "loads": "function"
+        },
+        "display": {
+          "source": "'{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}'",
+          "report": "{'documents': [{'title': 'Example', 'text': 'SQL'}]}",
+          "first": "{'title': 'Example', 'text': 'SQL'}",
+          "result": "'SQL'",
+          "loads": "'loads'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "print(result)",
+        "note": "The parentheses pass result to print. Python displays the current value.",
+        "values": {
+          "source": "{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}",
+          "report": {
+            "documents": [
+              {
+                "title": "Example",
+                "text": "SQL"
+              }
+            ]
+          },
+          "first": {
+            "title": "Example",
+            "text": "SQL"
+          },
+          "result": "SQL",
+          "loads": "loads"
+        },
+        "output": "SQL\n",
+        "types": {
+          "source": "str",
+          "report": "dict",
+          "first": "dict",
+          "result": "str",
+          "loads": "function"
+        },
+        "display": {
+          "source": "'{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}'",
+          "report": "{'documents': [{'title': 'Example', 'text': 'SQL'}]}",
+          "first": "{'title': 'Example', 'text': 'SQL'}",
+          "result": "'SQL'",
+          "loads": "'loads'"
+        }
+      }
+    ],
+    "answers": [
+      "result = first[\"text\"]",
+      "result = first[\"text\"]"
+    ],
+    "questions": [
+      "from json import loads\nsource = '{\"documents\": [{\"title\": \"Example\", \"text\": \"SQL\"}]}'\nreport = loads(source)\nfirst = report[\"documents\"][0]\n___\nprint(result)",
+      "from json import loads\nsource = '{\"documents\": [{\"title\": \"Example\", \"text\": \"Docker\"}]}'\nreport = loads(source)\nfirst = report[\"documents\"][0]\n___\nprint(result)"
+    ],
+    "prompt": "Set the first text field to Docker. What prints?",
+    "prediction": "Docker"
+  },
+  {
+    "lines": [
+      "text = '🚀 Skills: SQL'",
+      "needle = 'SQL'",
+      "start = text.index(needle)",
+      "end = start + len(needle)",
+      "result = text[start:end]",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "text = '🚀 Skills: SQL'",
+        "note": "Keep the source unchanged so its coordinates stay stable.",
+        "values": {
+          "text": "🚀 Skills: SQL"
+        },
+        "output": "",
+        "types": {
+          "text": "str"
+        },
+        "display": {
+          "text": "'🚀 Skills: SQL'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "needle = 'SQL'",
+        "note": "Choose the exact wording to recover.",
+        "values": {
+          "text": "🚀 Skills: SQL",
+          "needle": "SQL"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "needle": "str"
+        },
+        "display": {
+          "text": "'🚀 Skills: SQL'",
+          "needle": "'SQL'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "start = text.index(needle)",
+        "note": "Find the start of the substring. index would raise an error if this wording were absent.",
+        "values": {
+          "text": "🚀 Skills: SQL",
+          "needle": "SQL",
+          "start": 10
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "needle": "str",
+          "start": "int"
+        },
+        "display": {
+          "text": "'🚀 Skills: SQL'",
+          "needle": "'SQL'",
+          "start": "10"
+        }
+      },
+      {
+        "number": 4,
+        "line": "end = start + len(needle)",
+        "note": "Add the number of Unicode code points to find the position just after the wording.",
+        "values": {
+          "text": "🚀 Skills: SQL",
+          "needle": "SQL",
+          "start": 10,
+          "end": 13
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "needle": "str",
+          "start": "int",
+          "end": "int"
+        },
+        "display": {
+          "text": "'🚀 Skills: SQL'",
+          "needle": "'SQL'",
+          "start": "10",
+          "end": "13"
+        }
+      },
+      {
+        "number": 5,
+        "line": "result = text[start:end]",
+        "note": "Slice from start up to the excluded end. The rocket takes one Python code point.",
+        "values": {
+          "text": "🚀 Skills: SQL",
+          "needle": "SQL",
+          "start": 10,
+          "end": 13,
+          "result": "SQL"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "needle": "str",
+          "start": "int",
+          "end": "int",
+          "result": "str"
+        },
+        "display": {
+          "text": "'🚀 Skills: SQL'",
+          "needle": "'SQL'",
+          "start": "10",
+          "end": "13",
+          "result": "'SQL'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "print(result)",
+        "note": "The parentheses pass result to print. Python displays the current value.",
+        "values": {
+          "text": "🚀 Skills: SQL",
+          "needle": "SQL",
+          "start": 10,
+          "end": 13,
+          "result": "SQL"
+        },
+        "output": "SQL\n",
+        "types": {
+          "text": "str",
+          "needle": "str",
+          "start": "int",
+          "end": "int",
+          "result": "str"
+        },
+        "display": {
+          "text": "'🚀 Skills: SQL'",
+          "needle": "'SQL'",
+          "start": "10",
+          "end": "13",
+          "result": "'SQL'"
+        }
+      }
+    ],
+    "answers": [
+      "result = text[start:end]",
+      "result = text[start:end]"
+    ],
+    "questions": [
+      "text = '🚀 Skills: SQL'\nneedle = 'SQL'\nstart = text.index(needle)\nend = start + len(needle)\n___\nprint(result)",
+      "text = '🚀 Location: York'\nneedle = 'York'\nstart = text.index(needle)\nend = start + len(needle)\n___\nprint(result)"
+    ],
+    "prompt": "Use the “🚀 Location: York” example and find York. What substring prints?",
+    "prediction": "York"
+  },
+  {
+    "lines": [
+      "title = '=SUM(A1:A2)'",
+      "if title.startswith((\"=\", \"+\", \"-\", \"@\")):",
+      "    title = \"'\" + title",
+      "result = title",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "title = '=SUM(A1:A2)'",
+        "note": "This text begins with a character a spreadsheet might interpret as a formula.",
+        "values": {
+          "title": "=SUM(A1:A2)"
+        },
+        "output": "",
+        "types": {
+          "title": "str"
+        },
+        "display": {
+          "title": "'=SUM(A1:A2)'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "if title.startswith((\"=\", \"+\", \"-\", \"@\")):",
+        "note": "The inner parentheses hold a tuple, a fixed group of characters separated by commas. startswith checks them against the first character. The colon starts the indented block.",
+        "values": {
+          "title": "=SUM(A1:A2)"
+        },
+        "output": "",
+        "types": {
+          "title": "str"
+        },
+        "display": {
+          "title": "'=SUM(A1:A2)'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    title = \"'\" + title",
+        "note": "Put an apostrophe before this title to make the spreadsheet treat it as text. The workspace also checks for leading spaces and control characters.",
+        "values": {
+          "title": "'=SUM(A1:A2)"
+        },
+        "output": "",
+        "types": {
+          "title": "str"
+        },
+        "display": {
+          "title": "\"'=SUM(A1:A2)\""
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = title",
+        "note": "Keep the final text for inspection. The workspace keeps the untouched source in JSON.",
+        "values": {
+          "title": "'=SUM(A1:A2)",
+          "result": "'=SUM(A1:A2)"
+        },
+        "output": "",
+        "types": {
+          "title": "str",
+          "result": "str"
+        },
+        "display": {
+          "title": "\"'=SUM(A1:A2)\"",
+          "result": "\"'=SUM(A1:A2)\""
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "The parentheses pass result to print. Python displays the current value.",
+        "values": {
+          "title": "'=SUM(A1:A2)",
+          "result": "'=SUM(A1:A2)"
+        },
+        "output": "'=SUM(A1:A2)\n",
+        "types": {
+          "title": "str",
+          "result": "str"
+        },
+        "display": {
+          "title": "\"'=SUM(A1:A2)\"",
+          "result": "\"'=SUM(A1:A2)\""
+        }
+      }
+    ],
+    "answers": [
+      "title = \"'\" + title",
+      "title = \"'\" + title"
+    ],
+    "questions": [
+      "title = '=SUM(A1:A2)'\nif title.startswith((\"=\", \"+\", \"-\", \"@\")):\n    ___\nresult = title\nprint(result)",
+      "title = '+123'\nif title.startswith((\"=\", \"+\", \"-\", \"@\")):\n    ___\nresult = title\nprint(result)"
+    ],
+    "prompt": "Change the title to +123. What exact string prints, including its first character?",
+    "prediction": "'+123"
+  }
+]

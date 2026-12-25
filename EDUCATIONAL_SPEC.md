@@ -47,3 +47,7 @@ Inspect the first few coordinates of two real sentence vectors. Compare a positi
 ## M10 session
 
 Start by finding the source characters for a continuation piece in “robodog”. Explain what [MASK], [CLS] and [SEP] do in this model. Compare bank at the same token position in two sentences. Follow the changes from the input vector to the last layer. Select a query and key in one attention head and add the row’s weights. Change one logit and ask where the probability went. Compare the fixed-prompt head removal to the coloured matrix and describe what each can tell you.
+
+## M11 session
+
+Load the fictional adverts. Predict which of the two pound amounts describes pay. Open the salary finding and recover the exact words that make it a match. Compare two adverts and explain how one skill can gain a mention without appearing in another document. Inspect the research advert where the salary is absent. In the Python lessons, predict the result of reading a quoted title, repair a dictionary key, reconstruct a source slice, then practise protecting a spreadsheet cell. Transfer the source-slice technique to a different fictional advert.
