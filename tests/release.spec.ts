@@ -20,6 +20,9 @@ test("keyboard navigation, modal focus, reduced motion and live step updates", a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: "Open Word Laboratory" }),
+  ).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("link", { name: "Skip to main content" }),
