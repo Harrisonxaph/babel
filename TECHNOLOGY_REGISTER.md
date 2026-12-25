@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. The first five entries have working examples through M3. Planned entries are a guide to future choices, with no model files or inference in this build.
+Mode refers to the learner’s device. The first seven entries have working examples through M4. Planned entries are a guide to future choices, with no model files or inference in this build.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -9,6 +9,8 @@ Mode refers to the learner’s device. The first five entries have working examp
 |JavaScript · live|Browser operations transform edited strings into a number or string immediately.|No Python download. Unicode versions may differ. Fixed previews only.|
 |Intl.Segmenter · live when supported|The browser uses English word boundaries to turn a string into segments. The comparison hides whitespace.|Separates more punctuation than the explicit ! rule. Can divide names and varies by locale and browser. No trained model runs.|
 |collections.Counter · recorded|Standard-library counter turns items into a mapping from item to count.|Replaces a manual counting loop. most_common returns ranked pairs with first-seen ties. Counts depend on token quality and ignore meaning.|
+|unicodedata.normalize · recorded, String.normalize · live|Convert a Unicode string to NFC and inspect its code points. Canonically equivalent spellings can become identical.|Keeps accents and does not correct spelling. Browser and Python Unicode versions can differ.|
+|Python functions and lexical rules · recorded, TypeScript · live|Functions receive strings and return new strings. Split, filter, remove a suffix or look up a form in a dictionary, then join.|More inspectable than a model. One ending, four base forms and small literal lists leave many errors. No NLTK corpus or model is installed.|
 |re · planned|Python regular expressions turn a pattern and text into matches with positions.|More flexible than literal replacement. Ambiguity and expensive patterns need care.|
 |Pandas · planned|Table library turns records into DataFrames and text columns into derived columns.|Convenient over row loops. Memory and missing values need explicit handling.|
 |NumPy · planned|Numerical arrays turn sequences into vectors and array arithmetic into scores.|More compact than nested loops. Requires compatible shapes and numeric precision.|

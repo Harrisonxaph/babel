@@ -9,3 +9,6 @@
 6. Reuse M1 recordings and append M2 lesson IDs to preserve v1 backups. Keep a shared message for direct comparisons. Record Python stdout for predictions so list quoting matches print. Use lightweight browser English segmentation for comparison. It offers language-specific boundaries without a dependency or model download. Do not equate it with grammatical analysis.
 
 7. Use whole-script CPython recording for M3. A loop cannot be replayed correctly by running isolated lines. Keep the earlier linear fixtures for compatibility. Preserve insertion order with Map and use the original order to break ties as Counter.most_common does. Keep the editable prefix controls separate from recorded line playback.
+
+8. Record function frames separately from the M3 module-only hook. Show parameter binding and assignment as different events on the same line. Keep exact-form checking for multiline practice and supply an indentation control on touch devices.
+9. Demonstrate cleaning with standard-library NFC, a small punctuation list, a two-word stop list, one ending and a four-entry base-form table. These are auditable and work offline. They provide no general linguistic accuracy guarantee. Browser previews use local string operations and exact token matches. Recompute from the original to reverse destructive changes.

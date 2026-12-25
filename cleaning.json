@@ -1,0 +1,2954 @@
+[
+  {
+    "sample": "  Mars rover  ",
+    "lines": [
+      "def clean(value):",
+      "    return value.strip()",
+      "text = \"  Mars rover  \"",
+      "result = clean(text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "def clean(value):",
+        "note": "def creates a function called clean. Parentheses name its input, value. The colon starts its body. Python saves the function now and waits for a call.",
+        "values": {
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "clean": "function"
+        },
+        "display": {
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "text = \"  Mars rover  \"",
+        "note": "Assign the quoted original to text. Quotes show its boundaries.",
+        "values": {
+          "text": "  Mars rover  ",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'  Mars rover  '",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = clean(text)",
+        "note": "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.",
+        "values": {
+          "text": "  Mars rover  ",
+          "clean": "clean",
+          "local value": "  Mars rover  "
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str"
+        },
+        "display": {
+          "text": "'  Mars rover  '",
+          "clean": "'clean'",
+          "local value": "'  Mars rover  '"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    return value.strip()",
+        "note": "Four spaces place this line inside clean. The dot selects strip and () calls it to trim the edges. return sends the new string back and ends this call.",
+        "values": {
+          "text": "  Mars rover  ",
+          "clean": "clean",
+          "local value": "  Mars rover  ",
+          "returned": "Mars rover"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "returned": "str"
+        },
+        "display": {
+          "text": "'  Mars rover  '",
+          "clean": "'clean'",
+          "local value": "'  Mars rover  '",
+          "returned": "'Mars rover'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = clean(text)",
+        "note": "The call is complete. The equals sign stores the returned string under result. The local names are no longer in scope.",
+        "values": {
+          "text": "  Mars rover  ",
+          "result": "Mars rover",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'  Mars rover  '",
+          "result": "'Mars rover'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Parentheses pass result to print. Printing displays it. The earlier return handed it back without displaying anything.",
+        "values": {
+          "text": "  Mars rover  ",
+          "result": "Mars rover",
+          "clean": "clean"
+        },
+        "output": "Mars rover\n",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'  Mars rover  '",
+          "result": "'Mars rover'",
+          "clean": "'clean'"
+        }
+      }
+    ],
+    "questions": [
+      "___\ntext = \"  Mars rover  \"\nresult = clean(text)\nprint(result)",
+      "___\ntext = \"  signal  \"\nresult = decode(text)\nprint(result)"
+    ],
+    "answers": [
+      "def clean(value):\n    return value.strip()",
+      "def decode(packet):\n    return packet.strip()"
+    ],
+    "prompt": "  Moon  ",
+    "prediction": "Moon"
+  },
+  {
+    "sample": "red_alert",
+    "lines": [
+      "def clean(value, separator):",
+      "    return value.replace(separator, \" \")",
+      "text = \"red_alert\"",
+      "result = clean(text, \"_\")",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "def clean(value, separator):",
+        "note": "The comma separates two parameters. These are local names for the inputs, in the order supplied by the caller. The colon begins the indented body.",
+        "values": {
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "clean": "function"
+        },
+        "display": {
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "text = \"red_alert\"",
+        "note": "Assign the quoted original to text. Quotes show its boundaries.",
+        "values": {
+          "text": "red_alert",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'red_alert'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = clean(text, \"_\")",
+        "note": "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.",
+        "values": {
+          "text": "red_alert",
+          "clean": "clean",
+          "local value": "red_alert",
+          "local separator": "_"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local separator": "str"
+        },
+        "display": {
+          "text": "'red_alert'",
+          "clean": "'clean'",
+          "local value": "'red_alert'",
+          "local separator": "'_'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    return value.replace(separator, \" \")",
+        "note": "The dot selects replace. Its first input is the separator. The second is one quoted space. Return the changed copy to the caller.",
+        "values": {
+          "text": "red_alert",
+          "clean": "clean",
+          "local value": "red_alert",
+          "local separator": "_",
+          "returned": "red alert"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local separator": "str",
+          "returned": "str"
+        },
+        "display": {
+          "text": "'red_alert'",
+          "clean": "'clean'",
+          "local value": "'red_alert'",
+          "local separator": "'_'",
+          "returned": "'red alert'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = clean(text, \"_\")",
+        "note": "The call is complete. The equals sign stores the returned string under result. The local names are no longer in scope.",
+        "values": {
+          "text": "red_alert",
+          "result": "red alert",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'red_alert'",
+          "result": "'red alert'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Parentheses pass result to print. Printing displays it. The earlier return handed it back without displaying anything.",
+        "values": {
+          "text": "red_alert",
+          "result": "red alert",
+          "clean": "clean"
+        },
+        "output": "red alert\n",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'red_alert'",
+          "result": "'red alert'",
+          "clean": "'clean'"
+        }
+      }
+    ],
+    "questions": [
+      "___\ntext = \"red_alert\"\nresult = clean(text, \"_\")\nprint(result)",
+      "___\ntext = \"all_clear\"\nresult = decode(text, \"_\")\nprint(result)"
+    ],
+    "answers": [
+      "def clean(value, separator):\n    return value.replace(separator, \" \")",
+      "def decode(packet, separator):\n    return packet.replace(separator, \" \")"
+    ],
+    "prompt": "go_now",
+    "prediction": "go now"
+  },
+  {
+    "sample": "Café",
+    "lines": [
+      "from unicodedata import normalize",
+      "def clean(value):",
+      "    return normalize(\"NFC\", value)",
+      "text = \"Café\"",
+      "result = clean(text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from unicodedata import normalize",
+        "note": "from names a built-in Python library. import makes its normalize function available by name.",
+        "values": {
+          "normalize": "normalize"
+        },
+        "output": "",
+        "types": {
+          "normalize": "builtin_function_or_method"
+        },
+        "display": {
+          "normalize": "'normalize'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "def clean(value):",
+        "note": "Define clean with one parameter named value. The indented line will run when called.",
+        "values": {
+          "normalize": "normalize",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "normalize": "builtin_function_or_method",
+          "clean": "function"
+        },
+        "display": {
+          "normalize": "'normalize'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "text = \"Café\"",
+        "note": "Assign the quoted original to text. Quotes show its boundaries.",
+        "values": {
+          "text": "Café",
+          "normalize": "normalize",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "normalize": "builtin_function_or_method",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'Café'",
+          "normalize": "'normalize'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "result = clean(text)",
+        "note": "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.",
+        "values": {
+          "text": "Café",
+          "normalize": "normalize",
+          "clean": "clean",
+          "local value": "Café"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "normalize": "builtin_function_or_method",
+          "clean": "function",
+          "local value": "str"
+        },
+        "display": {
+          "text": "'Café'",
+          "normalize": "'normalize'",
+          "clean": "'clean'",
+          "local value": "'Café'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    return normalize(\"NFC\", value)",
+        "note": "Call normalize with a quoted form name, then the text. NFC combines canonically equivalent sequences where possible. Return the normalised string.",
+        "values": {
+          "text": "Café",
+          "normalize": "normalize",
+          "clean": "clean",
+          "local value": "Café",
+          "returned": "Café"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "normalize": "builtin_function_or_method",
+          "clean": "function",
+          "local value": "str",
+          "returned": "str"
+        },
+        "display": {
+          "text": "'Café'",
+          "normalize": "'normalize'",
+          "clean": "'clean'",
+          "local value": "'Café'",
+          "returned": "'Café'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "result = clean(text)",
+        "note": "The call is complete. The equals sign stores the returned string under result. The local names are no longer in scope.",
+        "values": {
+          "text": "Café",
+          "result": "Café",
+          "normalize": "normalize",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "normalize": "builtin_function_or_method",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'Café'",
+          "result": "'Café'",
+          "normalize": "'normalize'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "print(result)",
+        "note": "Parentheses pass result to print. Printing displays it. The earlier return handed it back without displaying anything.",
+        "values": {
+          "text": "Café",
+          "result": "Café",
+          "normalize": "normalize",
+          "clean": "clean"
+        },
+        "output": "Café\n",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "normalize": "builtin_function_or_method",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'Café'",
+          "result": "'Café'",
+          "normalize": "'normalize'",
+          "clean": "'clean'"
+        }
+      }
+    ],
+    "questions": [
+      "from unicodedata import normalize\ndef clean(value):\n    ___\ntext = \"Café\"\nresult = clean(text)\nprint(result)",
+      "from unicodedata import normalize\ndef decode(packet):\n    ___\ntext = \"réseau\"\nresult = decode(text)\nprint(result)"
+    ],
+    "answers": [
+      "return normalize(\"NFC\", value)",
+      "return normalize(\"NFC\", packet)"
+    ],
+    "prompt": "é",
+    "prediction": "é"
+  },
+  {
+    "sample": "C++ or C?",
+    "lines": [
+      "def clean(value):",
+      "    for mark in \"!?.,+\":",
+      "        value = value.replace(mark, \"\")",
+      "    return value",
+      "text = \"C++ or C?\"",
+      "result = clean(text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "def clean(value):",
+        "note": "Define a function that will receive the text under the name value.",
+        "values": {
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "clean": "function"
+        },
+        "display": {
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "text = \"C++ or C?\"",
+        "note": "Assign the quoted original to text. Quotes show its boundaries.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "result = clean(text)",
+        "note": "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C?"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C?'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    for mark in \"!?.,+\":",
+        "note": "A loop can visit a string one character at a time. Assign each listed mark to the local name mark. The colon starts a nested block.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C?",
+          "local mark": "!"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C?'",
+          "local mark": "'!'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "        value = value.replace(mark, \"\")",
+        "note": "Eight spaces put this line inside the loop and the function. Empty quotes mean no characters. Replace all copies of this mark, then reassign the local name.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C?",
+          "local mark": "!"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C?'",
+          "local mark": "'!'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    for mark in \"!?.,+\":",
+        "note": "A loop can visit a string one character at a time. Assign each listed mark to the local name mark. The colon starts a nested block.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C?",
+          "local mark": "?"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C?'",
+          "local mark": "'?'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "        value = value.replace(mark, \"\")",
+        "note": "Eight spaces put this line inside the loop and the function. Empty quotes mean no characters. Replace all copies of this mark, then reassign the local name.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C",
+          "local mark": "?"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C'",
+          "local mark": "'?'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    for mark in \"!?.,+\":",
+        "note": "A loop can visit a string one character at a time. Assign each listed mark to the local name mark. The colon starts a nested block.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C",
+          "local mark": "."
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C'",
+          "local mark": "'.'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "        value = value.replace(mark, \"\")",
+        "note": "Eight spaces put this line inside the loop and the function. Empty quotes mean no characters. Replace all copies of this mark, then reassign the local name.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C",
+          "local mark": "."
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C'",
+          "local mark": "'.'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    for mark in \"!?.,+\":",
+        "note": "A loop can visit a string one character at a time. Assign each listed mark to the local name mark. The colon starts a nested block.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C",
+          "local mark": ","
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C'",
+          "local mark": "','"
+        }
+      },
+      {
+        "number": 3,
+        "line": "        value = value.replace(mark, \"\")",
+        "note": "Eight spaces put this line inside the loop and the function. Empty quotes mean no characters. Replace all copies of this mark, then reassign the local name.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C",
+          "local mark": ","
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C'",
+          "local mark": "','"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    for mark in \"!?.,+\":",
+        "note": "A loop can visit a string one character at a time. Assign each listed mark to the local name mark. The colon starts a nested block.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C++ or C",
+          "local mark": "+"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C++ or C'",
+          "local mark": "'+'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "        value = value.replace(mark, \"\")",
+        "note": "Eight spaces put this line inside the loop and the function. Empty quotes mean no characters. Replace all copies of this mark, then reassign the local name.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C or C",
+          "local mark": "+"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C or C'",
+          "local mark": "'+'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    for mark in \"!?.,+\":",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C or C",
+          "local mark": "+"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C or C'",
+          "local mark": "'+'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    return value",
+        "note": "Back at four spaces, the loop has finished. Return the final local string. The caller still has the original text.",
+        "values": {
+          "text": "C++ or C?",
+          "clean": "clean",
+          "local value": "C or C",
+          "local mark": "+",
+          "returned": "C or C"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local mark": "str",
+          "returned": "str"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "clean": "'clean'",
+          "local value": "'C or C'",
+          "local mark": "'+'",
+          "returned": "'C or C'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "result = clean(text)",
+        "note": "The call is complete. The equals sign stores the returned string under result. The local names are no longer in scope.",
+        "values": {
+          "text": "C++ or C?",
+          "result": "C or C",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "result": "'C or C'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "print(result)",
+        "note": "Parentheses pass result to print. Printing displays it. The earlier return handed it back without displaying anything.",
+        "values": {
+          "text": "C++ or C?",
+          "result": "C or C",
+          "clean": "clean"
+        },
+        "output": "C or C\n",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'C++ or C?'",
+          "result": "'C or C'",
+          "clean": "'clean'"
+        }
+      }
+    ],
+    "questions": [
+      "def clean(value):\n    for mark in \"!?.,+\":\n        ___\n    return value\ntext = \"C++ or C?\"\nresult = clean(text)\nprint(result)",
+      "def decode(packet):\n    for mark in \"!?.,+\":\n        ___\n    return packet\ntext = \"ping?\"\nresult = decode(text)\nprint(result)"
+    ],
+    "answers": [
+      "value = value.replace(mark, \"\")",
+      "packet = packet.replace(mark, \"\")"
+    ],
+    "prompt": "go!",
+    "prediction": "go"
+  },
+  {
+    "sample": "the robot is not safe",
+    "lines": [
+      "def clean(value):",
+      "    stop = [\"the\", \"is\"]",
+      "    kept = []",
+      "    for word in value.split():",
+      "        if word not in stop:",
+      "            kept.append(word)",
+      "    return \" \".join(kept)",
+      "text = \"the robot is not safe\"",
+      "result = clean(text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "def clean(value):",
+        "note": "Define a reusable filter. Its input is named value inside the function.",
+        "values": {
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "clean": "function"
+        },
+        "display": {
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "text = \"the robot is not safe\"",
+        "note": "Assign the quoted original to text. Quotes show its boundaries.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "result = clean(text)",
+        "note": "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    stop = [\"the\", \"is\"]",
+        "note": "Square brackets build a list. The comma separates two exact strings to leave out. Keep not because it can reverse the meaning.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ]
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    kept = []",
+        "note": "Empty square brackets make an empty list to collect words.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": []
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "[]"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Call split to separate text at whitespace. The loop gives each successive piece the local name word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [],
+          "local word": "the"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "[]",
+          "local word": "'the'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        if word not in stop:",
+        "note": "not in checks that this word is absent from the list. Only then does Python run the more deeply indented line. Skip this word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [],
+          "local word": "the"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "[]",
+          "local word": "'the'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Call split to separate text at whitespace. The loop gives each successive piece the local name word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [],
+          "local word": "robot"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "[]",
+          "local word": "'robot'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        if word not in stop:",
+        "note": "not in checks that this word is absent from the list. Only then does Python run the more deeply indented line. Keep this word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [],
+          "local word": "robot"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "[]",
+          "local word": "'robot'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "            kept.append(word)",
+        "note": "The dot selects append. Parentheses pass the current word. This changes the list in place, so there is no assignment.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot"
+          ],
+          "local word": "robot"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot']",
+          "local word": "'robot'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Call split to separate text at whitespace. The loop gives each successive piece the local name word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot"
+          ],
+          "local word": "is"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot']",
+          "local word": "'is'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        if word not in stop:",
+        "note": "not in checks that this word is absent from the list. Only then does Python run the more deeply indented line. Skip this word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot"
+          ],
+          "local word": "is"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot']",
+          "local word": "'is'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Call split to separate text at whitespace. The loop gives each successive piece the local name word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot"
+          ],
+          "local word": "not"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot']",
+          "local word": "'not'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        if word not in stop:",
+        "note": "not in checks that this word is absent from the list. Only then does Python run the more deeply indented line. Keep this word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot"
+          ],
+          "local word": "not"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot']",
+          "local word": "'not'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "            kept.append(word)",
+        "note": "The dot selects append. Parentheses pass the current word. This changes the list in place, so there is no assignment.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot",
+            "not"
+          ],
+          "local word": "not"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot', 'not']",
+          "local word": "'not'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Call split to separate text at whitespace. The loop gives each successive piece the local name word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot",
+            "not"
+          ],
+          "local word": "safe"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot', 'not']",
+          "local word": "'safe'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        if word not in stop:",
+        "note": "not in checks that this word is absent from the list. Only then does Python run the more deeply indented line. Keep this word.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot",
+            "not"
+          ],
+          "local word": "safe"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot', 'not']",
+          "local word": "'safe'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "            kept.append(word)",
+        "note": "The dot selects append. Parentheses pass the current word. This changes the list in place, so there is no assignment.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot",
+            "not",
+            "safe"
+          ],
+          "local word": "safe"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot', 'not', 'safe']",
+          "local word": "'safe'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot",
+            "not",
+            "safe"
+          ],
+          "local word": "safe"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot', 'not', 'safe']",
+          "local word": "'safe'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    return \" \".join(kept)",
+        "note": "Outside the loop, join the kept words with one space and return that string. Extra whitespace is lost too.",
+        "values": {
+          "text": "the robot is not safe",
+          "clean": "clean",
+          "local value": "the robot is not safe",
+          "local stop": [
+            "the",
+            "is"
+          ],
+          "local kept": [
+            "robot",
+            "not",
+            "safe"
+          ],
+          "local word": "safe",
+          "returned": "robot not safe"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stop": "list",
+          "local kept": "list",
+          "local word": "str",
+          "returned": "str"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "clean": "'clean'",
+          "local value": "'the robot is not safe'",
+          "local stop": "['the', 'is']",
+          "local kept": "['robot', 'not', 'safe']",
+          "local word": "'safe'",
+          "returned": "'robot not safe'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "result = clean(text)",
+        "note": "The call is complete. The equals sign stores the returned string under result. The local names are no longer in scope.",
+        "values": {
+          "text": "the robot is not safe",
+          "result": "robot not safe",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "result": "'robot not safe'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 10,
+        "line": "print(result)",
+        "note": "Parentheses pass result to print. Printing displays it. The earlier return handed it back without displaying anything.",
+        "values": {
+          "text": "the robot is not safe",
+          "result": "robot not safe",
+          "clean": "clean"
+        },
+        "output": "robot not safe\n",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'the robot is not safe'",
+          "result": "'robot not safe'",
+          "clean": "'clean'"
+        }
+      }
+    ],
+    "questions": [
+      "def clean(value):\n    stop = [\"the\", \"is\"]\n    kept = []\n    for word in value.split():\n        ___\n            kept.append(word)\n    return \" \".join(kept)\ntext = \"the robot is not safe\"\nresult = clean(text)\nprint(result)",
+      "def decode(packet):\n    stop = [\"the\", \"is\"]\n    kept = []\n    for token in packet.split():\n        ___\n            kept.append(token)\n    return \" \".join(kept)\ntext = \"the alarm is not ready\"\nresult = decode(text)\nprint(result)"
+    ],
+    "answers": [
+      "if word not in stop:",
+      "if token not in stop:"
+    ],
+    "prompt": "the dog is fast",
+    "prediction": "dog fast"
+  },
+  {
+    "sample": "playing running spring singing",
+    "lines": [
+      "def clean(value):",
+      "    stems = []",
+      "    for word in value.split():",
+      "        stem = word.removesuffix(\"ing\")",
+      "        stems.append(stem)",
+      "    return \" \".join(stems)",
+      "text = \"playing running spring singing\"",
+      "result = clean(text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "def clean(value):",
+        "note": "Define a tiny suffix rule for a text input. This is a deliberately limited stemmer.",
+        "values": {
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "clean": "function"
+        },
+        "display": {
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "text = \"playing running spring singing\"",
+        "note": "Assign the quoted original to text. Quotes show its boundaries.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "result = clean(text)",
+        "note": "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    stems = []",
+        "note": "Make an empty list to collect the pieces left after trimming.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": []
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "[]"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    for word in value.split():",
+        "note": "Call split and visit each whitespace-separated word in order.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [],
+          "local word": "playing"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "[]",
+          "local word": "'playing'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "        stem = word.removesuffix(\"ing\")",
+        "note": "The dot selects removesuffix. Remove one exact ending if present. Otherwise keep the word. Save the returned string as stem.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [],
+          "local word": "playing",
+          "local stem": "play"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "[]",
+          "local word": "'playing'",
+          "local stem": "'play'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        stems.append(stem)",
+        "note": "Append the current stem to the list in place. The loop then checks for another word.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play"
+          ],
+          "local word": "playing",
+          "local stem": "play"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play']",
+          "local word": "'playing'",
+          "local stem": "'play'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    for word in value.split():",
+        "note": "Call split and visit each whitespace-separated word in order.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play"
+          ],
+          "local word": "running",
+          "local stem": "play"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play']",
+          "local word": "'running'",
+          "local stem": "'play'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "        stem = word.removesuffix(\"ing\")",
+        "note": "The dot selects removesuffix. Remove one exact ending if present. Otherwise keep the word. Save the returned string as stem.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play"
+          ],
+          "local word": "running",
+          "local stem": "runn"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play']",
+          "local word": "'running'",
+          "local stem": "'runn'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        stems.append(stem)",
+        "note": "Append the current stem to the list in place. The loop then checks for another word.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn"
+          ],
+          "local word": "running",
+          "local stem": "runn"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn']",
+          "local word": "'running'",
+          "local stem": "'runn'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    for word in value.split():",
+        "note": "Call split and visit each whitespace-separated word in order.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn"
+          ],
+          "local word": "spring",
+          "local stem": "runn"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn']",
+          "local word": "'spring'",
+          "local stem": "'runn'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "        stem = word.removesuffix(\"ing\")",
+        "note": "The dot selects removesuffix. Remove one exact ending if present. Otherwise keep the word. Save the returned string as stem.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn"
+          ],
+          "local word": "spring",
+          "local stem": "spr"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn']",
+          "local word": "'spring'",
+          "local stem": "'spr'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        stems.append(stem)",
+        "note": "Append the current stem to the list in place. The loop then checks for another word.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn",
+            "spr"
+          ],
+          "local word": "spring",
+          "local stem": "spr"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn', 'spr']",
+          "local word": "'spring'",
+          "local stem": "'spr'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    for word in value.split():",
+        "note": "Call split and visit each whitespace-separated word in order.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn",
+            "spr"
+          ],
+          "local word": "singing",
+          "local stem": "spr"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn', 'spr']",
+          "local word": "'singing'",
+          "local stem": "'spr'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "        stem = word.removesuffix(\"ing\")",
+        "note": "The dot selects removesuffix. Remove one exact ending if present. Otherwise keep the word. Save the returned string as stem.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn",
+            "spr"
+          ],
+          "local word": "singing",
+          "local stem": "sing"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn', 'spr']",
+          "local word": "'singing'",
+          "local stem": "'sing'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        stems.append(stem)",
+        "note": "Append the current stem to the list in place. The loop then checks for another word.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn",
+            "spr",
+            "sing"
+          ],
+          "local word": "singing",
+          "local stem": "sing"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn', 'spr', 'sing']",
+          "local word": "'singing'",
+          "local stem": "'sing'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    for word in value.split():",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn",
+            "spr",
+            "sing"
+          ],
+          "local word": "singing",
+          "local stem": "sing"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn', 'spr', 'sing']",
+          "local word": "'singing'",
+          "local stem": "'sing'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "    return \" \".join(stems)",
+        "note": "Join the pieces with one space after the loop. A stem may have no dictionary entry.",
+        "values": {
+          "text": "playing running spring singing",
+          "clean": "clean",
+          "local value": "playing running spring singing",
+          "local stems": [
+            "play",
+            "runn",
+            "spr",
+            "sing"
+          ],
+          "local word": "singing",
+          "local stem": "sing",
+          "returned": "play runn spr sing"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local stems": "list",
+          "local word": "str",
+          "local stem": "str",
+          "returned": "str"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "clean": "'clean'",
+          "local value": "'playing running spring singing'",
+          "local stems": "['play', 'runn', 'spr', 'sing']",
+          "local word": "'singing'",
+          "local stem": "'sing'",
+          "returned": "'play runn spr sing'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "result = clean(text)",
+        "note": "The call is complete. The equals sign stores the returned string under result. The local names are no longer in scope.",
+        "values": {
+          "text": "playing running spring singing",
+          "result": "play runn spr sing",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "result": "'play runn spr sing'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "print(result)",
+        "note": "Parentheses pass result to print. Printing displays it. The earlier return handed it back without displaying anything.",
+        "values": {
+          "text": "playing running spring singing",
+          "result": "play runn spr sing",
+          "clean": "clean"
+        },
+        "output": "play runn spr sing\n",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'playing running spring singing'",
+          "result": "'play runn spr sing'",
+          "clean": "'clean'"
+        }
+      }
+    ],
+    "questions": [
+      "def clean(value):\n    stems = []\n    for word in value.split():\n        ___\n        stems.append(stem)\n    return \" \".join(stems)\ntext = \"playing running spring singing\"\nresult = clean(text)\nprint(result)",
+      "def decode(packet):\n    stems = []\n    for token in packet.split():\n        ___\n        stems.append(stem)\n    return \" \".join(stems)\ntext = \"scanning\"\nresult = decode(text)\nprint(result)"
+    ],
+    "answers": [
+      "stem = word.removesuffix(\"ing\")",
+      "stem = token.removesuffix(\"ing\")"
+    ],
+    "prompt": "jumping",
+    "prediction": "jump"
+  },
+  {
+    "sample": "dogs went running home",
+    "lines": [
+      "def clean(value):",
+      "    forms = {\"dogs\": \"dog\", \"mice\": \"mouse\", \"went\": \"go\", \"running\": \"run\"}",
+      "    lemmas = []",
+      "    for word in value.split():",
+      "        lemma = forms.get(word, word)",
+      "        lemmas.append(lemma)",
+      "    return \" \".join(lemmas)",
+      "text = \"dogs went running home\"",
+      "result = clean(text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "def clean(value):",
+        "note": "Define a small lookup function. Its dictionary assumes particular meanings for a few English words.",
+        "values": {
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "clean": "function"
+        },
+        "display": {
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "text = \"dogs went running home\"",
+        "note": "Assign the quoted original to text. Quotes show its boundaries.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "result = clean(text)",
+        "note": "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "    forms = {\"dogs\": \"dog\", \"mice\": \"mouse\", \"went\": \"go\", \"running\": \"run\"}",
+        "note": "Curly brackets enclose a dictionary. Each colon links an observed form to its base form. Commas separate pairs.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          }
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}"
+        }
+      },
+      {
+        "number": 3,
+        "line": "    lemmas = []",
+        "note": "Start an empty list of base forms, called lemmas.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": []
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "[]"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Split the sentence at whitespace. Take each word in order.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [],
+          "local word": "dogs"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "[]",
+          "local word": "'dogs'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        lemma = forms.get(word, word)",
+        "note": "The first word is the key. The second is the fallback if the key is missing. Store the returned base form or the unchanged word.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [],
+          "local word": "dogs",
+          "local lemma": "dog"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "[]",
+          "local word": "'dogs'",
+          "local lemma": "'dog'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "        lemmas.append(lemma)",
+        "note": "Append this base form to the list in place, then check for another word.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog"
+          ],
+          "local word": "dogs",
+          "local lemma": "dog"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog']",
+          "local word": "'dogs'",
+          "local lemma": "'dog'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Split the sentence at whitespace. Take each word in order.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog"
+          ],
+          "local word": "went",
+          "local lemma": "dog"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog']",
+          "local word": "'went'",
+          "local lemma": "'dog'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        lemma = forms.get(word, word)",
+        "note": "The first word is the key. The second is the fallback if the key is missing. Store the returned base form or the unchanged word.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog"
+          ],
+          "local word": "went",
+          "local lemma": "go"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog']",
+          "local word": "'went'",
+          "local lemma": "'go'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "        lemmas.append(lemma)",
+        "note": "Append this base form to the list in place, then check for another word.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go"
+          ],
+          "local word": "went",
+          "local lemma": "go"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go']",
+          "local word": "'went'",
+          "local lemma": "'go'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Split the sentence at whitespace. Take each word in order.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go"
+          ],
+          "local word": "running",
+          "local lemma": "go"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go']",
+          "local word": "'running'",
+          "local lemma": "'go'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        lemma = forms.get(word, word)",
+        "note": "The first word is the key. The second is the fallback if the key is missing. Store the returned base form or the unchanged word.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go"
+          ],
+          "local word": "running",
+          "local lemma": "run"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go']",
+          "local word": "'running'",
+          "local lemma": "'run'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "        lemmas.append(lemma)",
+        "note": "Append this base form to the list in place, then check for another word.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go",
+            "run"
+          ],
+          "local word": "running",
+          "local lemma": "run"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go', 'run']",
+          "local word": "'running'",
+          "local lemma": "'run'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "Split the sentence at whitespace. Take each word in order.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go",
+            "run"
+          ],
+          "local word": "home",
+          "local lemma": "run"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go', 'run']",
+          "local word": "'home'",
+          "local lemma": "'run'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "        lemma = forms.get(word, word)",
+        "note": "The first word is the key. The second is the fallback if the key is missing. Store the returned base form or the unchanged word.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go",
+            "run"
+          ],
+          "local word": "home",
+          "local lemma": "home"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go', 'run']",
+          "local word": "'home'",
+          "local lemma": "'home'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "        lemmas.append(lemma)",
+        "note": "Append this base form to the list in place, then check for another word.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go",
+            "run",
+            "home"
+          ],
+          "local word": "home",
+          "local lemma": "home"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go', 'run', 'home']",
+          "local word": "'home'",
+          "local lemma": "'home'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    for word in value.split():",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go",
+            "run",
+            "home"
+          ],
+          "local word": "home",
+          "local lemma": "home"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go', 'run', 'home']",
+          "local word": "'home'",
+          "local lemma": "'home'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    return \" \".join(lemmas)",
+        "note": "Join the base forms with one space. Return the resulting string to the caller.",
+        "values": {
+          "text": "dogs went running home",
+          "clean": "clean",
+          "local value": "dogs went running home",
+          "local forms": {
+            "dogs": "dog",
+            "mice": "mouse",
+            "went": "go",
+            "running": "run"
+          },
+          "local lemmas": [
+            "dog",
+            "go",
+            "run",
+            "home"
+          ],
+          "local word": "home",
+          "local lemma": "home",
+          "returned": "dog go run home"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "clean": "function",
+          "local value": "str",
+          "local forms": "dict",
+          "local lemmas": "list",
+          "local word": "str",
+          "local lemma": "str",
+          "returned": "str"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "clean": "'clean'",
+          "local value": "'dogs went running home'",
+          "local forms": "{'dogs': 'dog', 'mice': 'mouse', 'went': 'go', 'running': 'run'}",
+          "local lemmas": "['dog', 'go', 'run', 'home']",
+          "local word": "'home'",
+          "local lemma": "'home'",
+          "returned": "'dog go run home'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "result = clean(text)",
+        "note": "The call is complete. The equals sign stores the returned string under result. The local names are no longer in scope.",
+        "values": {
+          "text": "dogs went running home",
+          "result": "dog go run home",
+          "clean": "clean"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "result": "'dog go run home'",
+          "clean": "'clean'"
+        }
+      },
+      {
+        "number": 10,
+        "line": "print(result)",
+        "note": "Parentheses pass result to print. Printing displays it. The earlier return handed it back without displaying anything.",
+        "values": {
+          "text": "dogs went running home",
+          "result": "dog go run home",
+          "clean": "clean"
+        },
+        "output": "dog go run home\n",
+        "types": {
+          "text": "str",
+          "result": "str",
+          "clean": "function"
+        },
+        "display": {
+          "text": "'dogs went running home'",
+          "result": "'dog go run home'",
+          "clean": "'clean'"
+        }
+      }
+    ],
+    "questions": [
+      "def clean(value):\n    forms = {\"dogs\": \"dog\", \"mice\": \"mouse\", \"went\": \"go\", \"running\": \"run\"}\n    lemmas = []\n    for word in value.split():\n        ___\n        lemmas.append(lemma)\n    return \" \".join(lemmas)\ntext = \"dogs went running home\"\nresult = clean(text)\nprint(result)",
+      "def decode(packet):\n    forms = {\"dogs\": \"dog\", \"mice\": \"mouse\", \"went\": \"go\", \"running\": \"run\"}\n    lemmas = []\n    for token in packet.split():\n        ___\n        lemmas.append(lemma)\n    return \" \".join(lemmas)\ntext = \"dogs returned\"\nresult = decode(text)\nprint(result)"
+    ],
+    "answers": [
+      "lemma = forms.get(word, word)",
+      "lemma = forms.get(token, token)"
+    ],
+    "prompt": "mice went",
+    "prediction": "mouse go"
+  }
+]

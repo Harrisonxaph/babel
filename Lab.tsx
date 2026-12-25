@@ -1,5 +1,7 @@
+import { Cleaning } from "./CleaningLab";
+import cleaning from "./cleaning.json" with { type: "json" };
 import { Tally } from "./Tally";
-import { moduleStart } from "./lessons";
+import { moduleOf, modules } from "./lessons";
 import { recording, reasoning } from "./playback";
 import recordings from "./intelligence.json" with { type: "json" };
 import { Disassembly } from "./Disassembly";
@@ -73,7 +75,7 @@ function Trace({ i, log }: { i: number; log: Log }) {
             <span>{k + 1}</span>
             {line
               .split(
-                /("[^"]*"|print|len|lower|upper|strip|replace|join|split|\bfor\b|\bin\b|\bif\b|Counter|most_common|get|import|from)/g,
+                /("[^"]*"|print|len|lower|upper|strip|replace|join|split|\bfor\b|\bin\b|\bif\b|def|return|normalize|removesuffix|Counter|most_common|get|import|from)/g,
               )
               .map((part, j) => (
                 <b
@@ -88,6 +90,12 @@ function Trace({ i, log }: { i: number; log: Log }) {
           </code>
         ))}
       </div>
+      {i >= 19 && (
+        <p className="fine codeHelp">
+          Each number marks one Python line, even when the text wraps.
+          Indentation shows which instructions belong together.
+        </p>
+      )}
       <div className="controls">
         <button aria-label="Restart" onClick={() => move(0)}>
           <RotateCcw />
@@ -325,8 +333,11 @@ export function Practice({
     [message, say] = useState(""),
     [hint, help] = useState(false);
   const lesson = lessons[i],
-    trace = i >= 13 ? recordings[i - 13] : traces[i],
+    trace =
+      i >= 19 ? cleaning[i - 19] : i >= 13 ? recordings[i - 13] : traces[i],
     name = mode === 3 ? "signal" : i >= 8 && i <= 11 ? "words" : "text";
+  const fullFunction = mode > 0 && (i === 19 || i === 20);
+  const Field = fullFunction ? "textarea" : "input";
   const answer = mode ? trace.answers[Number(mode === 3)] : trace.prediction;
   const task = ["Prediction", "Repair", "Implementation", "Transfer"] as const;
   function check() {
@@ -375,20 +386,38 @@ export function Practice({
             <>
               <p>
                 {mode === 1
-                  ? "Repair the proposed line."
+                  ? fullFunction
+                    ? "Repair the proposed function."
+                    : "Repair the proposed line."
                   : mode === 3
                     ? "A satellite receives signals. Complete its script."
-                    : "Fill in the missing line."}{" "}
-                {lesson[5]} Enter the line without leading spaces. The blank
-                supplies the indentation.
+                    : fullFunction
+                      ? "Write the missing function."
+                      : "Fill in the missing line."}{" "}
+                {mode === 3 && fullFunction
+                  ? lesson[5]
+                      .replace("clean", "decode")
+                      .replace("value", "packet")
+                  : lesson[5]}{" "}
+                {fullFunction
+                  ? "Write both lines. Start the return line with four spaces."
+                  : "Enter the line without leading spaces. The blank supplies the indentation."}
               </p>
-              <pre>{recordings[i - 13].questions[Number(mode === 3)]}</pre>
+              <pre>
+                {
+                  (i >= 19 ? cleaning[i - 19] : recordings[i - 13]).questions[
+                    Number(mode === 3)
+                  ]
+                }
+              </pre>
             </>
           ) : (
             <p>
               With <code>{show(trace.prompt)}</code> instead of the sample, what
-              is the last printed line? Enter the output exactly. Use straight
-              single quotes inside collections.
+              is the last printed line? Enter the output exactly.{" "}
+              {i >= 19
+                ? "Use the recorded rule, with no surrounding quotes."
+                : "Use straight single quotes inside collections."}
             </p>
           )}
         </>
@@ -423,7 +452,7 @@ export function Practice({
           Python-tested answer. Other valid forms may differ. No code runs here.
         </p>
       )}
-      <input
+      <Field
         aria-label="Your answer"
         autoCapitalize="off"
         autoCorrect="off"
@@ -435,6 +464,20 @@ export function Practice({
         }}
       />
       <div className="row">
+        {fullFunction && (
+          <button
+            onClick={(event) => {
+              const area = event.currentTarget
+                .closest("section")
+                ?.querySelector("textarea");
+              area?.focus();
+              set(value + "\n    ");
+              say("");
+            }}
+          >
+            New indented line
+          </button>
+        )}
         <button className="primary" onClick={check}>
           Check answer
         </button>
@@ -460,35 +503,40 @@ export function Lab({
 }) {
   useEffect(() => {
     const active = document.querySelector<HTMLElement>(".track [aria-current]");
-    if (active?.parentElement)
-      active.parentElement.scrollLeft =
-        active.offsetLeft -
-        active.parentElement.clientWidth / 2 +
-        active.clientWidth / 2;
+    const track = active?.parentElement;
+    if (!active || !track) return;
+    function center() {
+      if (active && track)
+        track.scrollLeft =
+          active.offsetLeft - (track.clientWidth - active.clientWidth) / 2;
+    }
+    center();
+    window.addEventListener("resize", center);
+    return () => window.removeEventListener("resize", center);
   }, [i]);
   return (
     <>
       <div className="modules">
-        <button aria-pressed={i < 7} onClick={() => go(0)}>
-          01 · Word Laboratory
-        </button>
-        <button aria-pressed={moduleStart(i) === 7} onClick={() => go(7)}>
-          02 · Text Disassembly
-        </button>
-        <button aria-pressed={i >= 13} onClick={() => go(13)}>
-          03 · Word Intelligence
-        </button>
+        {modules.map((m, k) => (
+          <button
+            key={m.start}
+            aria-pressed={moduleOf(i) === m}
+            onClick={() => go(m.start)}
+          >
+            0{k + 1} · {m.title}
+          </button>
+        ))}
       </div>
       <div className="track">
         {lessons.map(
           ([x], k) =>
-            moduleStart(i) === moduleStart(k) && (
+            moduleOf(i) === moduleOf(k) && (
               <button
                 key={k}
                 aria-current={i === k ? "step" : undefined}
                 onClick={() => go(k)}
               >
-                <span>{k - moduleStart(k) + 1}</span>
+                <span>{k - moduleOf(k).start + 1}</span>
                 {x}
               </button>
             ),
@@ -497,7 +545,9 @@ export function Lab({
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        {i >= 13 ? (
+        {i >= 19 ? (
+          <Cleaning i={i} observe={() => log("AI observation")} />
+        ) : i >= 13 ? (
           <Tally i={i} observe={() => log("AI observation")} />
         ) : i >= 7 ? (
           <Disassembly i={i} observe={() => log("AI observation")} />

@@ -17,3 +17,7 @@ Select the second occurrence of a repeated word. Explain its position in the sou
 ## M3 session
 
 Read the robot commands aloud. Predict which word comes next and why Python returns to the header. Compare a failed condition with a successful one. Follow one key through a second encounter, then replace the manual loop with Counter. Explain why an uppercase or punctuated command can change a ranking. Repair an update, implement the line from memory and transfer it to a satellite signal list.
+
+## M4 session
+
+Start with an everyday task, trimming a message. Predict what the caller receives if the body prints instead of returning. Write the two-line function, then add a separator parameter in the next lesson. Use NFC to inspect equivalent spellings. Try a fictional C++ job title and the robot message “the robot is not safe”. Identify which operation changes the meaning. Compare the suffix rule with a dictionary lookup on “running”. Explain why an unfamiliar form or ambiguous use may need a language-aware tool.
