@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Compass,
@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { Lab, Practice } from "./Lab";
+import { OfflineSettings } from "./OfflineSettings";
 import {
   academyTasks,
   attemptLevel,
@@ -104,29 +105,55 @@ function App() {
     [challenge, setChallenge] = useState<"academy" | "lessons">("academy"),
     [menu, open] = useState(false),
     [saved, save] = useState(false),
+    [canSave, setCanSave] = useState(stored !== null),
     [notice, tell] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const lastNavButton = useRef<HTMLButtonElement>(null);
   const currentModule = moduleOf(page === 0 ? 0 : p.lesson);
   const i = p.lesson,
     events = p.events;
   useEffect(() => {
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") open(false);
+    if (!menu) return;
+    closeButton.current?.focus();
+    const compact = window.matchMedia("(max-width: 1180px)");
+    const handleResize = () => {
+      if (compact.matches) return;
+      open(false);
+      requestAnimationFrame(() =>
+        heading.current?.focus({ preventScroll: true }),
+      );
     };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu();
+      }
+    };
+    compact.addEventListener("change", handleResize);
     document.addEventListener("keydown", escape);
-    return () => document.removeEventListener("keydown", escape);
-  }, []);
+    return () => {
+      compact.removeEventListener("change", handleResize);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [menu]);
   const done = new Set(
     events.filter((e) => e.kind === "Guided").map((e) => e.lesson),
   ).size;
   useEffect(() => {
     try {
-      if (stored === null && !notice.startsWith("Imported")) return;
+      if (!canSave) return;
       localStorage.setItem(key, JSON.stringify(p));
       save(true);
     } catch {
       save(false);
     }
-  }, [p]);
+  }, [p, canSave]);
+  function closeMenu() {
+    open(false);
+    requestAnimationFrame(() => menuToggle.current?.focus());
+  }
   function log(kind: Entry["kind"], pass = true, lesson = i) {
     update((old) => ({
       ...old,
@@ -143,6 +170,10 @@ function App() {
     } else if (k === 0 || k === 1 || k === 2) setAcademyResume(false);
     if (k === 1) log("Viewed", true, n);
     window.scrollTo(0, 0);
+    if (page !== k || menu)
+      requestAnimationFrame(() =>
+        heading.current?.focus({ preventScroll: true }),
+      );
   }
   const go = (n: number) => nav(1, n);
   function setAcademyResume(resume: boolean) {
@@ -169,8 +200,25 @@ function App() {
   }
   return (
     <>
-      <div className="top" role="banner">
-        <button aria-label="Navigation" onClick={() => open(!menu)}>
+      <a
+        href="#main-content"
+        className="skip-link"
+        inert={menu}
+        onClick={(event) => {
+          event.preventDefault();
+          heading.current?.focus();
+        }}
+      >
+        Skip to main content
+      </a>
+      <div className="top" role="banner" inert={menu}>
+        <button
+          ref={menuToggle}
+          aria-label="Navigation"
+          aria-controls="babel-navigation"
+          aria-expanded={menu}
+          onClick={() => open(true)}
+        >
           {menu ? <X /> : <Menu />}
         </button>
         <b>Babel</b>
@@ -181,21 +229,33 @@ function App() {
           {page === 3 ? "Local workspace" : saved ? "Saved locally" : "Unsaved"}
         </small>
       </div>
-      {menu && (
-        <button
-          aria-label="Close navigation"
-          className="shade"
-          onClick={() => open(false)}
-        />
-      )}
-      <aside className={menu ? "open" : ""}>
+      {menu && <div aria-hidden="true" className="shade" onClick={closeMenu} />}
+      <div
+        className={menu ? "sidebar open" : "sidebar"}
+        role={menu ? "dialog" : "complementary"}
+        aria-modal={menu || undefined}
+        aria-label={menu ? "Babel navigation" : undefined}
+        onKeyDown={(event) => {
+          if (!menu || event.key !== "Tab") return;
+          if (event.shiftKey && event.target === closeButton.current) {
+            event.preventDefault();
+            lastNavButton.current?.focus();
+          } else if (
+            !event.shiftKey &&
+            event.target === lastNavButton.current
+          ) {
+            event.preventDefault();
+            closeButton.current?.focus();
+          }
+        }}
+      >
         <div className="brand">
           <img src="/mark.svg" alt="" />
           Babel
         </div>
         <div className="academy">AI Engineering Academy</div>
-        <nav>
-          <button className="dismiss" onClick={() => open(false)}>
+        <nav id="babel-navigation" aria-label="Babel areas">
+          <button ref={closeButton} className="dismiss" onClick={closeMenu}>
             Close menu
           </button>
           {names.map((x, k) => {
@@ -204,6 +264,7 @@ function App() {
             return (
               <button
                 key={k}
+                ref={k === names.length - 1 ? lastNavButton : undefined}
                 disabled={planned}
                 aria-current={page === k ? "page" : undefined}
                 onClick={() => nav(k)}
@@ -215,7 +276,7 @@ function App() {
             );
           })}
         </nav>
-        <footer>
+        <div className="sidebar-progress">
           <label>Language Laboratory</label>
           <progress
             max={lessons.length}
@@ -226,9 +287,9 @@ function App() {
             {done} of {lessons.length} recordings completed
           </p>
           Build 03 · Catalogue 17
-        </footer>
-      </aside>
-      <main inert={menu}>
+        </div>
+      </div>
+      <main id="main-content" inert={menu}>
         <div className="hero">
           <Wave />
           <label>
@@ -240,7 +301,9 @@ function App() {
                   String(modules.indexOf(currentModule) + 1).padStart(2, "0") +
                   " / NLP FOUNDATIONS"}
           </label>
-          <h1>{page <= 1 ? currentModule.title : names[page]}</h1>
+          <h1 ref={heading} tabIndex={-1}>
+            {page <= 1 ? currentModule.title : names[page]}
+          </h1>
         </div>
         {page === 0 && (
           <>
@@ -587,6 +650,7 @@ function App() {
                     const next = parse(await file.text());
                     if (confirm("Replace current progress?")) {
                       tell("Imported backup");
+                      setCanSave(true);
                       update(next);
                     }
                   } catch {
@@ -597,10 +661,32 @@ function App() {
             </label>
             <p role="status">{notice}</p>
             <p>
-              Use your device’s reduced motion preference to disable
-              transitions. Offline access requires one successful online load of
-              the production build.
+              The Document Workspace has a separate JSON export for saved
+              documents. Use your device’s reduced motion preference to disable
+              transitions.
             </p>
+            <OfflineSettings />
+            {import.meta.env.PROD && (
+              <details>
+                <summary>Software licences</summary>
+                <ul>
+                  <li>
+                    <a href="/licenses/Babel.txt">Babel</a>
+                  </li>
+                  <li>
+                    <a href="/licenses/frontend.md">
+                      Bundled browser libraries
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/licenses/Pyodide.txt">Pyodide</a>
+                  </li>
+                  <li>
+                    <a href="/licenses/CPython.txt">CPython</a>
+                  </li>
+                </ul>
+              </details>
+            )}
           </>
         )}
         {!saved && (
@@ -611,5 +697,3 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
-if (import.meta.env.PROD && "serviceWorker" in navigator)
-  navigator.serviceWorker.register("/sw.js");

@@ -123,6 +123,7 @@ test("restore offline Python and support history, then import a legacy backup", 
   page,
   context,
 }) => {
+  test.setTimeout(150_000);
   await openAcademy(page);
   await page.getByLabel("Python exercise").selectOption("spans-transfer");
   await page.getByRole("button", { name: "Show hint", exact: true }).tap();

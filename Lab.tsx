@@ -87,14 +87,18 @@ function Trace({
     if (x === steps.length - 1) log("Guided");
   }
   return (
-    <section>
+    <section aria-label="Python stepper">
       <header>
         <Code2 />
         Python stepper <small>Recorded · Python 3.12</small>
       </header>
       <div className="code">
         {lines.map((line, k) => (
-          <code className={current.number === k + 1 ? "active" : ""} key={k}>
+          <code
+            className={current.number === k + 1 ? "active" : ""}
+            aria-current={current.number === k + 1 ? "step" : undefined}
+            key={k}
+          >
             <span>{k + 1}</span>
             {line
               .split(
@@ -159,18 +163,20 @@ function Trace({
           ))}
         </select>
       </div>
-      <div aria-live="polite">
-        <label>
-          {i >= 13
-            ? "Step " +
-              (n + 1) +
-              " of " +
-              steps.length +
-              " · Line " +
-              current.number
-            : "After line " + (n + 1) + " of " + steps.length}
-        </label>
-        <p>{describe(n)}</p>
+      <div className="step-state">
+        <div role="status" aria-atomic="true">
+          <label>
+            {i >= 13
+              ? "Step " +
+                (n + 1) +
+                " of " +
+                steps.length +
+                " · Line " +
+                current.number
+              : "After line " + (n + 1) + " of " + steps.length}
+          </label>
+          <p>{describe(n)}</p>
+        </div>
         <label>Variables · previous → current</label>
         {Object.entries(current.values).map(([key, v]) => (
           <pre key={key}>

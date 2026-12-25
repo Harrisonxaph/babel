@@ -34,11 +34,12 @@ test("word intelligence mobile walkthrough", async ({ page, browserName }) => {
   const next = page.getByLabel("Next step", { exact: true });
   for (let n = 0; n < 4; n++) await next.tap();
   await expect(page.locator(".active")).toContainText("for word in words:");
+  const stepper = page.getByRole("region", { name: "Python stepper" });
   await expect(
-    page.locator("[aria-live]").getByText(/Python assigns "stop"/),
+    stepper.getByRole("status").getByText(/Python assigns "stop"/),
   ).toBeVisible();
   await expect(
-    page.locator("[aria-live] pre").filter({ hasText: "word str" }),
+    stepper.locator("pre").filter({ hasText: "word str" }),
   ).toContainText("'go' → 'stop'");
   const lesson = (n: number) => page.locator(".track button").nth(n).tap();
   await lesson(3);

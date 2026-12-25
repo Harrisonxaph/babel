@@ -69,3 +69,11 @@ After editing academy_tasks.json, run `python academy_fixtures.py`. The generate
 Playwright starts the pinned browser interpreter in both engines, checks the faulty starter and a repair, confirms that a sample-only solution fails the additional cases, saves and restarts the worker offline, removes the optional cache and imports a version 1 backup. The suite covers hint history before and after resuming, preservation of independent evidence, worker cancellation and version 2 export without source code. The Academy is checked at all seven widths, with axe scans at 375 and 1440. SHOTS=1 captures a checked exercise at 375, 820 and 1440.
 
 Browser tests on Linux do not substitute for a WebKit memory and interaction pass on physical iPhones and iPads. For M13, measure initiation time and peak memory with and without the offline copy, and check quota eviction and tab restoration using the actual devices.
+
+## M13 release candidate
+
+The release tests exercise keyboard and focus state, reduced motion, a recorded execution announcement, privacy during local editing, install icons, bundled licences, backup recovery and the compressed core shell budget of 330 KiB. The upgrade test serves two complete builds in sequence on one local origin. It interrupts precaching, checks the old build offline, then activates the new build after old tabs close. It verifies workspace text, last lesson, cached Python and unrelated cache retention.
+
+Run the upgrade test against a saved M12 build by setting `BABEL_PREVIOUS_DIST=/absolute/path/to/m12/dist`. The default test creates its own earlier-shell fixture. Run `npm test -- --workers=2` for both engines. Set SHOTS=1 for the M13 keyboard navigation and Settings captures.
+
+For local measurements, run the production preview in one terminal. In another terminal use `node scripts/measure-release.mjs http://127.0.0.1:4173`. The tool reports fresh-context and offline timings and, on Linux, samples total browser-process-tree RSS. That aggregate includes shared pages and browser infrastructure. Run it separately from the regression suite when recording results. Physical-device procedures and recovery steps are in the [qualification record](RELEASE_QUALIFICATION.md).
