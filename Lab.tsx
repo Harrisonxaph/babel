@@ -1,3 +1,5 @@
+import { EntityLab } from "./EntityLab";
+import entityFixtures from "./entity_fixtures.json" with { type: "json" };
 import { ClassifierLab } from "./ClassifierLab";
 import classifierLessons from "./classifier_lessons.json" with { type: "json" };
 import { LanguageMathLab } from "./LanguageMathLab";
@@ -53,8 +55,16 @@ function explain(i: number, line: string) {
     return "The dot selects lower. The parentheses run it. Python returns “moon”, but without assignment or print that value is discarded in this script.";
   return "Store the value on the right in result using =. " + lessons[i][3];
 }
-function Trace({ i, log }: { i: number; log: Log }) {
-  const { steps, lines } = recording(i);
+function Trace({
+  i,
+  log,
+  example = 0,
+}: {
+  i: number;
+  log: Log;
+  example?: number;
+}) {
+  const { steps, lines } = recording(i, example);
   const describe = (j: number) =>
     reasoning(i, steps[j], steps[j + 1]) || explain(i, steps[j].line);
   const [n, set] = useState(0),
@@ -349,17 +359,19 @@ export function Practice({
     [hint, help] = useState(false);
   const lesson = lessons[i],
     trace =
-      i >= 40
-        ? classifierLessons[i - 40]
-        : i >= 33
-          ? languageMath[i - 33]
-          : i >= 26
-            ? patterns[i - 26]
-            : i >= 19
-              ? cleaning[i - 19]
-              : i >= 13
-                ? recordings[i - 13]
-                : traces[i],
+      i >= 47
+        ? entityFixtures.lessons[i - 47]
+        : i >= 40
+          ? classifierLessons[i - 40]
+          : i >= 33
+            ? languageMath[i - 33]
+            : i >= 26
+              ? patterns[i - 26]
+              : i >= 19
+                ? cleaning[i - 19]
+                : i >= 13
+                  ? recordings[i - 13]
+                  : traces[i],
     name = mode === 3 ? "signal" : i >= 8 && i <= 11 ? "words" : "text";
   const fullFunction = mode > 0 && (i === 19 || i === 20);
   const Field = fullFunction ? "textarea" : "input";
@@ -419,7 +431,9 @@ export function Practice({
                   : mode === 3
                     ? i >= 26
                       ? i >= 40
-                        ? "Complete the classification example with the new data."
+                        ? i >= 47
+                          ? "Use the same operation on the alternate sentence."
+                          : "Complete the classification example with the new data."
                         : i >= 33
                           ? "Complete the calculation with the new values."
                           : "Complete a new search."
@@ -537,6 +551,8 @@ export function Lab({
   log: Log;
   go: (n: number) => void;
 }) {
+  const [selection, selectExample] = useState({ lesson: -1, example: 0 });
+  const example = selection.lesson === i ? selection.example : 0;
   useEffect(() => {
     const active = document.querySelector<HTMLElement>(".track [aria-current]");
     const track = active?.parentElement;
@@ -583,7 +599,14 @@ export function Lab({
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        {i >= 40 ? (
+        {i >= 47 ? (
+          <EntityLab
+            i={i}
+            example={example}
+            choose={(example) => selectExample({ lesson: i, example })}
+            observe={() => log("AI observation")}
+          />
+        ) : i >= 40 ? (
           <ClassifierLab i={i} observe={() => log("AI observation")} />
         ) : i >= 33 ? (
           <LanguageMathLab i={i} observe={() => log("AI observation")} />
@@ -602,7 +625,7 @@ export function Lab({
         ) : (
           <Experiment i={i} log={log} />
         )}
-        <Trace key={i} i={i} log={log} />
+        <Trace key={i + "-" + example} i={i} log={log} example={example} />
       </div>
       <Practice key={i} i={i} log={log} />
       <div className="row">

@@ -1,3 +1,4 @@
+import entityFixtures from "./entity_fixtures.json" with { type: "json" };
 import classifierLessons from "./classifier_lessons.json" with { type: "json" };
 import languageMath from "./language_math.json" with { type: "json" };
 import patterns from "./patterns.json" with { type: "json" };
@@ -14,7 +15,11 @@ export type Step = {
   display?: Record<string, string | undefined>;
   types?: Record<string, string | undefined>;
 };
-export function recording(i: number): { steps: Step[]; lines: string[] } {
+export function recording(
+  i: number,
+  example = 0,
+): { steps: Step[]; lines: string[] } {
+  if (i >= 47) return entityFixtures.lessons[i - 47].examples[example];
   if (i >= 40) return classifierLessons[i - 40];
   if (i >= 33) return languageMath[i - 33];
   if (i >= 26) return patterns[i - 26];

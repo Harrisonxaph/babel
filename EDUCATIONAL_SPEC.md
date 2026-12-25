@@ -35,3 +35,7 @@ Count moon in both reports before inspecting its column. Assemble one document r
 ## M7 session
 
 Label the mixed report “orbit motor controller” and explain your choice. Find the copy in the held-out list and check why it contributes no second count. Try spectrometer in Features and identify the missing column. In the model lessons predict how changing the mixed training label will affect Orbital repair. Compare the term scores and choose one mistake to investigate. Use the confusion counts to calculate precision and recall aloud. Select a practice subset that makes the denominator zero and explain why that metric becomes undefined.
+
+## M8 session
+
+Follow the contraction through tokenisation, then predict the role of “book” in each sentence. Select a dependent word and trace its head. Say aloud which part of the sentence “with a telescope” could modify. Compare the two uses of “Jordan” and explain the role of context. Recover one entity with its source offsets. In Review, propose a correction before revealing the authored reference. Explain how two annotation sets can have the same count and still disagree.

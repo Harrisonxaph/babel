@@ -28,3 +28,5 @@ M5 appends IDs 26–32 for literal searches, digit ranges and repetition, money 
 M6 appends IDs 33–39 for term counts, bag-of-words vectors, document-term matrices, dot products, vector lengths, cosine and TF-IDF. Numerical comparisons are learner-reported AI observations. Exact output predictions and line completion use the existing evidence categories and version 1 backups.
 
 M7 appends IDs 40–46 for label alignment, splitting, train-only features, logistic regression, multinomial Naive Bayes, confusion counts and precision/recall. Labelling choices are ephemeral practice. Evidence checks are self-reported AI observations. The Python register still distinguishes predictions, repairs and implementation, and progress backups retain version 1.
+
+M8 appends IDs 47–53 for token attributes, parts of speech, dependency links, entity labels, source offsets, contextual ambiguity and entity review. Selecting and inspecting spans is guided work. The evidence button records a self-reported AI observation. Prediction and constrained Python practice retain their previous evidence categories.

@@ -16,7 +16,10 @@ def record_script(lines, notes, call_note, encode_value=None):
         # Represent references by stable names instead of process addresses.
         for key, func in bindings.items():
             if callable(func):
-                data[key] = func.__name__
+                if encode_value and not hasattr(func, "__name__"):
+                    data[key] = func
+                else:
+                    data[key] = getattr(func, "__name__", type(func).__name__)
         if frame.f_code is not code:
             data.update({"local " + k: v for k, v in frame.f_locals.items()})
         if returned is not None:

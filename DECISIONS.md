@@ -20,3 +20,5 @@
 
 13. Teach classification with a small hand-labelled topic dataset and two genuinely fitted scikit-learn pipelines. Label practice allows all unique training reports. A single alternate editorial choice demonstrates a real change in fitting without adding a browser Python runtime. Keep the two model variants and their scoring parameters reproducible at authoring time.
 14. Validate predetermined source-family assignments before fitting and remove token-equivalent copies within each partition. Keep held-out reports out of vocabulary learning, fitting and label choices. Once a learner uses evaluation outcomes to pick a pipeline, treat those reports as validation. A larger fresh test set would be needed for a final estimate. A zero metric denominator yields an undefined value.
+
+15. Use en_core_web_sm 3.8.0 for genuine token, tag, dependency and entity examples. Keep inference in the authoring environment, and ship compact recorded examples for offline use. Keep one selectable sentence aligned with its trace. Use authored references to expose missed, wrong and extra spans. Provide an editable whitespace comparison to illustrate a simpler tokenisation rule.

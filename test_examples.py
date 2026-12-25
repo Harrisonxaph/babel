@@ -195,3 +195,55 @@ class DocumentClassifier(unittest.TestCase):
                 self.assertEqual(solved, [edits.get(i, line) for i, line in enumerate(lines)])
                 self.assertTrue(record(solved, notes)[-1]["output"])
         self.assertEqual(data[6]["prediction"], "[None, 0.0]")
+
+
+class EntityExplorer(unittest.TestCase):
+    def test_real_recordings_and_source_ranges(self):
+        from entity_lessons import build_entity_lessons, program, SAMPLES, encode
+        from entity_model import annotations
+        from lesson_trace import record_script
+
+        generated = build_entity_lessons()
+        self.assertEqual(generated, json.loads(Path("entity_fixtures.json").read_text()))
+        self.assertEqual(generated["provenance"]["version"], "3.8.0")
+        for stage, lesson in enumerate(generated["lessons"]):
+            for example in lesson["examples"]:
+                text = example["text"]
+                for key in ("tokens", "entities", "expected"):
+                    previous = 0
+                    for item in example[key]:
+                        start, end = item["start"], item["end"]
+                        self.assertGreaterEqual(start, previous)
+                        self.assertLess(start, end)
+                        self.assertEqual(text[start:end], item["text"])
+                        previous = end
+                tokens = example["tokens"]
+                roots = [index for index, t in enumerate(tokens) if t["dep"] == "ROOT"]
+                sentence_roots = {tokens[root]["sentence"]: root for root in roots}
+                self.assertEqual(len(sentence_roots), len(roots))
+                for index in range(len(tokens)):
+                    head = index
+                    for _ in tokens:
+                        self.assertGreaterEqual(head, 0)
+                        self.assertLess(head, len(tokens))
+                        if head == tokens[head]["head"]:
+                            break
+                        head = tokens[head]["head"]
+                    self.assertEqual(head, sentence_roots[tokens[index]["sentence"]])
+            for variant, (answer, question) in enumerate(zip(lesson["answers"], lesson["questions"], strict=True)):
+                lines, notes = program(stage, SAMPLES[stage][variant])
+                solved = question.replace("___", answer).splitlines()
+                self.assertEqual(solved, lines)
+                self.assertTrue(record_script(solved, notes, "", encode_value=encode)[-1]["output"])
+        self.assertEqual(annotations(""), {"tokens": [], "entities": []})
+
+    def test_context_and_review_examples(self):
+        from entity_lessons import build_entity_lessons
+        lessons = build_entity_lessons()["lessons"]
+        self.assertEqual([case["tokens"][case["focus"]]["pos"] for case in lessons[1]["examples"]], ["VERB", "NOUN"])
+        self.assertEqual([case["entities"][0]["label"] for case in lessons[5]["examples"]], ["PERSON", "GPE"])
+        missing, wrong_label, wrong_bounds, extra = lessons[6]["examples"]
+        self.assertNotIn("Neral Voss", [span["text"] for span in missing["entities"]])
+        self.assertEqual((wrong_label["entities"][0]["label"], wrong_label["expected"][0]["label"]), ("DATE", "PERSON"))
+        self.assertEqual((wrong_bounds["entities"][0]["text"], wrong_bounds["expected"][0]["text"]), ("New York City", "New York City Hall"))
+        self.assertEqual(extra["entities"][0]["text"], "🌕")

@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. The first nine entries and scikit-learn have working examples through M7. Planned entries are a guide to future choices, with no model files or inference in this build.
+Mode refers to the learner’s device. The first nine entries, scikit-learn and spaCy have working examples through M8. Planned entries are a guide to future choices, with no model files or inference in this build.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -17,7 +17,7 @@ Mode refers to the learner’s device. The first nine entries and scikit-learn h
 |NumPy · planned|Numerical arrays turn sequences into vectors and array arithmetic into scores.|More compact than nested loops. Requires compatible shapes and numeric precision.|
 |scikit-learn 1.8 · fitted at authoring, browser scoring|CountVectorizer fits a vocabulary to training text. Pipelines learn LogisticRegression or MultinomialNB parameters from counts and topic labels. The exported coefficients score text locally.|Shows supervised learning beyond fixed patterns. Duplicate leakage, small corpora and ambiguity limit evaluation. Model probabilities are uncalibrated on these examples.|
 |NLTK · planned|Traditional NLP toolkit converts text to tokens or words to stems using rules and optional resources.|Richer than splitting spaces. Language-specific rules can remove useful endings.|
-|spaCy · planned|Linguistic pipelines convert text into annotated tokens, relationships and named spans.|Adds context to rules. Ambiguity and domain shifts produce errors.|
+|spaCy 3.8.11 · recorded|The English en_core_web_sm 3.8.0 pipeline turns a string into a Doc with tokens, word roles, heads and named spans.|Adds context to literal matching. Ambiguity, unfamiliar names and domain shifts cause errors. The browser displays recorded predictions.|
 |Sentence Transformers · planned|Encoder maps sentences to dense vectors for semantic comparison.|Can relate different words unlike raw counts. Similarity is neither truth nor intent.|
 |Hugging Face Transformers · planned|Pretrained tokenizers and models convert text into IDs then task-specific scores.|Exposes contextual model internals beyond a single sentence vector. Heavy, model-specific and fallible.|
 |PyTorch · planned|Tensor engine runs neural computations over numeric arrays to produce tensors, such as logits.|Lower-level inspection than a pretrained pipeline. Requires compatible weights and sufficient memory.|
@@ -27,3 +27,7 @@ Before adding a model, record exact revision, licence, compressed and installed 
 ### M7 authoring footprint
 
 The repository’s MIT licence covers the original fictional examples and authored fixtures. scikit-learn uses BSD-3-Clause. NumPy, SciPy, joblib and threadpoolctl are authoring dependencies with BSD-style licences. Their pinned versions are in requirements-authoring.txt. Together these installed packages occupied about 244 MiB in the tested Linux environment. A regular Python 3.12 machine with compatible wheels can regenerate the four tiny fits on CPU. No pretrained component, network inference or GPU is needed. The model fixture is about 21 kB before bundling, including the corpus and reference results.
+
+### M8 authoring footprint
+
+spaCy 3.8.11 and en_core_web_sm 3.8.0 have MIT licences. The model wheel download is 12.8 MB. Installed model files occupied about 14.5 MiB and the spaCy distribution about 117 MiB in the tested Linux environment, excluding spaCy’s dependencies. A Python process that imported the pipeline and annotated one short sentence peaked at roughly 132 MiB RSS on Linux. Fixture generation runs on CPU with Python 3.12. The deployed browser bundle contains static annotations and traces. The weights and authoring libraries stay on the authoring machine. [Model card](https://spacy.io/models/en#en_core_web_sm)

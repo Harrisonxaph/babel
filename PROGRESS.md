@@ -68,3 +68,11 @@ Inspected Chromium captures at [375](docs/375.png), [820](docs/820.png) and [144
 * The mobile review covered [phone](docs/m7-375.png), [tablet](docs/m7-820.png) and [desktop](docs/m7-1440.png) captures. Touch verification includes the model comparison and the metric subset view. Physical iOS and screen reader sessions remain outstanding.
 * Model probabilities are illustrative for this small fictional corpus. Practice labels stay in memory. The model lessons offer a choice of two fitted editorial variants for the mixed report. Next milestone is M8 Entity Explorer.
 * npm test -- --workers=2 passed with 14 Python tests, the TypeScript and production build checks, and 38 Playwright cases across Chromium and WebKit. The seven requested widths and scoped axe checks passed. The JavaScript bundle was 124.96 kB gzip. Vite reported the existing Lucide client directive warnings.
+
+## M8 · Entity Explorer
+
+* The engineering review reproduced the pinned spaCy annotations and verified code point spans, entity boundaries and dependency links. The test follows roots within each model-detected sentence, which matters when the model isolates an emoji. Changing the selected example also changes the Python trace.
+* The beginner review walks from a token to its grammatical role, head and named span. The review includes a missed fictional name, a wrong date label, a shortened building name and an extra prediction on an emoji. The authored references describe intended readings for these examples.
+* The mobile review covered [phone](docs/m8-375.png), [tablet](docs/m8-820.png) and [desktop](docs/m8-1440.png) captures. Source highlights are backed by labelled findings and selectable evidence.
+* The browser replays curated spaCy recordings. The editable comparison uses whitespace splitting. Physical iOS and screen reader sessions remain outstanding. Next milestone is M9 Meaning Laboratory.
+* npm test -- --workers=2 passed with 16 Python tests, TypeScript, the production build and 44 Playwright cases across Chromium and WebKit. All seven requested widths and scoped axe checks passed. Main JavaScript was 136.12 kB gzip. The existing Lucide client directive warnings remain.
