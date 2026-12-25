@@ -295,3 +295,75 @@ class MeaningLaboratory(unittest.TestCase):
             for key in ("lines", "questions", "answers", "prompt", "prediction"):
                 self.assertEqual(current[key], stored[key])
             self.assertEqual(current["steps"][-1]["output"], stored["steps"][-1]["output"])
+
+
+class TransformerExplorer(unittest.TestCase):
+    def test_recorded_shapes_offsets_and_probabilities(self):
+        from math import exp, fsum
+
+        data = json.loads(Path("transformer_tensors.json").read_text())
+        metadata = data["provenance"]
+        self.assertEqual((metadata["layers"], metadata["heads"], metadata["hidden"], metadata["vocab"]),
+                         (2, 2, 128, 30522))
+        for case in data["cases"]:
+            tokens = case["tokens"]
+            count = len(tokens)
+            self.assertEqual(tokens[case["mask"]]["piece"], "[MASK]")
+            for token in tokens:
+                if token["span"] is None:
+                    self.assertIn(token["piece"], ("[CLS]", "[SEP]"))
+                    continue
+                start, end = token["span"]
+                self.assertLess(start, end)
+                source = case["text"][start:end]
+                if token["piece"] != "[UNK]":
+                    self.assertEqual(source.lower(), token["piece"].removeprefix("##").lower())
+            for key in ("inputVectors", "finalVectors"):
+                self.assertEqual([len(vector) for vector in case[key]], [metadata["hidden"]] * count)
+            self.assertEqual(len(case["attention"]), metadata["layers"])
+            for layer in case["attention"]:
+                self.assertEqual(len(layer), metadata["heads"])
+                for head in layer:
+                    self.assertEqual([len(row) for row in head], [count] * count)
+                    for row in head:
+                        self.assertTrue(all(0 <= value <= 1 for value in row))
+                        self.assertAlmostEqual(fsum(row), 1, delta=1e-6)
+            distribution = case["distribution"]
+            top = distribution["top"]
+            weights = [exp(item["logit"]) for item in top] + [exp(distribution["otherLogSumExp"])]
+            self.assertAlmostEqual(distribution["total"], 1)
+            self.assertAlmostEqual(fsum(item["probability"] for item in top) + distribution["otherProbability"], 1)
+            for weight, item in zip(weights[:-1], top, strict=True):
+                self.assertAlmostEqual(weight / fsum(weights), item["probability"])
+
+        river, central = data["cases"][2:4]
+        self.assertEqual(river["tokens"][3]["id"], central["tokens"][3]["id"])
+        self.assertEqual(river["inputVectors"][3], central["inputVectors"][3])
+        self.assertNotEqual(river["finalVectors"][3], central["finalVectors"][3])
+        self.assertEqual(central["distribution"]["top"][0]["token"], "september")
+        self.assertEqual(data["intervention"]["distribution"]["top"][0]["token"], "december")
+
+    def test_optional_transformer_regeneration(self):
+        import os
+        if not os.environ.get("BABEL_TRANSFORMER_MODEL_DIR"):
+            self.skipTest("Set BABEL_TRANSFORMER_MODEL_DIR for optional BERT regeneration")
+        import numpy as np
+        from transformer_record import tensor_fixture, lesson_fixture
+
+        expected = json.loads(Path("transformer_tensors.json").read_text())
+        current = tensor_fixture()
+        for key in ("id", "revision", "license", "vocab", "heads", "layers"):
+            self.assertEqual(expected["provenance"][key], current["provenance"][key])
+        for old, new in zip(expected["cases"], current["cases"], strict=True):
+            self.assertEqual(old["tokens"], new["tokens"])
+            for key in ("inputVectors", "finalVectors", "attention"):
+                np.testing.assert_allclose(old[key], new[key], rtol=1e-5, atol=1e-5)
+            for a, b in zip(old["distribution"]["top"], new["distribution"]["top"], strict=True):
+                self.assertEqual(a["id"], b["id"])
+                self.assertAlmostEqual(a["probability"], b["probability"], delta=1e-6)
+        self.assertEqual(expected["intervention"]["distribution"]["top"][0]["id"],
+                         current["intervention"]["distribution"]["top"][0]["id"])
+        for old, new in zip(json.loads(Path("transformer_lessons.json").read_text()), lesson_fixture(), strict=True):
+            for field in ("lines", "questions", "answers", "prediction"):
+                self.assertEqual(old[field], new[field])
+            self.assertEqual(old["steps"][-1]["output"], new["steps"][-1]["output"])

@@ -45,3 +45,15 @@ BABEL_MEANING_MODEL_DIR=/tmp/babel-minilm python -m unittest
 ```
 
 The explicit snapshot command obtains the weight and tokenizer files. The recorder verifies the file digests and loads from the local directory with remote code disabled. Vector comparisons tolerate small floating-point differences. Playwright covers coordinate inspection, rank changes, the negation example, empty input, code practice and offline resume. It scans the Failure view with axe at 375 and 1440. SHOTS=1 captures it at 375, 820 and 1440.
+
+## Optional M10 recording verification
+
+Use the same authoring environment as M9 with Torch 2.8.0 on CPU, Transformers 4.57.3 and tokenizers 0.22.2. The optional requirements-meaning.txt includes the pinned Transformers and model-download dependencies. Fetch only the three files in the M10 digest manifest. The normal test suite checks shapes, offsets, normalisation and the intervention from the saved fixtures.
+
+```sh
+python -c 'from huggingface_hub import snapshot_download; from transformer_model import MODEL_ID, MODEL_FILES, REVISION; snapshot_download(MODEL_ID, revision=REVISION, allow_patterns=list(MODEL_FILES), local_dir="/tmp/babel-bert-tiny")'
+BABEL_TRANSFORMER_MODEL_DIR=/tmp/babel-bert-tiny python transformer_record.py
+BABEL_TRANSFORMER_MODEL_DIR=/tmp/babel-bert-tiny python -m unittest
+```
+
+On an ordinary run, the optional BERT regeneration test skips when BABEL_TRANSFORMER_MODEL_DIR is unset. With the directory supplied it checks actual logits, hidden states, attention rows and the head-removal result. Browser tests cover subword source offsets after emoji, changing context, attention controls and matrix scrolling, softmax adjustments, the intervention, all seven widths and a scoped axe check. They also verify that the lazy tensor chunk opens offline after the cache installs, including on the first visit to the module.

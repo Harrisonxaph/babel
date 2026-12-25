@@ -43,3 +43,7 @@ Follow the contraction through tokenisation, then predict the role of “book”
 ## M9 session
 
 Inspect the first few coordinates of two real sentence vectors. Compare a positive and a negative product, then connect their sum to cosine from M6. Predict the closer telescope sentence before switching from word-count to embedding ranking. Read the model’s highest-scored dog sentence. Explain why the denial still disagrees with the query. In the editable experiment, clear the source and explain what makes word-count cosine undefined.
+
+## M10 session
+
+Start by finding the source characters for a continuation piece in “robodog”. Explain what [MASK], [CLS] and [SEP] do in this model. Compare bank at the same token position in two sentences. Follow the changes from the input vector to the last layer. Select a query and key in one attention head and add the row’s weights. Change one logit and ask where the probability went. Compare the fixed-prompt head removal to the coloured matrix and describe what each can tell you.

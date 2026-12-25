@@ -69,3 +69,11 @@ meaning_record.py sends the original fictional examples through Sentence Transfo
 The browser reuses the M6 cosine implementation and recomputes similarities and rankings on the stored vectors. It breaks ties by input order. The word-count comparison uses lowercase ASCII letter sequences and a shared vocabulary. Edited queries only use this method. An empty query has a zero count vector and undefined cosine. The lab compares three authored candidates at a time. It stores no user text and has no vector index or external query endpoint.
 
 The optional author workflow only loads the model from a local directory. The hash list in meaning_model_files.json validates the expected weight and configuration files. The static bundle contains vectors and replay data. Browsers use the same offline cache as earlier lessons.
+
+## M10 masked-language model
+
+transformer_model.py verifies the local Hugging Face checkpoint files, uses eager attention on CPU and requires all weights used by BertForMaskedLM to load from the checkpoint. The authoring runner sets evaluation mode and disables gradients. Each recorded prompt has one explicit mask. The tokenizer supplies vocabulary IDs and source offsets with inserted boundaries distinguished from source spans. transformer_record.py captures input and final token states, two layers of two attention heads, the masked logits’ highest five entries and the remaining log-sum-exp.
+
+The large inspector fixture is in a lazy browser chunk. The offline worker pre-caches that chunk with the rest of the app and claims the document after activation. Compact Python trace values are in the main bundle. Browser softmax reuses the recorded aggregate for the rest of the vocabulary. Adjusting a displayed logit changes one exponential weight and then the denominator for all outputs. The probabilities sum over all 30,522 vocabulary entries. Raw checkpoint weights stay in the authoring directory.
+
+The head-removal comparison uses a real PyTorch head mask in a second inference run on the same prompt. It records both outcomes. It tests the effect of that specific intervention. A displayed attention cell by itself gives no causal evidence about the final answer.

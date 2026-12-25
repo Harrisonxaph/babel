@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. The first nine entries, scikit-learn, spaCy and Sentence Transformers have working examples through M9. Planned entries are a guide to future choices, with no model files or inference in this build.
+Mode refers to the learner’s device. Working examples through M10 include Python, scikit-learn, spaCy, Sentence Transformers, Hugging Face Transformers and PyTorch. The browser uses recorded model outputs where indicated.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -19,8 +19,8 @@ Mode refers to the learner’s device. The first nine entries, scikit-learn, spa
 |NLTK · planned|Traditional NLP toolkit converts text to tokens or words to stems using rules and optional resources.|Richer than splitting spaces. Language-specific rules can remove useful endings.|
 |spaCy 3.8.11 · recorded|The English en_core_web_sm 3.8.0 pipeline turns a string into a Doc with tokens, word roles, heads and named spans.|Adds context to literal matching. Ambiguity, unfamiliar names and domain shifts cause errors. The browser displays recorded predictions.|
 |Sentence Transformers 5.1.2 · recorded CPU inference|all-MiniLM-L6-v2 turns a lightweight sentence example into a 384-coordinate embedding. Browser cosine compares recorded unit vectors.|Can match paraphrases with low word overlap. Negation, order reversals and other changes in meaning can still receive high scores. Individual coordinates have no assigned topics.|
-|Hugging Face Transformers · planned|Pretrained tokenizers and models convert text into IDs then task-specific scores.|Exposes contextual model internals beyond a single sentence vector. Heavy, model-specific and fallible.|
-|PyTorch · planned|Tensor engine runs neural computations over numeric arrays to produce tensors, such as logits.|Lower-level inspection than a pretrained pipeline. Requires compatible weights and sufficient memory.|
+|Hugging Face Transformers 4.57.3 · recorded authoring|BertTokenizerFast produces WordPiece strings, IDs and offsets. BertForMaskedLM uses the IDs to produce hidden states, attention tensors and logits over vocabulary at each position.|Shows per-token information beyond a sentence vector. The masked model scores a blank with surrounding context. Its guesses can be wrong.|
+|PyTorch 2.8.0 · recorded CPU authoring|Runs the pretrained BERT tensors, returns attention and hidden states, and applies softmax along the vocabulary axis. A head mask enables a controlled second run.|Exposes the actual tensor shapes and numerical distribution. The browser examines recordings and recomputes the probability experiment in TypeScript.|
 
 Before adding a model, record exact revision, licence, compressed and installed sizes, peak memory, target hardware, supported engine, consent, offline fallback and deletion procedure.
 
@@ -37,3 +37,9 @@ spaCy 3.8.11 and en_core_web_sm 3.8.0 have MIT licences. The model wheel downloa
 The authoring workflow uses all-MiniLM-L6-v2 at revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Model licence is Apache-2.0. The safetensors checkpoint is 90,868,376 bytes, or about 86.7 MiB. The required tokenizer and configuration files add less than 1 MiB. The measured Linux CPU wheel for PyTorch 2.8.0 was about 184 MB before installation. Install the optional authoring packages only to regenerate the M9 fixture.
 
 Inference was run on Linux with Python 3.12 and one CPU thread. The pipeline accepts up to 256 input wordpiece tokens and exports 384 unit-length values. The browser bundle has about 89 kB of source fixture data before compression. Device inference, weights, and Python are outside the browser path. [Model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41)
+
+### M10 model
+
+The authoring workflow uses google/bert_uncased_L-2_H-128_A-2 at revision `30b0a37ccaaa32f332884b96992754e246e48c5f`. The licence is Apache-2.0. The safetensors weight file is 17,739,144 bytes (about 16.9 MiB). The vocabulary and configuration add about 232 kB. This is the two-layer English uncased model with two heads per layer and a hidden size of 128. PyTorch’s tested Linux CPU wheel is about 184 MB. The explicit authoring run uses Python 3.12 on CPU with one PyTorch thread. The browser bundles neither the Python runtime nor the checkpoint. [Model card and checkpoint](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2/tree/30b0a37ccaaa32f332884b96992754e246e48c5f)
+
+A short local authoring run that loaded the checkpoint and recorded the eight-token Rover landing prompt peaked at roughly 404 MiB process RSS on the tested Linux environment. This includes the Python libraries, model and output tensors.

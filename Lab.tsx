@@ -8,7 +8,7 @@ import { Tally } from "./Tally";
 import { moduleOf, modules } from "./lessons";
 import { practiceFor, recording, reasoning } from "./playback";
 import { Disassembly } from "./Disassembly";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   Play,
   Pause,
@@ -33,6 +33,8 @@ const transferInstructions = [
   "Return findall using the two local parameters in order.",
   "Assign the raw slash-date rule for two, two and four digits between word boundaries.",
 ];
+const TransformerLab = lazy(() => import("./TransformerLab"));
+
 type Log = (kind: Entry["kind"], pass?: boolean) => void;
 const show = JSON.stringify;
 function explain(i: number, line: string) {
@@ -559,7 +561,7 @@ export function Lab({
             aria-pressed={moduleOf(i) === m}
             onClick={() => go(m.start)}
           >
-            0{k + 1} · {m.title}
+            {String(k + 1).padStart(2, "0")} · {m.title}
           </button>
         ))}
       </div>
@@ -581,7 +583,21 @@ export function Lab({
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        {i >= 54 ? (
+        {i >= 61 ? (
+          <Suspense
+            fallback={
+              <section>
+                <p>Loading recorded tensors…</p>
+              </section>
+            }
+          >
+            <TransformerLab
+              key={i}
+              i={i}
+              observe={() => log("AI observation")}
+            />
+          </Suspense>
+        ) : i >= 54 ? (
           <MeaningLab key={i} i={i} observe={() => log("AI observation")} />
         ) : i >= 47 ? (
           <EntityLab

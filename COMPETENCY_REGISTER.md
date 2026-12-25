@@ -32,3 +32,5 @@ M7 appends IDs 40–46 for label alignment, splitting, train-only features, logi
 M8 appends IDs 47–53 for token attributes, parts of speech, dependency links, entity labels, source offsets, contextual ambiguity and entity review. Selecting and inspecting spans is guided work. The evidence button records a self-reported AI observation. Prediction and constrained Python practice retain their previous evidence categories.
 
 M9 appends IDs 54–60 for encoding, coordinate inspection, embedding cosine, lexical comparison, ranking, diagnosing model errors and handling undefined scores. Similarity comparisons are self-reported AI observations. The regular evidence categories still cover predictions and constrained Python practice.
+
+M10 appends IDs 61–67 for subword tokenisation, vocabulary IDs, contextual states, attention rows, logits, full probability distributions and intervention. Inspecting a model output records a self-reported AI observation. Prediction, repair and coding checks use the existing evidence categories.
