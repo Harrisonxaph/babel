@@ -118,3 +118,28 @@ class PatternDetective(unittest.TestCase):
         self.assertEqual(fields("NoSQL Pythonista XSQL SQL Python")["tools"], ["SQL", "Python"])
         self.assertEqual(fields("Budget £12,000 then £62,0000")["amounts"], ["£12,000"])
         self.assertEqual(fields("04/05/2027 and 31/02/2027")["dates"], ["04/05/2027", "31/02/2027"])
+
+
+class LanguageMathematics(unittest.TestCase):
+    def test_recordings_and_exercises(self):
+        from language_math import build_language_math, EXAMPLES, record
+        data = build_language_math()
+        self.assertEqual(json.loads(Path("language_math.json").read_text()), data)
+        expected = ["2", "[2, 1, 0]", "[[2, 1, 0], [1, 1, 1]]", "3", "2.236", "0.775", "1.405"]
+        for index, (lesson, output) in enumerate(zip(data, expected, strict=True)):
+            self.assertEqual(lesson["steps"][-1]["output"], output + "\n")
+            program, _, transfer, _, _ = EXAMPLES[index]
+            lines, notes = map(list, zip(*program))
+            for variant, edits in enumerate(({}, transfer)):
+                solution = lesson["questions"][variant].replace("___", lesson["answers"][variant]).splitlines()
+                self.assertEqual(solution, [edits.get(i, line) for i, line in enumerate(lines)])
+                self.assertTrue(record(solution, notes)[-1]["output"])
+
+    def test_similarity_and_tfidf_reference(self):
+        import math
+        from language_math import build_language_math
+        data = build_language_math()
+        self.assertAlmostEqual(data[5]["steps"][-1]["values"]["result"], 3 / math.sqrt(15))
+        self.assertAlmostEqual(data[6]["steps"][-1]["values"]["result"], 1 + math.log(3 / 2))
+        matrix = [step["values"]["result"] for step in data[2]["steps"] if step["number"] == 9]
+        self.assertEqual(matrix, [[[2, 1, 0]], [[2, 1, 0], [1, 1, 1]]])

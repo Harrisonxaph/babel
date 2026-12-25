@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M5
+Build 03 · Catalogue 17 · M0–M6
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -62,3 +62,11 @@ In Salary, add “£50k” and try Include £50k. Choose Use this rule in Record
 The live inspector supports a bounded subset of patterns. The Python stepper uses fixed CPython recordings. Matches are candidates. A budget can look like pay, a date can be impossible, and a technology name can have another meaning. No salary period, date order or hiring judgement is assumed.
 
 [Phone](docs/m5-375.png) · [Tablet](docs/m5-820.png) · [Desktop](docs/m5-1440.png)
+
+## Language Mathematics
+
+Open **06 · Language Mathematics**. Count one word in the two reports, compare their aligned vectors, then inspect each term’s contribution to the dot product. Duplicate a report’s words to see how vector length changes while its direction stays the same. Clear a report to see the zero-length case.
+
+In TF-IDF, select dog and add document C. B’s count of dog stays at one while its weight changes. The lab uses raw term counts and smoothed inverse document frequency. The table displays rounded values.
+
+[Phone](docs/m6-375.png) · [Tablet](docs/m6-820.png) · [Desktop](docs/m6-1440.png)

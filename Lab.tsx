@@ -1,3 +1,5 @@
+import { LanguageMathLab } from "./LanguageMathLab";
+import languageMath from "./language_math.json" with { type: "json" };
 import { Detective } from "./Detective";
 import patterns from "./patterns.json" with { type: "json" };
 import { Cleaning } from "./CleaningLab";
@@ -86,7 +88,7 @@ function Trace({ i, log }: { i: number; log: Log }) {
             <span>{k + 1}</span>
             {line
               .split(
-                /("[^"]*"|print|len|lower|upper|strip|replace|join|split|\bfor\b|\bin\b|\bif\b|findall|def|return|normalize|removesuffix|Counter|most_common|get|import|from)/g,
+                /("[^"]*"|print|len|lower|upper|strip|replace|join|split|\bfor\b|\bin\b|\bif\b|sqrt|zip|log|round|append|count|findall|def|return|normalize|removesuffix|Counter|most_common|get|import|from)/g,
               )
               .map((part, j) => (
                 <b
@@ -345,20 +347,22 @@ export function Practice({
     [hint, help] = useState(false);
   const lesson = lessons[i],
     trace =
-      i >= 26
-        ? patterns[i - 26]
-        : i >= 19
-          ? cleaning[i - 19]
-          : i >= 13
-            ? recordings[i - 13]
-            : traces[i],
+      i >= 33
+        ? languageMath[i - 33]
+        : i >= 26
+          ? patterns[i - 26]
+          : i >= 19
+            ? cleaning[i - 19]
+            : i >= 13
+              ? recordings[i - 13]
+              : traces[i],
     name = mode === 3 ? "signal" : i >= 8 && i <= 11 ? "words" : "text";
   const fullFunction = mode > 0 && (i === 19 || i === 20);
   const Field = fullFunction ? "textarea" : "input";
   const answer = mode ? trace.answers[Number(mode === 3)] : trace.prediction;
   const task = ["Prediction", "Repair", "Implementation", "Transfer"] as const;
   const feedback =
-    i >= 26 && mode === 3 ? transferInstructions[i - 26] : lesson[3];
+    i >= 26 && i < 33 && mode === 3 ? transferInstructions[i - 26] : lesson[3];
   function check() {
     const pass = value === answer;
     log(hint ? "Assisted" : task[mode], pass);
@@ -410,12 +414,14 @@ export function Practice({
                     : "Repair the proposed line."
                   : mode === 3
                     ? i >= 26
-                      ? "Complete a new search."
+                      ? i >= 33
+                        ? "Complete the calculation with the new values."
+                        : "Complete a new search."
                       : "A satellite receives signals. Complete its script."
                     : fullFunction
                       ? "Write the missing function."
                       : "Fill in the missing line."}{" "}
-                {i >= 26 && mode === 3
+                {i >= 26 && i < 33 && mode === 3
                   ? transferInstructions[i - 26]
                   : mode === 3 && fullFunction
                     ? lesson[5]
@@ -430,6 +436,11 @@ export function Practice({
                 {"questions" in trace && trace.questions[Number(mode === 3)]}
               </pre>
             </>
+          ) : i >= 33 ? (
+            <p>
+              {trace.prompt} Enter the output exactly.
+              {(i === 34 || i === 35) && " Put a space after each comma."}
+            </p>
           ) : (
             <p>
               With <code>{show(trace.prompt)}</code> instead of the sample, what
@@ -530,8 +541,10 @@ export function Lab({
           active.offsetLeft - (track.clientWidth - active.clientWidth) / 2;
     }
     center();
-    window.addEventListener("resize", center);
-    return () => window.removeEventListener("resize", center);
+    const observer = new ResizeObserver(center);
+    observer.observe(track);
+    observer.observe(active);
+    return () => observer.disconnect();
   }, [i]);
   return (
     <>
@@ -564,7 +577,9 @@ export function Lab({
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        {i >= 26 ? (
+        {i >= 33 ? (
+          <LanguageMathLab i={i} observe={() => log("AI observation")} />
+        ) : i >= 26 ? (
           <Detective
             i={i}
             openRecord={() => go(32)}

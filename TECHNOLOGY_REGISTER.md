@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. The first eight entries have working examples through M5. Planned entries are a guide to future choices, with no model files or inference in this build.
+Mode refers to the learner’s device. The first nine entries have working examples through M6. Planned entries are a guide to future choices, with no model files or inference in this build.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -12,6 +12,7 @@ Mode refers to the learner’s device. The first eight entries have working exam
 |unicodedata.normalize · recorded, String.normalize · live|Convert a Unicode string to NFC and inspect its code points. Canonically equivalent spellings can become identical.|Keeps accents and does not correct spelling. Browser and Python Unicode versions can differ.|
 |Python functions and lexical rules · recorded, TypeScript · live|Functions receive strings and return new strings. Split, filter, remove a suffix or look up a form in a dictionary, then join.|More inspectable than a model. One ending, four base forms and small literal lists leave many errors. No NLTK corpus or model is installed.|
 |re · CPython recordings and reference checks|findall takes a pattern and text and returns a list of matching strings for these patterns. finditer supplies reference offsets during authoring.|More flexible than literal search. The live TypeScript scanner supports a fixed-width subset. Shape alone cannot establish meaning.|
+|Python math · recorded, JavaScript Math · live|sqrt computes vector length from squared counts. log computes the natural logarithm for smoothed IDF. Arithmetic combines them with the count matrix.|Tiny calculations expose individual contributions. Rounded display can hide small differences. Counts omit word order. Cosine is undefined at zero length.|
 |Pandas · planned|Table library turns records into DataFrames and text columns into derived columns.|Convenient over row loops. Memory and missing values need explicit handling.|
 |NumPy · planned|Numerical arrays turn sequences into vectors and array arithmetic into scores.|More compact than nested loops. Requires compatible shapes and numeric precision.|
 |scikit-learn · planned|Feature extraction and supervised pipelines turn documents and labels into fitted estimators, then new text into predictions.|Learns beyond fixed rules. Leakage and dataset bias distort evaluation.|

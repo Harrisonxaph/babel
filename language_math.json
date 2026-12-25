@@ -1,0 +1,2834 @@
+[
+  {
+    "lines": [
+      "text = \"moon moon rover\"",
+      "words = text.split()",
+      "result = words.count(\"moon\")",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "text = \"moon moon rover\"",
+        "note": "Assign a quoted message to text.",
+        "values": {
+          "text": "moon moon rover"
+        },
+        "output": "",
+        "types": {
+          "text": "str"
+        },
+        "display": {
+          "text": "'moon moon rover'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "words = text.split()",
+        "note": "Call split with no inputs to break the message at whitespace. Store the resulting list.",
+        "values": {
+          "text": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ]
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "words": "list"
+        },
+        "display": {
+          "text": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']"
+        }
+      },
+      {
+        "number": 3,
+        "line": "result = words.count(\"moon\")",
+        "note": "The dot selects the list method count. Pass the quoted word moon. Count its exact occurrences and assign the integer to result.",
+        "values": {
+          "text": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "result": 2
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "words": "list",
+          "result": "int"
+        },
+        "display": {
+          "text": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "result": "2"
+        }
+      },
+      {
+        "number": 4,
+        "line": "print(result)",
+        "note": "Pass result to print. Its contents appear in the output.",
+        "values": {
+          "text": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "result": 2
+        },
+        "output": "2\n",
+        "types": {
+          "text": "str",
+          "words": "list",
+          "result": "int"
+        },
+        "display": {
+          "text": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "result": "2"
+        }
+      }
+    ],
+    "questions": [
+      "text = \"moon moon rover\"\nwords = text.split()\n___\nprint(result)",
+      "text = \"dog dog rover\"\nwords = text.split()\n___\nprint(result)"
+    ],
+    "answers": [
+      "result = words.count(\"moon\")",
+      "result = words.count(\"dog\")"
+    ],
+    "prompt": "Replace the source with “moon Moon rover”. What number prints?",
+    "prediction": "1"
+  },
+  {
+    "lines": [
+      "words = \"moon moon rover\".split()",
+      "vocab = [\"moon\", \"rover\", \"dog\"]",
+      "result = []",
+      "for term in vocab:",
+      "    result.append(words.count(term))",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "words = \"moon moon rover\".split()",
+        "note": "Call split on the quoted string to make a list.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ]
+        },
+        "output": "",
+        "types": {
+          "words": "list"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']"
+        }
+      },
+      {
+        "number": 2,
+        "line": "vocab = [\"moon\", \"rover\", \"dog\"]",
+        "note": "Square brackets create an ordered list of vocabulary terms. Commas separate them. This shared list includes dog even though it is absent from this message.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ]
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']"
+        }
+      },
+      {
+        "number": 3,
+        "line": "result = []",
+        "note": "Start the count vector as an empty list. A vector is an ordered list of numbers.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": []
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for term in vocab:",
+        "note": "Visit each vocabulary term in order. Indent the next line to repeat it for every term.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "term": "moon"
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list",
+          "term": "str"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "term": "'moon'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    result.append(words.count(term))",
+        "note": "Count the current term. Pass the returned number to append, which adds it to the end of result in place.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            2
+          ],
+          "term": "moon"
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list",
+          "term": "str"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[2]",
+          "term": "'moon'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for term in vocab:",
+        "note": "Visit each vocabulary term in order. Indent the next line to repeat it for every term.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            2
+          ],
+          "term": "rover"
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list",
+          "term": "str"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[2]",
+          "term": "'rover'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    result.append(words.count(term))",
+        "note": "Count the current term. Pass the returned number to append, which adds it to the end of result in place.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            2,
+            1
+          ],
+          "term": "rover"
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list",
+          "term": "str"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[2, 1]",
+          "term": "'rover'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for term in vocab:",
+        "note": "Visit each vocabulary term in order. Indent the next line to repeat it for every term.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            2,
+            1
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list",
+          "term": "str"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[2, 1]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    result.append(words.count(term))",
+        "note": "Count the current term. Pass the returned number to append, which adds it to the end of result in place.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            2,
+            1,
+            0
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list",
+          "term": "str"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[2, 1, 0]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for term in vocab:",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            2,
+            1,
+            0
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list",
+          "term": "str"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[2, 1, 0]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "print(result)",
+        "note": "Pass result to print. Its contents appear in the output.",
+        "values": {
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            2,
+            1,
+            0
+          ],
+          "term": "dog"
+        },
+        "output": "[2, 1, 0]\n",
+        "types": {
+          "words": "list",
+          "vocab": "list",
+          "result": "list",
+          "term": "str"
+        },
+        "display": {
+          "words": "['moon', 'moon', 'rover']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[2, 1, 0]",
+          "term": "'dog'"
+        }
+      }
+    ],
+    "questions": [
+      "words = \"moon moon rover\".split()\nvocab = [\"moon\", \"rover\", \"dog\"]\nresult = []\nfor term in vocab:\n    ___\nprint(result)",
+      "words = \"go go stop\".split()\nvocab = [\"stop\", \"go\", \"turn\"]\nresult = []\nfor term in vocab:\n    ___\nprint(result)"
+    ],
+    "answers": [
+      "result.append(words.count(term))",
+      "result.append(words.count(term))"
+    ],
+    "prompt": "Use “dog dog moon” and keep the vocabulary order moon, rover, dog. What list prints?",
+    "prediction": "[1, 0, 2]"
+  },
+  {
+    "lines": [
+      "docs = [\"moon moon rover\", \"moon rover dog\"]",
+      "vocab = [\"moon\", \"rover\", \"dog\"]",
+      "result = []",
+      "for doc in docs:",
+      "    words = doc.split()",
+      "    row = []",
+      "    for term in vocab:",
+      "        row.append(words.count(term))",
+      "    result.append(row)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "docs = [\"moon moon rover\", \"moon rover dog\"]",
+        "note": "Assign a list with two strings. Each string is a document.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ]
+        },
+        "output": "",
+        "types": {
+          "docs": "list"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']"
+        }
+      },
+      {
+        "number": 2,
+        "line": "vocab = [\"moon\", \"rover\", \"dog\"]",
+        "note": "Use one ordered vocabulary for both rows.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ]
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']"
+        }
+      },
+      {
+        "number": 3,
+        "line": "result = []",
+        "note": "Start with an empty list of rows.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": []
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for doc in docs:",
+        "note": "Visit one document at a time. Four spaces mark this loop’s body.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    words = doc.split()",
+        "note": "Break the current document at whitespace.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ]
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']"
+        }
+      },
+      {
+        "number": 6,
+        "line": "    row = []",
+        "note": "Make a fresh row for this document. Reusing the old list would mix their counts.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": []
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[]"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    for term in vocab:",
+        "note": "Run an inner loop through the vocabulary. Its body goes eight spaces in.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [],
+          "term": "moon"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[]",
+          "term": "'moon'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "        row.append(words.count(term))",
+        "note": "Count the current term and append the number to this row.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [
+            2
+          ],
+          "term": "moon"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[2]",
+          "term": "'moon'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    for term in vocab:",
+        "note": "Run an inner loop through the vocabulary. Its body goes eight spaces in.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [
+            2
+          ],
+          "term": "rover"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[2]",
+          "term": "'rover'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "        row.append(words.count(term))",
+        "note": "Count the current term and append the number to this row.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [
+            2,
+            1
+          ],
+          "term": "rover"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[2, 1]",
+          "term": "'rover'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    for term in vocab:",
+        "note": "Run an inner loop through the vocabulary. Its body goes eight spaces in.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [
+            2,
+            1
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[2, 1]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "        row.append(words.count(term))",
+        "note": "Count the current term and append the number to this row.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [
+            2,
+            1,
+            0
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[2, 1, 0]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    for term in vocab:",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [
+            2,
+            1,
+            0
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[2, 1, 0]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "    result.append(row)",
+        "note": "At four spaces this runs once per document, after its inner loop. Append the finished row.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon moon rover",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [
+            2,
+            1,
+            0
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon moon rover'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[2, 1, 0]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for doc in docs:",
+        "note": "Visit one document at a time. Four spaces mark this loop’s body.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "moon",
+            "rover"
+          ],
+          "row": [
+            2,
+            1,
+            0
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'moon', 'rover']",
+          "row": "[2, 1, 0]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    words = doc.split()",
+        "note": "Break the current document at whitespace.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            2,
+            1,
+            0
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[2, 1, 0]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "    row = []",
+        "note": "Make a fresh row for this document. Reusing the old list would mix their counts.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    for term in vocab:",
+        "note": "Run an inner loop through the vocabulary. Its body goes eight spaces in.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [],
+          "term": "moon"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[]",
+          "term": "'moon'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "        row.append(words.count(term))",
+        "note": "Count the current term and append the number to this row.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1
+          ],
+          "term": "moon"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1]",
+          "term": "'moon'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    for term in vocab:",
+        "note": "Run an inner loop through the vocabulary. Its body goes eight spaces in.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1
+          ],
+          "term": "rover"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1]",
+          "term": "'rover'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "        row.append(words.count(term))",
+        "note": "Count the current term and append the number to this row.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1,
+            1
+          ],
+          "term": "rover"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1, 1]",
+          "term": "'rover'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    for term in vocab:",
+        "note": "Run an inner loop through the vocabulary. Its body goes eight spaces in.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1,
+            1
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1, 1]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "        row.append(words.count(term))",
+        "note": "Count the current term and append the number to this row.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1,
+            1,
+            1
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1, 1, 1]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "    for term in vocab:",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1,
+            1,
+            1
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1, 1, 1]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "    result.append(row)",
+        "note": "At four spaces this runs once per document, after its inner loop. Append the finished row.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1,
+            1,
+            1
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0], [1, 1, 1]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1, 1, 1]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for doc in docs:",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1,
+            1,
+            1
+          ],
+          "term": "dog"
+        },
+        "output": "",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0], [1, 1, 1]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1, 1, 1]",
+          "term": "'dog'"
+        }
+      },
+      {
+        "number": 10,
+        "line": "print(result)",
+        "note": "Pass result to print. Its contents appear in the output.",
+        "values": {
+          "docs": [
+            "moon moon rover",
+            "moon rover dog"
+          ],
+          "vocab": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "result": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "doc": "moon rover dog",
+          "words": [
+            "moon",
+            "rover",
+            "dog"
+          ],
+          "row": [
+            1,
+            1,
+            1
+          ],
+          "term": "dog"
+        },
+        "output": "[[2, 1, 0], [1, 1, 1]]\n",
+        "types": {
+          "docs": "list",
+          "vocab": "list",
+          "result": "list",
+          "doc": "str",
+          "words": "list",
+          "row": "list",
+          "term": "str"
+        },
+        "display": {
+          "docs": "['moon moon rover', 'moon rover dog']",
+          "vocab": "['moon', 'rover', 'dog']",
+          "result": "[[2, 1, 0], [1, 1, 1]]",
+          "doc": "'moon rover dog'",
+          "words": "['moon', 'rover', 'dog']",
+          "row": "[1, 1, 1]",
+          "term": "'dog'"
+        }
+      }
+    ],
+    "questions": [
+      "docs = [\"moon moon rover\", \"moon rover dog\"]\nvocab = [\"moon\", \"rover\", \"dog\"]\nresult = []\nfor doc in docs:\n    words = doc.split()\n    row = []\n    for term in vocab:\n        row.append(words.count(term))\n    ___\nprint(result)",
+      "docs = [\"stop go\", \"go go\"]\nvocab = [\"go\", \"stop\"]\nresult = []\nfor doc in docs:\n    words = doc.split()\n    row = []\n    for term in vocab:\n        row.append(words.count(term))\n    ___\nprint(result)"
+    ],
+    "answers": [
+      "result.append(row)",
+      "result.append(row)"
+    ],
+    "prompt": "Use “dog dog” for A and “rover” for B. Keep the columns moon, rover, dog. What nested list prints?",
+    "prediction": "[[0, 0, 2], [0, 1, 0]]"
+  },
+  {
+    "lines": [
+      "a = [2, 1, 0]",
+      "b = [1, 1, 1]",
+      "result = 0",
+      "for left, right in zip(a, b):",
+      "    result = result + left * right",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "a = [2, 1, 0]",
+        "note": "Use the count vector for document A.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ]
+        },
+        "output": "",
+        "types": {
+          "a": "list"
+        },
+        "display": {
+          "a": "[2, 1, 0]"
+        }
+      },
+      {
+        "number": 2,
+        "line": "b = [1, 1, 1]",
+        "note": "Use the count vector for document B in the same column order.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ]
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]"
+        }
+      },
+      {
+        "number": 3,
+        "line": "result = 0",
+        "note": "Start the running sum at zero.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 0
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "0"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for left, right in zip(a, b):",
+        "note": "zip pairs items at the same positions. The comma lets two names receive the two values. Because zip stops at the shorter list, make sure both vectors use the same vocabulary.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 0,
+          "left": 2,
+          "right": 1
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int",
+          "left": "int",
+          "right": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "0",
+          "left": "2",
+          "right": "1"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    result = result + left * right",
+        "note": "The asterisk multiplies the paired counts first. Add the product to the running sum and store it back under result.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 2,
+          "left": 2,
+          "right": 1
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int",
+          "left": "int",
+          "right": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "2",
+          "left": "2",
+          "right": "1"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for left, right in zip(a, b):",
+        "note": "zip pairs items at the same positions. The comma lets two names receive the two values. Because zip stops at the shorter list, make sure both vectors use the same vocabulary.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 2,
+          "left": 1,
+          "right": 1
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int",
+          "left": "int",
+          "right": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "2",
+          "left": "1",
+          "right": "1"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    result = result + left * right",
+        "note": "The asterisk multiplies the paired counts first. Add the product to the running sum and store it back under result.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 3,
+          "left": 1,
+          "right": 1
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int",
+          "left": "int",
+          "right": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "3",
+          "left": "1",
+          "right": "1"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for left, right in zip(a, b):",
+        "note": "zip pairs items at the same positions. The comma lets two names receive the two values. Because zip stops at the shorter list, make sure both vectors use the same vocabulary.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 3,
+          "left": 0,
+          "right": 1
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int",
+          "left": "int",
+          "right": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "3",
+          "left": "0",
+          "right": "1"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    result = result + left * right",
+        "note": "The asterisk multiplies the paired counts first. Add the product to the running sum and store it back under result.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 3,
+          "left": 0,
+          "right": 1
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int",
+          "left": "int",
+          "right": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "3",
+          "left": "0",
+          "right": "1"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for left, right in zip(a, b):",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 3,
+          "left": 0,
+          "right": 1
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int",
+          "left": "int",
+          "right": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "3",
+          "left": "0",
+          "right": "1"
+        }
+      },
+      {
+        "number": 6,
+        "line": "print(result)",
+        "note": "Pass result to print. Its contents appear in the output.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ],
+          "result": 3,
+          "left": 0,
+          "right": 1
+        },
+        "output": "3\n",
+        "types": {
+          "a": "list",
+          "b": "list",
+          "result": "int",
+          "left": "int",
+          "right": "int"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "b": "[1, 1, 1]",
+          "result": "3",
+          "left": "0",
+          "right": "1"
+        }
+      }
+    ],
+    "questions": [
+      "a = [2, 1, 0]\nb = [1, 1, 1]\nresult = 0\nfor left, right in zip(a, b):\n    ___\nprint(result)",
+      "a = [1, 4]\nb = [0, 2]\nresult = 0\nfor left, right in zip(a, b):\n    ___\nprint(result)"
+    ],
+    "answers": [
+      "result = result + left * right",
+      "result = result + left * right"
+    ],
+    "prompt": "Keep A as [2, 1, 0] and change B to [0, 1, 3]. What total prints?",
+    "prediction": "1"
+  },
+  {
+    "lines": [
+      "from math import sqrt",
+      "a = [2, 1, 0]",
+      "squares = 0",
+      "for count in a:",
+      "    squares = squares + count * count",
+      "result = sqrt(squares)",
+      "print(round(result, 3))"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from math import sqrt",
+        "note": "Import sqrt from Python’s standard math library. It returns the non-negative square root.",
+        "values": {
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "a = [2, 1, 0]",
+        "note": "Use document A’s counts in vocabulary order.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "squares = 0",
+        "note": "Start the sum at zero.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 0,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "0",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for count in a:",
+        "note": "Repeat for each count in A.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 0,
+          "count": 2,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "0",
+          "count": "2",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    squares = squares + count * count",
+        "note": "Multiply each count by itself, then add the square to the running sum.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 4,
+          "count": 2,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "4",
+          "count": "2",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for count in a:",
+        "note": "Repeat for each count in A.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 4,
+          "count": 1,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "4",
+          "count": "1",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    squares = squares + count * count",
+        "note": "Multiply each count by itself, then add the square to the running sum.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 5,
+          "count": 1,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "5",
+          "count": "1",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for count in a:",
+        "note": "Repeat for each count in A.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 5,
+          "count": 0,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "5",
+          "count": "0",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "    squares = squares + count * count",
+        "note": "Multiply each count by itself, then add the square to the running sum.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 5,
+          "count": 0,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "5",
+          "count": "0",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "for count in a:",
+        "note": "No more items. Leave the loop and continue at the smaller indentation.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 5,
+          "count": 0,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "5",
+          "count": "0",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "result = sqrt(squares)",
+        "note": "Pass the sum of squares to sqrt and store the returned length.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 5,
+          "count": 0,
+          "result": 2.23606797749979,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "result": "float",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "5",
+          "count": "0",
+          "result": "2.23606797749979",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "print(round(result, 3))",
+        "note": "round takes the value and the number of decimal places. Print the rounded result for reading. The stored value still has its original precision.",
+        "values": {
+          "a": [
+            2,
+            1,
+            0
+          ],
+          "squares": 5,
+          "count": 0,
+          "result": 2.23606797749979,
+          "sqrt": "sqrt"
+        },
+        "output": "2.236\n",
+        "types": {
+          "a": "list",
+          "squares": "int",
+          "count": "int",
+          "result": "float",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "a": "[2, 1, 0]",
+          "squares": "5",
+          "count": "0",
+          "result": "2.23606797749979",
+          "sqrt": "'sqrt'"
+        }
+      }
+    ],
+    "questions": [
+      "from math import sqrt\na = [2, 1, 0]\nsquares = 0\nfor count in a:\n    squares = squares + count * count\n___\nprint(round(result, 3))",
+      "from math import sqrt\na = [0, 6, 8]\nsquares = 0\nfor count in a:\n    squares = squares + count * count\n___\nprint(round(result, 3))"
+    ],
+    "answers": [
+      "result = sqrt(squares)",
+      "result = sqrt(squares)"
+    ],
+    "prompt": "Use [3, 4, 0]. What prints? Python displays a whole-number float with .0.",
+    "prediction": "5.0"
+  },
+  {
+    "lines": [
+      "from math import sqrt",
+      "dot = 3",
+      "length_a = sqrt(5)",
+      "length_b = sqrt(3)",
+      "result = dot / (length_a * length_b)",
+      "print(round(result, 3))"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from math import sqrt",
+        "note": "Import sqrt from Python’s standard math library. It returns the non-negative square root.",
+        "values": {
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "dot = 3",
+        "note": "Reuse the dot product from the previous pair of documents.",
+        "values": {
+          "dot": 3,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "dot": "int",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "dot": "3",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "length_a = sqrt(5)",
+        "note": "The counts for A have squares summing to five. Their square root is A’s length.",
+        "values": {
+          "dot": 3,
+          "length_a": 2.23606797749979,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "dot": "int",
+          "length_a": "float",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "dot": "3",
+          "length_a": "2.23606797749979",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "length_b = sqrt(3)",
+        "note": "The counts for B have squares summing to three. Their square root is B’s length.",
+        "values": {
+          "dot": 3,
+          "length_a": 2.23606797749979,
+          "length_b": 1.7320508075688772,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "dot": "int",
+          "length_a": "float",
+          "length_b": "float",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "dot": "3",
+          "length_a": "2.23606797749979",
+          "length_b": "1.7320508075688772",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "result = dot / (length_a * length_b)",
+        "note": "Parentheses group the product of the lengths. The slash divides the dot product by that product. This example uses two nonzero lengths.",
+        "values": {
+          "dot": 3,
+          "length_a": 2.23606797749979,
+          "length_b": 1.7320508075688772,
+          "result": 0.7745966692414834,
+          "sqrt": "sqrt"
+        },
+        "output": "",
+        "types": {
+          "dot": "int",
+          "length_a": "float",
+          "length_b": "float",
+          "result": "float",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "dot": "3",
+          "length_a": "2.23606797749979",
+          "length_b": "1.7320508075688772",
+          "result": "0.7745966692414834",
+          "sqrt": "'sqrt'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "print(round(result, 3))",
+        "note": "round takes the value and the number of decimal places. Print the rounded result for reading. The stored value still has its original precision.",
+        "values": {
+          "dot": 3,
+          "length_a": 2.23606797749979,
+          "length_b": 1.7320508075688772,
+          "result": 0.7745966692414834,
+          "sqrt": "sqrt"
+        },
+        "output": "0.775\n",
+        "types": {
+          "dot": "int",
+          "length_a": "float",
+          "length_b": "float",
+          "result": "float",
+          "sqrt": "builtin_function_or_method"
+        },
+        "display": {
+          "dot": "3",
+          "length_a": "2.23606797749979",
+          "length_b": "1.7320508075688772",
+          "result": "0.7745966692414834",
+          "sqrt": "'sqrt'"
+        }
+      }
+    ],
+    "questions": [
+      "from math import sqrt\ndot = 3\nlength_a = sqrt(5)\nlength_b = sqrt(3)\n___\nprint(round(result, 3))",
+      "from math import sqrt\ndot = 5\nlength_a = sqrt(5)\nlength_b = sqrt(5)\n___\nprint(round(result, 3))"
+    ],
+    "answers": [
+      "result = dot / (length_a * length_b)",
+      "result = dot / (length_a * length_b)"
+    ],
+    "prompt": "With a dot product of 0 and both lengths still positive, what prints? Include .0.",
+    "prediction": "0.0"
+  },
+  {
+    "lines": [
+      "from math import log",
+      "tf = 1",
+      "df = 1",
+      "documents = 2",
+      "idf = 1 + log((1 + documents) / (1 + df))",
+      "result = tf * idf",
+      "print(round(result, 3))"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from math import log",
+        "note": "Import log, Python’s natural logarithm. It compresses the difference between large and small ratios.",
+        "values": {
+          "log": "log"
+        },
+        "output": "",
+        "types": {
+          "log": "builtin_function_or_method"
+        },
+        "display": {
+          "log": "'log'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "tf = 1",
+        "note": "The term dog appears once in B. This lesson uses the raw count as term frequency.",
+        "values": {
+          "tf": 1,
+          "log": "log"
+        },
+        "output": "",
+        "types": {
+          "tf": "int",
+          "log": "builtin_function_or_method"
+        },
+        "display": {
+          "tf": "1",
+          "log": "'log'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "df = 1",
+        "note": "Dog appears in one document. Document frequency counts documents that contain the word, ignoring repeats within one document.",
+        "values": {
+          "tf": 1,
+          "df": 1,
+          "log": "log"
+        },
+        "output": "",
+        "types": {
+          "tf": "int",
+          "df": "int",
+          "log": "builtin_function_or_method"
+        },
+        "display": {
+          "tf": "1",
+          "df": "1",
+          "log": "'log'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "documents = 2",
+        "note": "Both document rows count toward the corpus size.",
+        "values": {
+          "tf": 1,
+          "df": 1,
+          "documents": 2,
+          "log": "log"
+        },
+        "output": "",
+        "types": {
+          "tf": "int",
+          "df": "int",
+          "documents": "int",
+          "log": "builtin_function_or_method"
+        },
+        "display": {
+          "tf": "1",
+          "df": "1",
+          "documents": "2",
+          "log": "'log'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "idf = 1 + log((1 + documents) / (1 + df))",
+        "note": "Add one to each count before dividing, take the natural log and add one to the answer. This smoothing keeps the formula defined even when the document frequency is zero.",
+        "values": {
+          "tf": 1,
+          "df": 1,
+          "documents": 2,
+          "idf": 1.4054651081081644,
+          "log": "log"
+        },
+        "output": "",
+        "types": {
+          "tf": "int",
+          "df": "int",
+          "documents": "int",
+          "idf": "float",
+          "log": "builtin_function_or_method"
+        },
+        "display": {
+          "tf": "1",
+          "df": "1",
+          "documents": "2",
+          "idf": "1.4054651081081644",
+          "log": "'log'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "result = tf * idf",
+        "note": "Multiply the raw term count by the inverse document frequency to get this weight. A zero count still gives zero.",
+        "values": {
+          "tf": 1,
+          "df": 1,
+          "documents": 2,
+          "idf": 1.4054651081081644,
+          "result": 1.4054651081081644,
+          "log": "log"
+        },
+        "output": "",
+        "types": {
+          "tf": "int",
+          "df": "int",
+          "documents": "int",
+          "idf": "float",
+          "result": "float",
+          "log": "builtin_function_or_method"
+        },
+        "display": {
+          "tf": "1",
+          "df": "1",
+          "documents": "2",
+          "idf": "1.4054651081081644",
+          "result": "1.4054651081081644",
+          "log": "'log'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "print(round(result, 3))",
+        "note": "round takes the value and the number of decimal places. Print the rounded result for reading. The stored value still has its original precision.",
+        "values": {
+          "tf": 1,
+          "df": 1,
+          "documents": 2,
+          "idf": 1.4054651081081644,
+          "result": 1.4054651081081644,
+          "log": "log"
+        },
+        "output": "1.405\n",
+        "types": {
+          "tf": "int",
+          "df": "int",
+          "documents": "int",
+          "idf": "float",
+          "result": "float",
+          "log": "builtin_function_or_method"
+        },
+        "display": {
+          "tf": "1",
+          "df": "1",
+          "documents": "2",
+          "idf": "1.4054651081081644",
+          "result": "1.4054651081081644",
+          "log": "'log'"
+        }
+      }
+    ],
+    "questions": [
+      "from math import log\ntf = 1\ndf = 1\ndocuments = 2\nidf = 1 + log((1 + documents) / (1 + df))\n___\nprint(round(result, 3))",
+      "from math import log\ntf = 2\ndf = 1\ndocuments = 3\nidf = 1 + log((1 + documents) / (1 + df))\n___\nprint(round(result, 3))"
+    ],
+    "answers": [
+      "result = tf * idf",
+      "result = tf * idf"
+    ],
+    "prompt": "Keep the raw count at 1. If the term appears in both documents, what prints? Include .0.",
+    "prediction": "1.0"
+  }
+]
