@@ -84,6 +84,10 @@ if __name__ == "__main__":
     from cleaning import write_cleaning
     from patterns import write_patterns
     from language_math import write_language_math
+    from classifier_demo import write_models
+    from classifier_lessons import write_classifier_lessons
+    write_models()
+    write_classifier_lessons()
     write_language_math()
     write_patterns()
     write_cleaning()

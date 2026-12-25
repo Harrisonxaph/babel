@@ -5,7 +5,7 @@ import json
 import sys
 
 
-def record_script(lines, notes, call_note):
+def record_script(lines, notes, call_note, encode_value=None):
     assert len(lines) == len(notes)
     code = compile("\n".join(lines), "<babel-lesson>", "exec")
     steps, pending, output = [], {}, io.StringIO()
@@ -21,10 +21,11 @@ def record_script(lines, notes, call_note):
             data.update({"local " + k: v for k, v in frame.f_locals.items()})
         if returned is not None:
             data["returned"] = returned
+        serializable = {key: encode_value(value) for key, value in data.items()} if encode_value else data
         steps.append(dict(number=number, line=lines[number-1], note=explanation,
-                          values=json.loads(json.dumps(data)), output=output.getvalue(),
+                          values=json.loads(json.dumps(serializable)), output=output.getvalue(),
                           types={k: type(bindings.get(k, v)).__name__ for k, v in data.items()},
-                          display={k: repr(v) for k, v in data.items()}))
+                          display={k: repr(v) for k, v in serializable.items()}))
 
     def visit(frame, event, arg):
         if frame.f_code.co_filename != code.co_filename:

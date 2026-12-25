@@ -1,3 +1,5 @@
+import { ClassifierLab } from "./ClassifierLab";
+import classifierLessons from "./classifier_lessons.json" with { type: "json" };
 import { LanguageMathLab } from "./LanguageMathLab";
 import languageMath from "./language_math.json" with { type: "json" };
 import { Detective } from "./Detective";
@@ -347,15 +349,17 @@ export function Practice({
     [hint, help] = useState(false);
   const lesson = lessons[i],
     trace =
-      i >= 33
-        ? languageMath[i - 33]
-        : i >= 26
-          ? patterns[i - 26]
-          : i >= 19
-            ? cleaning[i - 19]
-            : i >= 13
-              ? recordings[i - 13]
-              : traces[i],
+      i >= 40
+        ? classifierLessons[i - 40]
+        : i >= 33
+          ? languageMath[i - 33]
+          : i >= 26
+            ? patterns[i - 26]
+            : i >= 19
+              ? cleaning[i - 19]
+              : i >= 13
+                ? recordings[i - 13]
+                : traces[i],
     name = mode === 3 ? "signal" : i >= 8 && i <= 11 ? "words" : "text";
   const fullFunction = mode > 0 && (i === 19 || i === 20);
   const Field = fullFunction ? "textarea" : "input";
@@ -414,9 +418,11 @@ export function Practice({
                     : "Repair the proposed line."
                   : mode === 3
                     ? i >= 26
-                      ? i >= 33
-                        ? "Complete the calculation with the new values."
-                        : "Complete a new search."
+                      ? i >= 40
+                        ? "Complete the classification example with the new data."
+                        : i >= 33
+                          ? "Complete the calculation with the new values."
+                          : "Complete a new search."
                       : "A satellite receives signals. Complete its script."
                     : fullFunction
                       ? "Write the missing function."
@@ -577,7 +583,9 @@ export function Lab({
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        {i >= 33 ? (
+        {i >= 40 ? (
+          <ClassifierLab i={i} observe={() => log("AI observation")} />
+        ) : i >= 33 ? (
           <LanguageMathLab i={i} observe={() => log("AI observation")} />
         ) : i >= 26 ? (
           <Detective

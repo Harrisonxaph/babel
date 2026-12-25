@@ -143,3 +143,55 @@ class LanguageMathematics(unittest.TestCase):
         self.assertAlmostEqual(data[6]["steps"][-1]["values"]["result"], 1 + math.log(3 / 2))
         matrix = [step["values"]["result"] for step in data[2]["steps"] if step["number"] == 9]
         self.assertEqual(matrix, [[[2, 1, 0]], [[2, 1, 0], [1, 1, 1]]])
+
+
+class DocumentClassifier(unittest.TestCase):
+    def test_split_isolates_copies_and_families(self):
+        from classifier_data import CORPUS, split_corpus
+        training, held, duplicates = split_corpus()
+        self.assertEqual((len(training), len(held)), (11, 8))
+        self.assertEqual(duplicates, {"T02": "T01", "E09": "E08"})
+        with self.assertRaisesRegex(ValueError, "source family"):
+            split_corpus(CORPUS + [("X", "different wording", "space", "moon-observer", "held")])
+        with self.assertRaisesRegex(ValueError, "copy"):
+            split_corpus(CORPUS + [("X", "ORBIT moon telescope!", "space", "shadow", "held")])
+        with self.assertRaisesRegex(ValueError, "conflicting labels"):
+            split_corpus(CORPUS + [("X", "orbit moon telescope", "robotics", "shadow", "train")])
+
+    def test_pipelines_and_fixtures(self):
+        from classifier_demo import build_models, fit_model
+        from classifier_data import HELD_X, HELD_Y, LABELS
+        from sklearn.metrics import confusion_matrix, precision_score, recall_score
+        import numpy as np
+
+        actual = build_models()
+        fixture = json.loads(Path("classifier_models.json").read_text())
+        for key in ("version", "corpus", "duplicates", "heldIds"):
+            self.assertEqual(actual[key], fixture[key])
+        for generated, saved in zip(actual["models"], fixture["models"], strict=True):
+            for key in ("model", "scenario", "classes", "terms"):
+                self.assertEqual(generated[key], saved[key])
+            self.assertNotIn("spectrometer", generated["terms"])
+            self.assertNotIn("zephyr", generated["terms"])
+            for key in ("offsets", "weights"):
+                np.testing.assert_allclose(generated[key], saved[key], rtol=1e-10, atol=1e-10)
+            for fresh, stored in zip(generated["expected"], saved["expected"], strict=True):
+                self.assertEqual((fresh["text"], fresh["label"]), (stored["text"], stored["label"]))
+                np.testing.assert_allclose(fresh["probabilities"], stored["probabilities"], atol=1e-10)
+        pipeline = fit_model("logistic", "robotics")
+        predicted = pipeline.predict(HELD_X)
+        self.assertEqual(confusion_matrix(HELD_Y, predicted, labels=LABELS).tolist(), [[4, 0], [1, 3]])
+        self.assertEqual(precision_score(HELD_Y, predicted, pos_label="space"), 1)
+        self.assertEqual(recall_score(HELD_Y, predicted, pos_label="space"), 0.75)
+
+    def test_classifier_exercises_and_recordings(self):
+        from classifier_lessons import build_classifier_lessons, record, STAGES
+        data = build_classifier_lessons()
+        self.assertEqual(data, json.loads(Path("classifier_lessons.json").read_text()))
+        for lesson, (program, _, transfer, _, _) in zip(data, STAGES, strict=True):
+            lines, notes = map(list, zip(*program))
+            for variant, edits in enumerate(({}, transfer)):
+                solved = lesson["questions"][variant].replace("___", lesson["answers"][variant]).splitlines()
+                self.assertEqual(solved, [edits.get(i, line) for i, line in enumerate(lines)])
+                self.assertTrue(record(solved, notes)[-1]["output"])
+        self.assertEqual(data[6]["prediction"], "[None, 0.0]")

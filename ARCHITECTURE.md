@@ -45,3 +45,11 @@ languageMath.ts tokenises short editable documents using the existing whitespace
 The TF-IDF page can include a third document in the corpus. Document frequency counts rows with a positive value for a term. The weight uses the raw term count times smoothed IDF, calculated as 1 + ln((1 + N) / (1 + df)). The rows remain unnormalised. Cosine is calculated separately on counts and weights. Browser figures use full floating point precision before formatting.
 
 language_math.py uses standard-library math and the existing author-only tracer. It records fixed Python programs, predictions and solved templates. Browser edits are transient and stay outside the trace data and progress backup.
+
+## M7 topic classification
+
+classifier_data.py defines a fictional labelled corpus with source families and a fixed partition assignment. Validation rejects families and token-equivalent copies spanning partitions. Exact token-sequence copies within a partition are excluded from both fit and scoring. Labels must agree across copies. The ASCII tokenizer is fixed before the split. CountVectorizer learns its columns from training only.
+
+classifier_demo.py fits scikit-learn pipelines for logistic regression and multinomial Naive Bayes. Each has a baseline and a second version with one mixed training label changed. The exported model contains its class and vocabulary order, per-class offsets and feature weights. Logistic regression stores one zero row and the fitted positive logit. Naive Bayes stores class log priors and feature log probabilities. The browser counts terms, sums scores and uses a stable softmax. For binary logistic regression this is equivalent to applying the sigmoid to the score difference. The first class wins exact ties. Held-out predictions and metrics are recomputed locally using the chosen exported fit.
+
+The browser has neither NumPy nor a Python runtime. The four sets of coefficients, corpus and reference probes total about 21 kB of source JSON. The author-only recorder adds about 64 kB of lesson JSON. The app serves these as bundled static data and caches the built shell for offline use. Edits never enter the fixtures or progress backup. The reference code does not accept uploads or browser text.

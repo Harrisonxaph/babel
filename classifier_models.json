@@ -1,0 +1,932 @@
+{
+  "version": "1.8.0",
+  "models": [
+    {
+      "model": "logistic",
+      "scenario": "robotics",
+      "classes": [
+        "robotics",
+        "space"
+      ],
+      "terms": [
+        "arm",
+        "controller",
+        "crater",
+        "galaxy",
+        "gripper",
+        "launch",
+        "moon",
+        "motor",
+        "obstacle",
+        "orbit",
+        "robot",
+        "rocket",
+        "rover",
+        "satellite",
+        "sensor",
+        "solar",
+        "star",
+        "telescope",
+        "wheel"
+      ],
+      "offsets": [
+        0.0,
+        0.0312540562543726
+      ],
+      "weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.39621015873052284,
+          -0.6528384439313581,
+          0.2646266032841869,
+          0.2646266032841866,
+          -0.22413823488156145,
+          0.266157947722988,
+          0.4615268153972641,
+          -0.7810037709252898,
+          -0.2534094487618436,
+          0.45081297000867115,
+          -0.42548137261080504,
+          0.266157947722988,
+          0.2646266032841869,
+          0.266157947722988,
+          -0.4336410867883755,
+          0.266157947722988,
+          0.2646266032841866,
+          0.46152681539726365,
+          -0.3305287095259468
+        ]
+      ],
+      "expected": [
+        {
+          "text": "moon telescope spectrometer",
+          "label": "space",
+          "probabilities": [
+            0.27801933702232273,
+            0.7219806629776773
+          ]
+        },
+        {
+          "text": "robot gripper arm",
+          "label": "robotics",
+          "probabilities": [
+            0.7339146677213075,
+            0.2660853322786924
+          ]
+        },
+        {
+          "text": "rocket launch fuel",
+          "label": "space",
+          "probabilities": [
+            0.36272184483764036,
+            0.6372781551623596
+          ]
+        },
+        {
+          "text": "sensor motor calibration",
+          "label": "robotics",
+          "probabilities": [
+            0.7655569310753153,
+            0.23444306892468472
+          ]
+        },
+        {
+          "text": "moon rover motor controller",
+          "label": "robotics",
+          "probabilities": [
+            0.6629425043433593,
+            0.33705749565664067
+          ]
+        },
+        {
+          "text": "satellite orbit robot arm",
+          "label": "robotics",
+          "probabilities": [
+            0.5183583828862255,
+            0.48164161711377446
+          ]
+        },
+        {
+          "text": "zephyr optics",
+          "label": "space",
+          "probabilities": [
+            0.4921871219047683,
+            0.5078128780952317
+          ]
+        },
+        {
+          "text": "wheel controller diagnostics",
+          "label": "robotics",
+          "probabilities": [
+            0.7215399403169929,
+            0.2784600596830072
+          ]
+        },
+        {
+          "text": "rocket moon",
+          "label": "space",
+          "probabilities": [
+            0.3188767043361347,
+            0.6811232956638653
+          ]
+        },
+        {
+          "text": "robot motor",
+          "label": "robotics",
+          "probabilities": [
+            0.7640892574082891,
+            0.23591074259171088
+          ]
+        },
+        {
+          "text": "zephyr optics",
+          "label": "space",
+          "probabilities": [
+            0.4921871219047683,
+            0.5078128780952317
+          ]
+        },
+        {
+          "text": "",
+          "label": "space",
+          "probabilities": [
+            0.4921871219047683,
+            0.5078128780952317
+          ]
+        },
+        {
+          "text": "MOTOR motor 🚀 orbit",
+          "label": "robotics",
+          "probabilities": [
+            0.7464827262997924,
+            0.25351727370020755
+          ]
+        },
+        {
+          "text": "gripper gripper wheel",
+          "label": "robotics",
+          "probabilities": [
+            0.6786448671727737,
+            0.3213551328272263
+          ]
+        }
+      ]
+    },
+    {
+      "model": "logistic",
+      "scenario": "space",
+      "classes": [
+        "robotics",
+        "space"
+      ],
+      "terms": [
+        "arm",
+        "controller",
+        "crater",
+        "galaxy",
+        "gripper",
+        "launch",
+        "moon",
+        "motor",
+        "obstacle",
+        "orbit",
+        "robot",
+        "rocket",
+        "rover",
+        "satellite",
+        "sensor",
+        "solar",
+        "star",
+        "telescope",
+        "wheel"
+      ],
+      "offsets": [
+        0.0,
+        0.2845600133282524
+      ],
+      "weights": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.5471764465940496,
+          -0.2308079530069936,
+          0.24209927230327452,
+          0.24209927230327452,
+          -0.30983895925490673,
+          0.18076273757997105,
+          0.3728580301571857,
+          -0.3978333902156089,
+          -0.2689616202099548,
+          0.8650220484411894,
+          -0.5062991075490978,
+          0.18076273757997105,
+          0.24209927230327452,
+          0.18076273757997105,
+          -0.5084885293343339,
+          0.18076273757997105,
+          0.24209927230327452,
+          0.3728580301571857,
+          -0.533233718303802
+        ]
+      ],
+      "expected": [
+        {
+          "text": "moon telescope spectrometer",
+          "label": "space",
+          "probabilities": [
+            0.26303058503335475,
+            0.7369694149666453
+          ]
+        },
+        {
+          "text": "robot gripper arm",
+          "label": "robotics",
+          "probabilities": [
+            0.7462582116855104,
+            0.25374178831448957
+          ]
+        },
+        {
+          "text": "rocket launch fuel",
+          "label": "space",
+          "probabilities": [
+            0.34387220492689363,
+            0.6561277950731064
+          ]
+        },
+        {
+          "text": "sensor motor calibration",
+          "label": "robotics",
+          "probabilities": [
+            0.6506191605024859,
+            0.3493808394975141
+          ]
+        },
+        {
+          "text": "moon rover motor controller",
+          "label": "space",
+          "probabilities": [
+            0.43269205769846975,
+            0.5673079423015303
+          ]
+        },
+        {
+          "text": "satellite orbit robot arm",
+          "label": "space",
+          "probabilities": [
+            0.43122148883737643,
+            0.5687785111626236
+          ]
+        },
+        {
+          "text": "zephyr optics",
+          "label": "space",
+          "probabilities": [
+            0.4293361844018223,
+            0.5706638155981777
+          ]
+        },
+        {
+          "text": "wheel controller diagnostics",
+          "label": "robotics",
+          "probabilities": [
+            0.617625468381759,
+            0.3823745316182409
+          ]
+        },
+        {
+          "text": "rocket moon",
+          "label": "space",
+          "probabilities": [
+            0.3019180708123248,
+            0.6980819291876752
+          ]
+        },
+        {
+          "text": "robot motor",
+          "label": "robotics",
+          "probabilities": [
+            0.6501213105901982,
+            0.3498786894098018
+          ]
+        },
+        {
+          "text": "zephyr optics",
+          "label": "space",
+          "probabilities": [
+            0.4293361844018223,
+            0.5706638155981777
+          ]
+        },
+        {
+          "text": "",
+          "label": "space",
+          "probabilities": [
+            0.4293361844018223,
+            0.5706638155981777
+          ]
+        },
+        {
+          "text": "MOTOR motor 🚀 orbit",
+          "label": "space",
+          "probabilities": [
+            0.412433298647799,
+            0.587566701352201
+          ]
+        },
+        {
+          "text": "gripper gripper wheel",
+          "label": "robotics",
+          "probabilities": [
+            0.7044025894122538,
+            0.29559741058774625
+          ]
+        }
+      ]
+    },
+    {
+      "model": "bayes",
+      "scenario": "robotics",
+      "classes": [
+        "robotics",
+        "space"
+      ],
+      "terms": [
+        "arm",
+        "controller",
+        "crater",
+        "galaxy",
+        "gripper",
+        "launch",
+        "moon",
+        "motor",
+        "obstacle",
+        "orbit",
+        "robot",
+        "rocket",
+        "rover",
+        "satellite",
+        "sensor",
+        "solar",
+        "star",
+        "telescope",
+        "wheel"
+      ],
+      "offsets": [
+        -0.6061358035703157,
+        -0.7884573603642704
+      ],
+      "weights": [
+        [
+          -2.512305623976115,
+          -2.224623551524334,
+          -3.6109179126442243,
+          -3.6109179126442243,
+          -2.917770732084279,
+          -3.6109179126442243,
+          -3.6109179126442243,
+          -2.0014800002101243,
+          -2.917770732084279,
+          -2.917770732084279,
+          -2.512305623976115,
+          -3.6109179126442243,
+          -3.6109179126442243,
+          -3.6109179126442243,
+          -2.512305623976115,
+          -3.6109179126442243,
+          -3.6109179126442243,
+          -3.6109179126442243,
+          -2.512305623976115
+        ],
+        [
+          -3.5263605246161616,
+          -3.5263605246161616,
+          -2.833213344056216,
+          -2.833213344056216,
+          -3.5263605246161616,
+          -2.833213344056216,
+          -2.4277482359480516,
+          -3.5263605246161616,
+          -3.5263605246161616,
+          -2.1400661634962708,
+          -3.5263605246161616,
+          -2.833213344056216,
+          -2.833213344056216,
+          -2.833213344056216,
+          -3.5263605246161616,
+          -2.833213344056216,
+          -2.833213344056216,
+          -2.4277482359480516,
+          -3.5263605246161616
+        ]
+      ],
+      "expected": [
+        {
+          "text": "moon telescope spectrometer",
+          "label": "space",
+          "probabilities": [
+            0.10119490523919995,
+            0.8988050947608005
+          ]
+        },
+        {
+          "text": "robot gripper arm",
+          "label": "robotics",
+          "probabilities": [
+            0.9436950781630535,
+            0.056304921836945646
+          ]
+        },
+        {
+          "text": "rocket launch fuel",
+          "label": "space",
+          "probabilities": [
+            0.20212145937754986,
+            0.7978785406224498
+          ]
+        },
+        {
+          "text": "sensor motor calibration",
+          "label": "robotics",
+          "probabilities": [
+            0.9382693781846053,
+            0.061730621815394335
+          ]
+        },
+        {
+          "text": "moon rover motor controller",
+          "label": "robotics",
+          "probabilities": [
+            0.7404031162801333,
+            0.2595968837198671
+          ]
+        },
+        {
+          "text": "satellite orbit robot arm",
+          "label": "robotics",
+          "probabilities": [
+            0.6581413145748688,
+            0.3418586854251311
+          ]
+        },
+        {
+          "text": "zephyr optics",
+          "label": "robotics",
+          "probabilities": [
+            0.5454545454545455,
+            0.45454545454545453
+          ]
+        },
+        {
+          "text": "wheel controller diagnostics",
+          "label": "robotics",
+          "probabilities": [
+            0.9240094585743306,
+            0.0759905414256691
+          ]
+        },
+        {
+          "text": "rocket moon",
+          "label": "space",
+          "probabilities": [
+            0.14448193975753038,
+            0.8555180602424698
+          ]
+        },
+        {
+          "text": "robot motor",
+          "label": "robotics",
+          "probabilities": [
+            0.9382693781846053,
+            0.061730621815394335
+          ]
+        },
+        {
+          "text": "zephyr optics",
+          "label": "robotics",
+          "probabilities": [
+            0.5454545454545455,
+            0.45454545454545453
+          ]
+        },
+        {
+          "text": "",
+          "label": "robotics",
+          "probabilities": [
+            0.5454545454545455,
+            0.45454545454545453
+          ]
+        },
+        {
+          "text": "MOTOR motor 🚀 orbit",
+          "label": "robotics",
+          "probabilities": [
+            0.9208810192857692,
+            0.07911898071423107
+          ]
+        },
+        {
+          "text": "gripper gripper wheel",
+          "label": "robotics",
+          "probabilities": [
+            0.9178551956390097,
+            0.0821448043609901
+          ]
+        }
+      ]
+    },
+    {
+      "model": "bayes",
+      "scenario": "space",
+      "classes": [
+        "robotics",
+        "space"
+      ],
+      "terms": [
+        "arm",
+        "controller",
+        "crater",
+        "galaxy",
+        "gripper",
+        "launch",
+        "moon",
+        "motor",
+        "obstacle",
+        "orbit",
+        "robot",
+        "rocket",
+        "rover",
+        "satellite",
+        "sensor",
+        "solar",
+        "star",
+        "telescope",
+        "wheel"
+      ],
+      "offsets": [
+        -0.7884573603642704,
+        -0.6061358035703157
+      ],
+      "weights": [
+        [
+          -2.4277482359480516,
+          -2.4277482359480516,
+          -3.5263605246161616,
+          -3.5263605246161616,
+          -2.833213344056216,
+          -3.5263605246161616,
+          -3.5263605246161616,
+          -2.1400661634962708,
+          -2.833213344056216,
+          -3.5263605246161616,
+          -2.4277482359480516,
+          -3.5263605246161616,
+          -3.5263605246161616,
+          -3.5263605246161616,
+          -2.4277482359480516,
+          -3.5263605246161616,
+          -3.5263605246161616,
+          -3.5263605246161616,
+          -2.4277482359480516
+        ],
+        [
+          -3.6109179126442243,
+          -2.917770732084279,
+          -2.917770732084279,
+          -2.917770732084279,
+          -3.6109179126442243,
+          -2.917770732084279,
+          -2.512305623976115,
+          -2.917770732084279,
+          -3.6109179126442243,
+          -2.0014800002101243,
+          -3.6109179126442243,
+          -2.917770732084279,
+          -2.917770732084279,
+          -2.917770732084279,
+          -3.6109179126442243,
+          -2.917770732084279,
+          -2.917770732084279,
+          -2.512305623976115,
+          -3.6109179126442243
+        ]
+      ],
+      "expected": [
+        {
+          "text": "moon telescope spectrometer",
+          "label": "space",
+          "probabilities": [
+            0.09881765291833292,
+            0.9011823470816671
+          ]
+        },
+        {
+          "text": "robot gripper arm",
+          "label": "robotics",
+          "probabilities": [
+            0.950814604948824,
+            0.049185395051176355
+          ]
+        },
+        {
+          "text": "rocket launch fuel",
+          "label": "space",
+          "probabilities": [
+            0.1978952846280608,
+            0.8021047153719393
+          ]
+        },
+        {
+          "text": "sensor motor calibration",
+          "label": "robotics",
+          "probabilities": [
+            0.8555180602424698,
+            0.14448193975753038
+          ]
+        },
+        {
+          "text": "moon rover motor controller",
+          "label": "space",
+          "probabilities": [
+            0.3688300515329786,
+            0.631169948467021
+          ]
+        },
+        {
+          "text": "satellite orbit robot arm",
+          "label": "robotics",
+          "probabilities": [
+            0.5126341799519619,
+            0.48736582004803747
+          ]
+        },
+        {
+          "text": "zephyr optics",
+          "label": "space",
+          "probabilities": [
+            0.45454545454545453,
+            0.5454545454545455
+          ]
+        },
+        {
+          "text": "wheel controller diagnostics",
+          "label": "robotics",
+          "probabilities": [
+            0.8162089113239797,
+            0.1837910886760206
+          ]
+        },
+        {
+          "text": "rocket moon",
+          "label": "space",
+          "probabilities": [
+            0.14124760116382248,
+            0.8587523988361779
+          ]
+        },
+        {
+          "text": "robot motor",
+          "label": "robotics",
+          "probabilities": [
+            0.8555180602424698,
+            0.14448193975753038
+          ]
+        },
+        {
+          "text": "zephyr optics",
+          "label": "space",
+          "probabilities": [
+            0.45454545454545453,
+            0.5454545454545455
+          ]
+        },
+        {
+          "text": "",
+          "label": "space",
+          "probabilities": [
+            0.45454545454545453,
+            0.5454545454545455
+          ]
+        },
+        {
+          "text": "MOTOR motor 🚀 orbit",
+          "label": "space",
+          "probabilities": [
+            0.4621244605826162,
+            0.5378755394173836
+          ]
+        },
+        {
+          "text": "gripper gripper wheel",
+          "label": "robotics",
+          "probabilities": [
+            0.9279927597034995,
+            0.07200724029650041
+          ]
+        }
+      ]
+    }
+  ],
+  "heldIds": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08"
+  ],
+  "duplicates": {
+    "T02": "T01",
+    "E09": "E08"
+  },
+  "corpus": [
+    {
+      "id": "T01",
+      "text": "orbit moon telescope",
+      "label": "space",
+      "family": "moon-observer",
+      "partition": "train"
+    },
+    {
+      "id": "T02",
+      "text": "ORBIT moon telescope!",
+      "label": "space",
+      "family": "moon-observer",
+      "partition": "train"
+    },
+    {
+      "id": "T03",
+      "text": "rocket launch orbit",
+      "label": "space",
+      "family": "rocket-flight",
+      "partition": "train"
+    },
+    {
+      "id": "T04",
+      "text": "satellite solar orbit",
+      "label": "space",
+      "family": "solar-observer",
+      "partition": "train"
+    },
+    {
+      "id": "T05",
+      "text": "moon crater rover",
+      "label": "space",
+      "family": "crater-scout",
+      "partition": "train"
+    },
+    {
+      "id": "T06",
+      "text": "galaxy telescope star",
+      "label": "space",
+      "family": "star-survey",
+      "partition": "train"
+    },
+    {
+      "id": "T07",
+      "text": "robot arm motor",
+      "label": "robotics",
+      "family": "arm-assembly",
+      "partition": "train"
+    },
+    {
+      "id": "T08",
+      "text": "motor wheel controller",
+      "label": "robotics",
+      "family": "wheel-drive",
+      "partition": "train"
+    },
+    {
+      "id": "T09",
+      "text": "robot sensor obstacle",
+      "label": "robotics",
+      "family": "obstacle-course",
+      "partition": "train"
+    },
+    {
+      "id": "T10",
+      "text": "gripper arm controller",
+      "label": "robotics",
+      "family": "gripper-control",
+      "partition": "train"
+    },
+    {
+      "id": "T11",
+      "text": "wheel motor sensor",
+      "label": "robotics",
+      "family": "wheel-diagnostics",
+      "partition": "train"
+    },
+    {
+      "id": "T12",
+      "text": "orbit motor controller",
+      "label": "robotics",
+      "family": "mixed-brief",
+      "partition": "train"
+    },
+    {
+      "id": "E01",
+      "text": "moon telescope spectrometer",
+      "label": "space",
+      "family": "lunar-survey",
+      "partition": "held"
+    },
+    {
+      "id": "E02",
+      "text": "robot gripper arm",
+      "label": "robotics",
+      "family": "gripper-demo",
+      "partition": "held"
+    },
+    {
+      "id": "E03",
+      "text": "rocket launch fuel",
+      "label": "space",
+      "family": "fuel-check",
+      "partition": "held"
+    },
+    {
+      "id": "E04",
+      "text": "sensor motor calibration",
+      "label": "robotics",
+      "family": "calibration",
+      "partition": "held"
+    },
+    {
+      "id": "E05",
+      "text": "moon rover motor controller",
+      "label": "space",
+      "family": "rover-expedition",
+      "partition": "held"
+    },
+    {
+      "id": "E06",
+      "text": "satellite orbit robot arm",
+      "label": "robotics",
+      "family": "orbital-repair",
+      "partition": "held"
+    },
+    {
+      "id": "E07",
+      "text": "zephyr optics",
+      "label": "space",
+      "family": "optics-brief",
+      "partition": "held"
+    },
+    {
+      "id": "E08",
+      "text": "wheel controller diagnostics",
+      "label": "robotics",
+      "family": "controller-log",
+      "partition": "held"
+    },
+    {
+      "id": "E09",
+      "text": "WHEEL controller diagnostics!",
+      "label": "robotics",
+      "family": "controller-log",
+      "partition": "held"
+    }
+  ]
+}

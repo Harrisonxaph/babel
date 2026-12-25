@@ -883,3 +883,111 @@ label select {
     padding: 10px;
   }
 }
+
+.classifier fieldset {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0 0 14px;
+  min-width: 0;
+}
+.classifier legend {
+  color: var(--quiet);
+  padding: 0 6px;
+}
+.classifier fieldset p {
+  margin: 8px 0 0;
+}
+.classifier-stage select {
+  max-width: 100%;
+}
+.classifier-stage textarea {
+  margin-bottom: 10px;
+}
+.classifier-result {
+  display: grid;
+  gap: 4px;
+  border-left: 3px solid var(--c);
+  background: #182937;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0 12px;
+}
+.classifier-result strong {
+  color: #baf7ee;
+}
+.report-list {
+  list-style: none;
+  padding: 0;
+}
+.report-list li {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  margin-bottom: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+.report-list small {
+  margin: 0;
+}
+.report-list span {
+  font-size: 0.9rem;
+}
+.report-list.compact li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.confusion {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+  margin-bottom: 12px;
+}
+.confusion caption {
+  text-align: left;
+  color: var(--quiet);
+  font-size: 0.9rem;
+  padding: 9px 0;
+}
+.confusion th {
+  font-size: 0.85rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.confusion th:first-child {
+  width: 24%;
+}
+.confusion td {
+  padding: 0;
+}
+.confusion button {
+  display: grid;
+  width: 100%;
+  padding: 8px 3px;
+  gap: 3px;
+  font-size: 0.75rem;
+  min-height: 65px;
+}
+.confusion button strong {
+  font-size: 1.25rem;
+}
+.classifier-evidence {
+  border-top: 1px solid var(--edge);
+  padding: 10px 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.metrics > div {
+  display: grid;
+  padding: 10px;
+  gap: 4px;
+  background: #182537;
+  border-radius: 8px;
+}
+.metrics span {
+  font-size: 0.85rem;
+}

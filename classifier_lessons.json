@@ -1,0 +1,2024 @@
+[
+  {
+    "lines": [
+      "reports = [\"robot motor\", \"moon telescope\"]",
+      "labels = [\"robotics\", \"space\"]",
+      "position = 1",
+      "result = labels[position]",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "reports = [\"robot motor\", \"moon telescope\"]",
+        "note": "Store two fictional reports in an ordered list.",
+        "values": {
+          "reports": [
+            "robot motor",
+            "moon telescope"
+          ]
+        },
+        "output": "",
+        "types": {
+          "reports": "list"
+        },
+        "display": {
+          "reports": "['robot motor', 'moon telescope']"
+        }
+      },
+      {
+        "number": 2,
+        "line": "labels = [\"robotics\", \"space\"]",
+        "note": "Store an editorial topic label for each report in the same order. Brackets and a comma build a list of strings.",
+        "values": {
+          "reports": [
+            "robot motor",
+            "moon telescope"
+          ],
+          "labels": [
+            "robotics",
+            "space"
+          ]
+        },
+        "output": "",
+        "types": {
+          "reports": "list",
+          "labels": "list"
+        },
+        "display": {
+          "reports": "['robot motor', 'moon telescope']",
+          "labels": "['robotics', 'space']"
+        }
+      },
+      {
+        "number": 3,
+        "line": "position = 1",
+        "note": "Count from zero. Position one refers to the second report and the second label.",
+        "values": {
+          "reports": [
+            "robot motor",
+            "moon telescope"
+          ],
+          "labels": [
+            "robotics",
+            "space"
+          ],
+          "position": 1
+        },
+        "output": "",
+        "types": {
+          "reports": "list",
+          "labels": "list",
+          "position": "int"
+        },
+        "display": {
+          "reports": "['robot motor', 'moon telescope']",
+          "labels": "['robotics', 'space']",
+          "position": "1"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = labels[position]",
+        "note": "Square brackets after a list read one item. Use the same position to keep a report and its label aligned.",
+        "values": {
+          "reports": [
+            "robot motor",
+            "moon telescope"
+          ],
+          "labels": [
+            "robotics",
+            "space"
+          ],
+          "position": 1,
+          "result": "space"
+        },
+        "output": "",
+        "types": {
+          "reports": "list",
+          "labels": "list",
+          "position": "int",
+          "result": "str"
+        },
+        "display": {
+          "reports": "['robot motor', 'moon telescope']",
+          "labels": "['robotics', 'space']",
+          "position": "1",
+          "result": "'space'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Pass result to print. Inspect the value in the output.",
+        "values": {
+          "reports": [
+            "robot motor",
+            "moon telescope"
+          ],
+          "labels": [
+            "robotics",
+            "space"
+          ],
+          "position": 1,
+          "result": "space"
+        },
+        "output": "space\n",
+        "types": {
+          "reports": "list",
+          "labels": "list",
+          "position": "int",
+          "result": "str"
+        },
+        "display": {
+          "reports": "['robot motor', 'moon telescope']",
+          "labels": "['robotics', 'space']",
+          "position": "1",
+          "result": "'space'"
+        }
+      }
+    ],
+    "answers": [
+      "result = labels[position]",
+      "result = labels[position]"
+    ],
+    "questions": [
+      "reports = [\"robot motor\", \"moon telescope\"]\nlabels = [\"robotics\", \"space\"]\nposition = 1\n___\nprint(result)",
+      "reports = [\"lunar orbit\", \"arm controller\"]\nlabels = [\"space\", \"robotics\"]\nposition = 1\n___\nprint(result)"
+    ],
+    "prompt": "If position changes to 0, what label prints? Enter just the word.",
+    "prediction": "robotics"
+  },
+  {
+    "lines": [
+      "reports = [\"moon\", \"arm\", \"rocket\", \"wheel\"]",
+      "boundary = 2",
+      "train = reports[:boundary]",
+      "result = reports[boundary:]",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "reports = [\"moon\", \"arm\", \"rocket\", \"wheel\"]",
+        "note": "Use four reports already arranged by partition. This miniature example has separate families and no duplicate rows.",
+        "values": {
+          "reports": [
+            "moon",
+            "arm",
+            "rocket",
+            "wheel"
+          ]
+        },
+        "output": "",
+        "types": {
+          "reports": "list"
+        },
+        "display": {
+          "reports": "['moon', 'arm', 'rocket', 'wheel']"
+        }
+      },
+      {
+        "number": 2,
+        "line": "boundary = 2",
+        "note": "The first two reports are for training. The next two are held out.",
+        "values": {
+          "reports": [
+            "moon",
+            "arm",
+            "rocket",
+            "wheel"
+          ],
+          "boundary": 2
+        },
+        "output": "",
+        "types": {
+          "reports": "list",
+          "boundary": "int"
+        },
+        "display": {
+          "reports": "['moon', 'arm', 'rocket', 'wheel']",
+          "boundary": "2"
+        }
+      },
+      {
+        "number": 3,
+        "line": "train = reports[:boundary]",
+        "note": "The colon makes a slice. A missing start means begin at zero. Stop before the boundary.",
+        "values": {
+          "reports": [
+            "moon",
+            "arm",
+            "rocket",
+            "wheel"
+          ],
+          "boundary": 2,
+          "train": [
+            "moon",
+            "arm"
+          ]
+        },
+        "output": "",
+        "types": {
+          "reports": "list",
+          "boundary": "int",
+          "train": "list"
+        },
+        "display": {
+          "reports": "['moon', 'arm', 'rocket', 'wheel']",
+          "boundary": "2",
+          "train": "['moon', 'arm']"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = reports[boundary:]",
+        "note": "Start at the boundary. A missing stop means continue to the end. These reports belong to evaluation.",
+        "values": {
+          "reports": [
+            "moon",
+            "arm",
+            "rocket",
+            "wheel"
+          ],
+          "boundary": 2,
+          "train": [
+            "moon",
+            "arm"
+          ],
+          "result": [
+            "rocket",
+            "wheel"
+          ]
+        },
+        "output": "",
+        "types": {
+          "reports": "list",
+          "boundary": "int",
+          "train": "list",
+          "result": "list"
+        },
+        "display": {
+          "reports": "['moon', 'arm', 'rocket', 'wheel']",
+          "boundary": "2",
+          "train": "['moon', 'arm']",
+          "result": "['rocket', 'wheel']"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Pass result to print. Inspect the value in the output.",
+        "values": {
+          "reports": [
+            "moon",
+            "arm",
+            "rocket",
+            "wheel"
+          ],
+          "boundary": 2,
+          "train": [
+            "moon",
+            "arm"
+          ],
+          "result": [
+            "rocket",
+            "wheel"
+          ]
+        },
+        "output": "['rocket', 'wheel']\n",
+        "types": {
+          "reports": "list",
+          "boundary": "int",
+          "train": "list",
+          "result": "list"
+        },
+        "display": {
+          "reports": "['moon', 'arm', 'rocket', 'wheel']",
+          "boundary": "2",
+          "train": "['moon', 'arm']",
+          "result": "['rocket', 'wheel']"
+        }
+      }
+    ],
+    "answers": [
+      "result = reports[boundary:]",
+      "result = reports[boundary:]"
+    ],
+    "questions": [
+      "reports = [\"moon\", \"arm\", \"rocket\", \"wheel\"]\nboundary = 2\ntrain = reports[:boundary]\n___\nprint(result)",
+      "reports = [\"crater\", \"gripper\", \"probe\", \"sensor\"]\nboundary = 2\ntrain = reports[:boundary]\n___\nprint(result)"
+    ],
+    "prompt": "If the boundary changes to 3, what list prints? Use Python’s single quotes.",
+    "prediction": "['wheel']"
+  },
+  {
+    "lines": [
+      "from classifier_demo import vectorizer",
+      "train = [\"moon moon\", \"robot arm\"]",
+      "held = [\"moon spectrometer\"]",
+      "features = vectorizer()",
+      "features.fit(train)",
+      "counts = features.transform(held)",
+      "result = counts.toarray().tolist()",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from classifier_demo import vectorizer",
+        "note": "Import the course factory. It returns scikit-learn’s CountVectorizer configured to count ASCII words in lowercase.",
+        "values": {
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "vectorizer": "function"
+        },
+        "display": {
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "train = [\"moon moon\", \"robot arm\"]",
+        "note": "Use training documents to decide the vocabulary.",
+        "values": {
+          "train": [
+            "moon moon",
+            "robot arm"
+          ],
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "train": "list",
+          "vectorizer": "function"
+        },
+        "display": {
+          "train": "['moon moon', 'robot arm']",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "held = [\"moon spectrometer\"]",
+        "note": "Save a different document for evaluation. Spectrometer appears only here.",
+        "values": {
+          "train": [
+            "moon moon",
+            "robot arm"
+          ],
+          "held": [
+            "moon spectrometer"
+          ],
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "train": "list",
+          "held": "list",
+          "vectorizer": "function"
+        },
+        "display": {
+          "train": "['moon moon', 'robot arm']",
+          "held": "['moon spectrometer']",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "features = vectorizer()",
+        "note": "Call the factory to create an unfitted vectorizer.",
+        "values": {
+          "train": [
+            "moon moon",
+            "robot arm"
+          ],
+          "held": [
+            "moon spectrometer"
+          ],
+          "features": {
+            "vocabulary": "unfitted"
+          },
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "train": "list",
+          "held": "list",
+          "features": "CountVectorizer",
+          "vectorizer": "function"
+        },
+        "display": {
+          "train": "['moon moon', 'robot arm']",
+          "held": "['moon spectrometer']",
+          "features": "{'vocabulary': 'unfitted'}",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "features.fit(train)",
+        "note": "Fit learns a vocabulary from training alone. The fitted object keeps its vocabulary.",
+        "values": {
+          "train": [
+            "moon moon",
+            "robot arm"
+          ],
+          "held": [
+            "moon spectrometer"
+          ],
+          "features": {
+            "vocabulary": [
+              "arm",
+              "moon",
+              "robot"
+            ]
+          },
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "train": "list",
+          "held": "list",
+          "features": "CountVectorizer",
+          "vectorizer": "function"
+        },
+        "display": {
+          "train": "['moon moon', 'robot arm']",
+          "held": "['moon spectrometer']",
+          "features": "{'vocabulary': ['arm', 'moon', 'robot']}",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "counts = features.transform(held)",
+        "note": "Transform uses the existing columns for the held-out report. It skips unknown words. The result is a sparse matrix, which stores the nonzero counts efficiently.",
+        "values": {
+          "train": [
+            "moon moon",
+            "robot arm"
+          ],
+          "held": [
+            "moon spectrometer"
+          ],
+          "features": {
+            "vocabulary": [
+              "arm",
+              "moon",
+              "robot"
+            ]
+          },
+          "counts": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "train": "list",
+          "held": "list",
+          "features": "CountVectorizer",
+          "counts": "csr_matrix",
+          "vectorizer": "function"
+        },
+        "display": {
+          "train": "['moon moon', 'robot arm']",
+          "held": "['moon spectrometer']",
+          "features": "{'vocabulary': ['arm', 'moon', 'robot']}",
+          "counts": "[[0, 1, 0]]",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "result = counts.toarray().tolist()",
+        "note": "Convert the small matrix to an ordinary nested list for inspection. This conversion can use lots of memory on real data.",
+        "values": {
+          "train": [
+            "moon moon",
+            "robot arm"
+          ],
+          "held": [
+            "moon spectrometer"
+          ],
+          "features": {
+            "vocabulary": [
+              "arm",
+              "moon",
+              "robot"
+            ]
+          },
+          "counts": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "result": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "train": "list",
+          "held": "list",
+          "features": "CountVectorizer",
+          "counts": "csr_matrix",
+          "result": "list",
+          "vectorizer": "function"
+        },
+        "display": {
+          "train": "['moon moon', 'robot arm']",
+          "held": "['moon spectrometer']",
+          "features": "{'vocabulary': ['arm', 'moon', 'robot']}",
+          "counts": "[[0, 1, 0]]",
+          "result": "[[0, 1, 0]]",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "print(result)",
+        "note": "Pass result to print. Inspect the value in the output.",
+        "values": {
+          "train": [
+            "moon moon",
+            "robot arm"
+          ],
+          "held": [
+            "moon spectrometer"
+          ],
+          "features": {
+            "vocabulary": [
+              "arm",
+              "moon",
+              "robot"
+            ]
+          },
+          "counts": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "result": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "vectorizer": "vectorizer"
+        },
+        "output": "[[0, 1, 0]]\n",
+        "types": {
+          "train": "list",
+          "held": "list",
+          "features": "CountVectorizer",
+          "counts": "csr_matrix",
+          "result": "list",
+          "vectorizer": "function"
+        },
+        "display": {
+          "train": "['moon moon', 'robot arm']",
+          "held": "['moon spectrometer']",
+          "features": "{'vocabulary': ['arm', 'moon', 'robot']}",
+          "counts": "[[0, 1, 0]]",
+          "result": "[[0, 1, 0]]",
+          "vectorizer": "'vectorizer'"
+        }
+      }
+    ],
+    "answers": [
+      "counts = features.transform(held)",
+      "counts = features.transform(held)"
+    ],
+    "questions": [
+      "from classifier_demo import vectorizer\ntrain = [\"moon moon\", \"robot arm\"]\nheld = [\"moon spectrometer\"]\nfeatures = vectorizer()\nfeatures.fit(train)\n___\nresult = counts.toarray().tolist()\nprint(result)",
+      "from classifier_demo import vectorizer\ntrain = [\"moon moon\", \"robot arm\"]\nheld = [\"arm radio\"]\nfeatures = vectorizer()\nfeatures.fit(train)\n___\nresult = counts.toarray().tolist()\nprint(result)"
+    ],
+    "prompt": "Transform “moon moon spectrometer” with the same fitted vocabulary. What nested list prints? Put a space after each comma.",
+    "prediction": "[[0, 2, 0]]"
+  },
+  {
+    "lines": [
+      "from sklearn.pipeline import make_pipeline",
+      "from sklearn.linear_model import LogisticRegression",
+      "from classifier_demo import vectorizer",
+      "from classifier_data import TRAIN_X, TRAIN_Y",
+      "model = make_pipeline(vectorizer(), LogisticRegression(max_iter=1000))",
+      "model.fit(TRAIN_X, TRAIN_Y)",
+      "report = [\"robot arm motor\"]",
+      "result = model.predict(report).tolist()",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from sklearn.pipeline import make_pipeline",
+        "note": "Import scikit-learn’s helper for connecting preprocessing to a model.",
+        "values": {
+          "make_pipeline": "make_pipeline"
+        },
+        "output": "",
+        "types": {
+          "make_pipeline": "function"
+        },
+        "display": {
+          "make_pipeline": "'make_pipeline'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "from sklearn.linear_model import LogisticRegression",
+        "note": "Import the LogisticRegression estimator. Logistic regression learns weights for a weighted sum of counts. max_iter limits the number of optimisation iterations.",
+        "values": {
+          "make_pipeline": "make_pipeline",
+          "LogisticRegression": "LogisticRegression"
+        },
+        "output": "",
+        "types": {
+          "make_pipeline": "function",
+          "LogisticRegression": "type"
+        },
+        "display": {
+          "make_pipeline": "'make_pipeline'",
+          "LogisticRegression": "'LogisticRegression'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "from classifier_demo import vectorizer",
+        "note": "Use the course CountVectorizer factory to create the same word counting step as before.",
+        "values": {
+          "make_pipeline": "make_pipeline",
+          "LogisticRegression": "LogisticRegression",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "make_pipeline": "function",
+          "LogisticRegression": "type",
+          "vectorizer": "function"
+        },
+        "display": {
+          "make_pipeline": "'make_pipeline'",
+          "LogisticRegression": "'LogisticRegression'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "from classifier_data import TRAIN_X, TRAIN_Y",
+        "note": "Import training text and aligned topic labels. The lesson corpus has already been split and checked for duplicates.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "make_pipeline": "make_pipeline",
+          "LogisticRegression": "LogisticRegression",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "make_pipeline": "function",
+          "LogisticRegression": "type",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "make_pipeline": "'make_pipeline'",
+          "LogisticRegression": "'LogisticRegression'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "model = make_pipeline(vectorizer(), LogisticRegression(max_iter=1000))",
+        "note": "Call both constructors. The outer parentheses pass their results in order to make_pipeline. The nested calls build an unfitted pipeline.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "LogisticRegression"
+            ],
+            "fitted": false
+          },
+          "make_pipeline": "make_pipeline",
+          "LogisticRegression": "LogisticRegression",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "make_pipeline": "function",
+          "LogisticRegression": "type",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'LogisticRegression'], 'fitted': False}",
+          "make_pipeline": "'make_pipeline'",
+          "LogisticRegression": "'LogisticRegression'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "model.fit(TRAIN_X, TRAIN_Y)",
+        "note": "Fit the pipeline. The vectorizer learns the training columns. The estimator learns from training counts and labels.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "LogisticRegression"
+            ],
+            "fitted": true
+          },
+          "make_pipeline": "make_pipeline",
+          "LogisticRegression": "LogisticRegression",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "make_pipeline": "function",
+          "LogisticRegression": "type",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'LogisticRegression'], 'fitted': True}",
+          "make_pipeline": "'make_pipeline'",
+          "LogisticRegression": "'LogisticRegression'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "report = [\"robot arm motor\"]",
+        "note": "A one-item list asks for a prediction on one report.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "LogisticRegression"
+            ],
+            "fitted": true
+          },
+          "report": [
+            "robot arm motor"
+          ],
+          "make_pipeline": "make_pipeline",
+          "LogisticRegression": "LogisticRegression",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "report": "list",
+          "make_pipeline": "function",
+          "LogisticRegression": "type",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'LogisticRegression'], 'fitted': True}",
+          "report": "['robot arm motor']",
+          "make_pipeline": "'make_pipeline'",
+          "LogisticRegression": "'LogisticRegression'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "result = model.predict(report).tolist()",
+        "note": "Predict transforms the report with the fitted vocabulary and returns a label. Convert the returned array to a list for printing.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "LogisticRegression"
+            ],
+            "fitted": true
+          },
+          "report": [
+            "robot arm motor"
+          ],
+          "result": [
+            "robotics"
+          ],
+          "make_pipeline": "make_pipeline",
+          "LogisticRegression": "LogisticRegression",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "report": "list",
+          "result": "list",
+          "make_pipeline": "function",
+          "LogisticRegression": "type",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'LogisticRegression'], 'fitted': True}",
+          "report": "['robot arm motor']",
+          "result": "['robotics']",
+          "make_pipeline": "'make_pipeline'",
+          "LogisticRegression": "'LogisticRegression'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "print(result)",
+        "note": "Pass result to print. Inspect the value in the output.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "LogisticRegression"
+            ],
+            "fitted": true
+          },
+          "report": [
+            "robot arm motor"
+          ],
+          "result": [
+            "robotics"
+          ],
+          "make_pipeline": "make_pipeline",
+          "LogisticRegression": "LogisticRegression",
+          "vectorizer": "vectorizer"
+        },
+        "output": "['robotics']\n",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "report": "list",
+          "result": "list",
+          "make_pipeline": "function",
+          "LogisticRegression": "type",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'LogisticRegression'], 'fitted': True}",
+          "report": "['robot arm motor']",
+          "result": "['robotics']",
+          "make_pipeline": "'make_pipeline'",
+          "LogisticRegression": "'LogisticRegression'",
+          "vectorizer": "'vectorizer'"
+        }
+      }
+    ],
+    "answers": [
+      "result = model.predict(report).tolist()",
+      "result = model.predict(report).tolist()"
+    ],
+    "questions": [
+      "from sklearn.pipeline import make_pipeline\nfrom sklearn.linear_model import LogisticRegression\nfrom classifier_demo import vectorizer\nfrom classifier_data import TRAIN_X, TRAIN_Y\nmodel = make_pipeline(vectorizer(), LogisticRegression(max_iter=1000))\nmodel.fit(TRAIN_X, TRAIN_Y)\nreport = [\"robot arm motor\"]\n___\nprint(result)",
+      "from sklearn.pipeline import make_pipeline\nfrom sklearn.linear_model import LogisticRegression\nfrom classifier_demo import vectorizer\nfrom classifier_data import TRAIN_X, TRAIN_Y\nmodel = make_pipeline(vectorizer(), LogisticRegression(max_iter=1000))\nmodel.fit(TRAIN_X, TRAIN_Y)\nreport = [\"wheel sensor\"]\n___\nprint(result)"
+    ],
+    "prompt": "With the same fitted pipeline, predict the topic of “rocket moon”. Use the Python list form with single quotes.",
+    "prediction": "['space']"
+  },
+  {
+    "lines": [
+      "from sklearn.pipeline import make_pipeline",
+      "from sklearn.naive_bayes import MultinomialNB",
+      "from classifier_demo import vectorizer",
+      "from classifier_data import TRAIN_X, TRAIN_Y",
+      "model = make_pipeline(vectorizer(), MultinomialNB(alpha=1))",
+      "model.fit(TRAIN_X, TRAIN_Y)",
+      "report = [\"robot arm motor\"]",
+      "result = model.predict(report).tolist()",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from sklearn.pipeline import make_pipeline",
+        "note": "Import scikit-learn’s helper for connecting preprocessing to a model.",
+        "values": {
+          "make_pipeline": "make_pipeline"
+        },
+        "output": "",
+        "types": {
+          "make_pipeline": "function"
+        },
+        "display": {
+          "make_pipeline": "'make_pipeline'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "from sklearn.naive_bayes import MultinomialNB",
+        "note": "Import the MultinomialNB estimator. Multinomial Naive Bayes counts words by class. alpha adds one to each feature count before converting to probabilities. This keeps unseen word and class combinations from receiving a probability of zero.",
+        "values": {
+          "make_pipeline": "make_pipeline",
+          "MultinomialNB": "MultinomialNB"
+        },
+        "output": "",
+        "types": {
+          "make_pipeline": "function",
+          "MultinomialNB": "ABCMeta"
+        },
+        "display": {
+          "make_pipeline": "'make_pipeline'",
+          "MultinomialNB": "'MultinomialNB'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "from classifier_demo import vectorizer",
+        "note": "Use the course CountVectorizer factory to create the same word counting step as before.",
+        "values": {
+          "make_pipeline": "make_pipeline",
+          "MultinomialNB": "MultinomialNB",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "make_pipeline": "function",
+          "MultinomialNB": "ABCMeta",
+          "vectorizer": "function"
+        },
+        "display": {
+          "make_pipeline": "'make_pipeline'",
+          "MultinomialNB": "'MultinomialNB'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "from classifier_data import TRAIN_X, TRAIN_Y",
+        "note": "Import training text and aligned topic labels. The lesson corpus has already been split and checked for duplicates.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "make_pipeline": "make_pipeline",
+          "MultinomialNB": "MultinomialNB",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "make_pipeline": "function",
+          "MultinomialNB": "ABCMeta",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "make_pipeline": "'make_pipeline'",
+          "MultinomialNB": "'MultinomialNB'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "model = make_pipeline(vectorizer(), MultinomialNB(alpha=1))",
+        "note": "Call both constructors. The outer parentheses pass their results in order to make_pipeline. The nested calls build an unfitted pipeline.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "MultinomialNB"
+            ],
+            "fitted": false
+          },
+          "make_pipeline": "make_pipeline",
+          "MultinomialNB": "MultinomialNB",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "make_pipeline": "function",
+          "MultinomialNB": "ABCMeta",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'MultinomialNB'], 'fitted': False}",
+          "make_pipeline": "'make_pipeline'",
+          "MultinomialNB": "'MultinomialNB'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "model.fit(TRAIN_X, TRAIN_Y)",
+        "note": "Fit the pipeline. The vectorizer learns the training columns. The estimator learns from training counts and labels.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "MultinomialNB"
+            ],
+            "fitted": true
+          },
+          "make_pipeline": "make_pipeline",
+          "MultinomialNB": "MultinomialNB",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "make_pipeline": "function",
+          "MultinomialNB": "ABCMeta",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'MultinomialNB'], 'fitted': True}",
+          "make_pipeline": "'make_pipeline'",
+          "MultinomialNB": "'MultinomialNB'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "report = [\"robot arm motor\"]",
+        "note": "A one-item list asks for a prediction on one report.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "MultinomialNB"
+            ],
+            "fitted": true
+          },
+          "report": [
+            "robot arm motor"
+          ],
+          "make_pipeline": "make_pipeline",
+          "MultinomialNB": "MultinomialNB",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "report": "list",
+          "make_pipeline": "function",
+          "MultinomialNB": "ABCMeta",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'MultinomialNB'], 'fitted': True}",
+          "report": "['robot arm motor']",
+          "make_pipeline": "'make_pipeline'",
+          "MultinomialNB": "'MultinomialNB'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "result = model.predict(report).tolist()",
+        "note": "Predict transforms the report with the fitted vocabulary and returns a label. Convert the returned array to a list for printing.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "MultinomialNB"
+            ],
+            "fitted": true
+          },
+          "report": [
+            "robot arm motor"
+          ],
+          "result": [
+            "robotics"
+          ],
+          "make_pipeline": "make_pipeline",
+          "MultinomialNB": "MultinomialNB",
+          "vectorizer": "vectorizer"
+        },
+        "output": "",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "report": "list",
+          "result": "list",
+          "make_pipeline": "function",
+          "MultinomialNB": "ABCMeta",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'MultinomialNB'], 'fitted': True}",
+          "report": "['robot arm motor']",
+          "result": "['robotics']",
+          "make_pipeline": "'make_pipeline'",
+          "MultinomialNB": "'MultinomialNB'",
+          "vectorizer": "'vectorizer'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "print(result)",
+        "note": "Pass result to print. Inspect the value in the output.",
+        "values": {
+          "TRAIN_X": [
+            "orbit moon telescope",
+            "rocket launch orbit",
+            "satellite solar orbit",
+            "moon crater rover",
+            "galaxy telescope star",
+            "robot arm motor",
+            "motor wheel controller",
+            "robot sensor obstacle",
+            "gripper arm controller",
+            "wheel motor sensor",
+            "orbit motor controller"
+          ],
+          "TRAIN_Y": [
+            "space",
+            "space",
+            "space",
+            "space",
+            "space",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics",
+            "robotics"
+          ],
+          "model": {
+            "steps": [
+              "CountVectorizer",
+              "MultinomialNB"
+            ],
+            "fitted": true
+          },
+          "report": [
+            "robot arm motor"
+          ],
+          "result": [
+            "robotics"
+          ],
+          "make_pipeline": "make_pipeline",
+          "MultinomialNB": "MultinomialNB",
+          "vectorizer": "vectorizer"
+        },
+        "output": "['robotics']\n",
+        "types": {
+          "TRAIN_X": "list",
+          "TRAIN_Y": "list",
+          "model": "Pipeline",
+          "report": "list",
+          "result": "list",
+          "make_pipeline": "function",
+          "MultinomialNB": "ABCMeta",
+          "vectorizer": "function"
+        },
+        "display": {
+          "TRAIN_X": "['orbit moon telescope', 'rocket launch orbit', 'satellite solar orbit', 'moon crater rover', 'galaxy telescope star', 'robot arm motor', 'motor wheel controller', 'robot sensor obstacle', 'gripper arm controller', 'wheel motor sensor', 'orbit motor controller']",
+          "TRAIN_Y": "['space', 'space', 'space', 'space', 'space', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics', 'robotics']",
+          "model": "{'steps': ['CountVectorizer', 'MultinomialNB'], 'fitted': True}",
+          "report": "['robot arm motor']",
+          "result": "['robotics']",
+          "make_pipeline": "'make_pipeline'",
+          "MultinomialNB": "'MultinomialNB'",
+          "vectorizer": "'vectorizer'"
+        }
+      }
+    ],
+    "answers": [
+      "result = model.predict(report).tolist()",
+      "result = model.predict(report).tolist()"
+    ],
+    "questions": [
+      "from sklearn.pipeline import make_pipeline\nfrom sklearn.naive_bayes import MultinomialNB\nfrom classifier_demo import vectorizer\nfrom classifier_data import TRAIN_X, TRAIN_Y\nmodel = make_pipeline(vectorizer(), MultinomialNB(alpha=1))\nmodel.fit(TRAIN_X, TRAIN_Y)\nreport = [\"robot arm motor\"]\n___\nprint(result)",
+      "from sklearn.pipeline import make_pipeline\nfrom sklearn.naive_bayes import MultinomialNB\nfrom classifier_demo import vectorizer\nfrom classifier_data import TRAIN_X, TRAIN_Y\nmodel = make_pipeline(vectorizer(), MultinomialNB(alpha=1))\nmodel.fit(TRAIN_X, TRAIN_Y)\nreport = [\"wheel sensor\"]\n___\nprint(result)"
+    ],
+    "prompt": "With the same fitted pipeline, predict the topic of “rocket moon”. Use the Python list form with single quotes.",
+    "prediction": "['space']"
+  },
+  {
+    "lines": [
+      "from sklearn.metrics import confusion_matrix",
+      "actual = [\"space\", \"space\", \"robotics\", \"robotics\"]",
+      "predicted = [\"space\", \"robotics\", \"space\", \"robotics\"]",
+      "labels = [\"robotics\", \"space\"]",
+      "result = confusion_matrix(actual, predicted, labels=labels).tolist()",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from sklearn.metrics import confusion_matrix",
+        "note": "Import the function that counts each combination of actual and predicted label.",
+        "values": {
+          "confusion_matrix": "confusion_matrix"
+        },
+        "output": "",
+        "types": {
+          "confusion_matrix": "function"
+        },
+        "display": {
+          "confusion_matrix": "'confusion_matrix'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "actual = [\"space\", \"space\", \"robotics\", \"robotics\"]",
+        "note": "Store four editorial labels.",
+        "values": {
+          "actual": [
+            "space",
+            "space",
+            "robotics",
+            "robotics"
+          ],
+          "confusion_matrix": "confusion_matrix"
+        },
+        "output": "",
+        "types": {
+          "actual": "list",
+          "confusion_matrix": "function"
+        },
+        "display": {
+          "actual": "['space', 'space', 'robotics', 'robotics']",
+          "confusion_matrix": "'confusion_matrix'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "predicted = [\"space\", \"robotics\", \"space\", \"robotics\"]",
+        "note": "Store matching predictions in the same report order.",
+        "values": {
+          "actual": [
+            "space",
+            "space",
+            "robotics",
+            "robotics"
+          ],
+          "predicted": [
+            "space",
+            "robotics",
+            "space",
+            "robotics"
+          ],
+          "confusion_matrix": "confusion_matrix"
+        },
+        "output": "",
+        "types": {
+          "actual": "list",
+          "predicted": "list",
+          "confusion_matrix": "function"
+        },
+        "display": {
+          "actual": "['space', 'space', 'robotics', 'robotics']",
+          "predicted": "['space', 'robotics', 'space', 'robotics']",
+          "confusion_matrix": "'confusion_matrix'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "labels = [\"robotics\", \"space\"]",
+        "note": "Choose the row and column order explicitly. Robotics comes before space, so space is the positive label in this example.",
+        "values": {
+          "actual": [
+            "space",
+            "space",
+            "robotics",
+            "robotics"
+          ],
+          "predicted": [
+            "space",
+            "robotics",
+            "space",
+            "robotics"
+          ],
+          "labels": [
+            "robotics",
+            "space"
+          ],
+          "confusion_matrix": "confusion_matrix"
+        },
+        "output": "",
+        "types": {
+          "actual": "list",
+          "predicted": "list",
+          "labels": "list",
+          "confusion_matrix": "function"
+        },
+        "display": {
+          "actual": "['space', 'space', 'robotics', 'robotics']",
+          "predicted": "['space', 'robotics', 'space', 'robotics']",
+          "labels": "['robotics', 'space']",
+          "confusion_matrix": "'confusion_matrix'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "result = confusion_matrix(actual, predicted, labels=labels).tolist()",
+        "note": "Give actual labels first and predictions second. labels= names the ordering argument. Convert the array to a list of rows.",
+        "values": {
+          "actual": [
+            "space",
+            "space",
+            "robotics",
+            "robotics"
+          ],
+          "predicted": [
+            "space",
+            "robotics",
+            "space",
+            "robotics"
+          ],
+          "labels": [
+            "robotics",
+            "space"
+          ],
+          "result": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "confusion_matrix": "confusion_matrix"
+        },
+        "output": "",
+        "types": {
+          "actual": "list",
+          "predicted": "list",
+          "labels": "list",
+          "result": "list",
+          "confusion_matrix": "function"
+        },
+        "display": {
+          "actual": "['space', 'space', 'robotics', 'robotics']",
+          "predicted": "['space', 'robotics', 'space', 'robotics']",
+          "labels": "['robotics', 'space']",
+          "result": "[[1, 1], [1, 1]]",
+          "confusion_matrix": "'confusion_matrix'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "print(result)",
+        "note": "Pass result to print. Inspect the value in the output.",
+        "values": {
+          "actual": [
+            "space",
+            "space",
+            "robotics",
+            "robotics"
+          ],
+          "predicted": [
+            "space",
+            "robotics",
+            "space",
+            "robotics"
+          ],
+          "labels": [
+            "robotics",
+            "space"
+          ],
+          "result": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "confusion_matrix": "confusion_matrix"
+        },
+        "output": "[[1, 1], [1, 1]]\n",
+        "types": {
+          "actual": "list",
+          "predicted": "list",
+          "labels": "list",
+          "result": "list",
+          "confusion_matrix": "function"
+        },
+        "display": {
+          "actual": "['space', 'space', 'robotics', 'robotics']",
+          "predicted": "['space', 'robotics', 'space', 'robotics']",
+          "labels": "['robotics', 'space']",
+          "result": "[[1, 1], [1, 1]]",
+          "confusion_matrix": "'confusion_matrix'"
+        }
+      }
+    ],
+    "answers": [
+      "result = confusion_matrix(actual, predicted, labels=labels).tolist()",
+      "result = confusion_matrix(actual, predicted, labels=labels).tolist()"
+    ],
+    "questions": [
+      "from sklearn.metrics import confusion_matrix\nactual = [\"space\", \"space\", \"robotics\", \"robotics\"]\npredicted = [\"space\", \"robotics\", \"space\", \"robotics\"]\nlabels = [\"robotics\", \"space\"]\n___\nprint(result)",
+      "from sklearn.metrics import confusion_matrix\nactual = [\"space\", \"space\", \"robotics\", \"robotics\"]\npredicted = [\"robotics\", \"robotics\", \"robotics\", \"robotics\"]\nlabels = [\"robotics\", \"space\"]\n___\nprint(result)"
+    ],
+    "prompt": "If predicted equals actual, what nested list prints? Put a space after each comma.",
+    "prediction": "[[2, 0], [0, 2]]"
+  },
+  {
+    "lines": [
+      "tp = 2",
+      "fp = 1",
+      "fn = 3",
+      "predicted = tp + fp",
+      "actual = tp + fn",
+      "precision = tp / predicted if predicted else None",
+      "recall = tp / actual if actual else None",
+      "result = [precision, recall]",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "tp = 2",
+        "note": "Two reports were correctly predicted as space. These are true positives.",
+        "values": {
+          "tp": 2
+        },
+        "output": "",
+        "types": {
+          "tp": "int"
+        },
+        "display": {
+          "tp": "2"
+        }
+      },
+      {
+        "number": 2,
+        "line": "fp = 1",
+        "note": "One report predicted as space was actually robotics. This is a false positive.",
+        "values": {
+          "tp": 2,
+          "fp": 1
+        },
+        "output": "",
+        "types": {
+          "tp": "int",
+          "fp": "int"
+        },
+        "display": {
+          "tp": "2",
+          "fp": "1"
+        }
+      },
+      {
+        "number": 3,
+        "line": "fn = 3",
+        "note": "Three actual space reports were missed. These are false negatives.",
+        "values": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3
+        },
+        "output": "",
+        "types": {
+          "tp": "int",
+          "fp": "int",
+          "fn": "int"
+        },
+        "display": {
+          "tp": "2",
+          "fp": "1",
+          "fn": "3"
+        }
+      },
+      {
+        "number": 4,
+        "line": "predicted = tp + fp",
+        "note": "Add both groups predicted as space. This is the precision denominator.",
+        "values": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "predicted": 3
+        },
+        "output": "",
+        "types": {
+          "tp": "int",
+          "fp": "int",
+          "fn": "int",
+          "predicted": "int"
+        },
+        "display": {
+          "tp": "2",
+          "fp": "1",
+          "fn": "3",
+          "predicted": "3"
+        }
+      },
+      {
+        "number": 5,
+        "line": "actual = tp + fn",
+        "note": "Add both groups that actually are space. This is the recall denominator.",
+        "values": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "predicted": 3,
+          "actual": 5
+        },
+        "output": "",
+        "types": {
+          "tp": "int",
+          "fp": "int",
+          "fn": "int",
+          "predicted": "int",
+          "actual": "int"
+        },
+        "display": {
+          "tp": "2",
+          "fp": "1",
+          "fn": "3",
+          "predicted": "3",
+          "actual": "5"
+        }
+      },
+      {
+        "number": 6,
+        "line": "precision = tp / predicted if predicted else None",
+        "note": "Read if first. If the denominator is nonzero, divide. The else case uses None to show the score is undefined.",
+        "values": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "predicted": 3,
+          "actual": 5,
+          "precision": 0.6666666666666666
+        },
+        "output": "",
+        "types": {
+          "tp": "int",
+          "fp": "int",
+          "fn": "int",
+          "predicted": "int",
+          "actual": "int",
+          "precision": "float"
+        },
+        "display": {
+          "tp": "2",
+          "fp": "1",
+          "fn": "3",
+          "predicted": "3",
+          "actual": "5",
+          "precision": "0.6666666666666666"
+        }
+      },
+      {
+        "number": 7,
+        "line": "recall = tp / actual if actual else None",
+        "note": "Divide by the number of actual space reports. Use None if there are no such reports.",
+        "values": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "predicted": 3,
+          "actual": 5,
+          "precision": 0.6666666666666666,
+          "recall": 0.4
+        },
+        "output": "",
+        "types": {
+          "tp": "int",
+          "fp": "int",
+          "fn": "int",
+          "predicted": "int",
+          "actual": "int",
+          "precision": "float",
+          "recall": "float"
+        },
+        "display": {
+          "tp": "2",
+          "fp": "1",
+          "fn": "3",
+          "predicted": "3",
+          "actual": "5",
+          "precision": "0.6666666666666666",
+          "recall": "0.4"
+        }
+      },
+      {
+        "number": 8,
+        "line": "result = [precision, recall]",
+        "note": "Put precision first and recall second in a list.",
+        "values": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "predicted": 3,
+          "actual": 5,
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "result": [
+            0.6666666666666666,
+            0.4
+          ]
+        },
+        "output": "",
+        "types": {
+          "tp": "int",
+          "fp": "int",
+          "fn": "int",
+          "predicted": "int",
+          "actual": "int",
+          "precision": "float",
+          "recall": "float",
+          "result": "list"
+        },
+        "display": {
+          "tp": "2",
+          "fp": "1",
+          "fn": "3",
+          "predicted": "3",
+          "actual": "5",
+          "precision": "0.6666666666666666",
+          "recall": "0.4",
+          "result": "[0.6666666666666666, 0.4]"
+        }
+      },
+      {
+        "number": 9,
+        "line": "print(result)",
+        "note": "Pass result to print. Inspect the value in the output.",
+        "values": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "predicted": 3,
+          "actual": 5,
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "result": [
+            0.6666666666666666,
+            0.4
+          ]
+        },
+        "output": "[0.6666666666666666, 0.4]\n",
+        "types": {
+          "tp": "int",
+          "fp": "int",
+          "fn": "int",
+          "predicted": "int",
+          "actual": "int",
+          "precision": "float",
+          "recall": "float",
+          "result": "list"
+        },
+        "display": {
+          "tp": "2",
+          "fp": "1",
+          "fn": "3",
+          "predicted": "3",
+          "actual": "5",
+          "precision": "0.6666666666666666",
+          "recall": "0.4",
+          "result": "[0.6666666666666666, 0.4]"
+        }
+      }
+    ],
+    "answers": [
+      "recall = tp / actual if actual else None",
+      "recall = tp / actual if actual else None"
+    ],
+    "questions": [
+      "tp = 2\nfp = 1\nfn = 3\npredicted = tp + fp\nactual = tp + fn\nprecision = tp / predicted if predicted else None\n___\nresult = [precision, recall]\nprint(result)",
+      "tp = 3\nfp = 3\nfn = 1\npredicted = tp + fp\nactual = tp + fn\nprecision = tp / predicted if predicted else None\n___\nresult = [precision, recall]\nprint(result)"
+    ],
+    "prompt": "If tp and fp are both zero and fn is still three, what list prints? Use None for an undefined value and put a space after the comma.",
+    "prediction": "[None, 0.0]"
+  }
+]
