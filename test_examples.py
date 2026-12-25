@@ -88,3 +88,33 @@ class CleaningLab(unittest.TestCase):
         self.assertNotIn("local value", steps[4]["values"])
         self.assertEqual(steps[4]["output"], "")
         self.assertEqual(steps[5]["output"], "moon\n")
+
+
+class PatternDetective(unittest.TestCase):
+    def test_scripts_and_spans(self):
+        from patterns import build_patterns, script, TRANSFER, record
+        data = build_patterns()
+        self.assertEqual(json.loads(Path("patterns.json").read_text()), data)
+        for index, lesson in enumerate(data):
+            sample = lesson["sample"]
+            self.assertEqual(lesson["steps"][-1]["values"]["text"], sample)
+            for field, matches in lesson["matches"].items():
+                for text, start, end in matches:
+                    self.assertEqual(text, sample[start:end])
+            for variant, source in enumerate((sample, TRANSFER[index])):
+                question = lesson["questions"][variant]
+                filled = question.replace("___", lesson["answers"][variant])
+                self.assertEqual(filled, "\n".join(script(index, source, variant)[0]))
+                self.assertEqual(record(index, source, variant)[-1]["output"].count("\n"), 1)
+        self.assertEqual(data[5]["steps"][-1]["values"]["result"], [["SQL"], ["£52,000"]])
+        self.assertEqual([s["values"]["returned"] for s in data[5]["steps"]
+                          if "returned" in s["values"]], [["SQL"], ["£52,000"]])
+
+    def test_raw_candidates(self):
+        from patterns import record
+        def fields(text):
+            return record(6, text)[-1]["values"]["result"]
+        self.assertEqual(fields(""), dict(amounts=[], dates=[], tools=[]))
+        self.assertEqual(fields("NoSQL Pythonista XSQL SQL Python")["tools"], ["SQL", "Python"])
+        self.assertEqual(fields("Budget £12,000 then £62,0000")["amounts"], ["£12,000"])
+        self.assertEqual(fields("04/05/2027 and 31/02/2027")["dates"], ["04/05/2027", "31/02/2027"])

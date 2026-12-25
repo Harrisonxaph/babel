@@ -1,0 +1,1436 @@
+[
+  {
+    "sample": "Mars rover meets MarsBot.",
+    "fields": {
+      "literal": "Mars"
+    },
+    "matches": {
+      "literal": [
+        [
+          "Mars",
+          0,
+          4
+        ],
+        [
+          "Mars",
+          17,
+          21
+        ]
+      ]
+    },
+    "lines": [
+      "from re import findall",
+      "text = \"Mars rover meets MarsBot.\"",
+      "rule = \"Mars\"",
+      "result = findall(rule, text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from re import findall",
+        "note": "from names Python’s regular expression module re. import makes its findall function available for finding all non-overlapping matches.",
+        "values": {
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "findall": "function"
+        },
+        "display": {
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "text = \"Mars rover meets MarsBot.\"",
+        "note": "Assign the quoted source string to text. The search leaves it unchanged.",
+        "values": {
+          "text": "Mars rover meets MarsBot.",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Mars rover meets MarsBot.'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "rule = \"Mars\"",
+        "note": "The quoted letters match in order, even inside a longer name. The equals sign stores this pattern in rule.",
+        "values": {
+          "text": "Mars rover meets MarsBot.",
+          "rule": "Mars",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Mars rover meets MarsBot.'",
+          "rule": "'Mars'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = findall(rule, text)",
+        "note": "Parentheses call findall. The comma separates the pattern from the source. Store the matching strings in order as a list. Empty brackets mean no matches.",
+        "values": {
+          "text": "Mars rover meets MarsBot.",
+          "rule": "Mars",
+          "result": [
+            "Mars",
+            "Mars"
+          ],
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Mars rover meets MarsBot.'",
+          "rule": "'Mars'",
+          "result": "['Mars', 'Mars']",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Pass result to print to display the collection. The quotes in the output show which values are strings.",
+        "values": {
+          "text": "Mars rover meets MarsBot.",
+          "rule": "Mars",
+          "result": [
+            "Mars",
+            "Mars"
+          ],
+          "findall": "findall"
+        },
+        "output": "['Mars', 'Mars']\n",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Mars rover meets MarsBot.'",
+          "rule": "'Mars'",
+          "result": "['Mars', 'Mars']",
+          "findall": "'findall'"
+        }
+      }
+    ],
+    "questions": [
+      "from re import findall\ntext = \"Mars rover meets MarsBot.\"\n___\nresult = findall(rule, text)\nprint(result)",
+      "from re import findall\ntext = \"Indie plays fetch\"\n___\nresult = findall(rule, text)\nprint(result)"
+    ],
+    "answers": [
+      "rule = \"Mars\"",
+      "rule = \"Indie\""
+    ],
+    "prompt": "Mars and mars",
+    "prediction": "['Mars']"
+  },
+  {
+    "sample": "Rover 17 reports sector 42.",
+    "fields": {
+      "codes": "[0-9]{2}"
+    },
+    "matches": {
+      "codes": [
+        [
+          "17",
+          6,
+          8
+        ],
+        [
+          "42",
+          24,
+          26
+        ]
+      ]
+    },
+    "lines": [
+      "from re import findall",
+      "text = \"Rover 17 reports sector 42.\"",
+      "rule = \"[0-9]{2}\"",
+      "result = findall(rule, text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from re import findall",
+        "note": "from names Python’s regular expression module re. import makes its findall function available for finding all non-overlapping matches.",
+        "values": {
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "findall": "function"
+        },
+        "display": {
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "text = \"Rover 17 reports sector 42.\"",
+        "note": "Assign the quoted source string to text. The search leaves it unchanged.",
+        "values": {
+          "text": "Rover 17 reports sector 42.",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Rover 17 reports sector 42.'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "rule = \"[0-9]{2}\"",
+        "note": "Square brackets select one character. The dash means the range 0 through 9. Curly braces ask for exactly two successive digits.",
+        "values": {
+          "text": "Rover 17 reports sector 42.",
+          "rule": "[0-9]{2}",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Rover 17 reports sector 42.'",
+          "rule": "'[0-9]{2}'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = findall(rule, text)",
+        "note": "Parentheses call findall. The comma separates the pattern from the source. Store the matching strings in order as a list. Empty brackets mean no matches.",
+        "values": {
+          "text": "Rover 17 reports sector 42.",
+          "rule": "[0-9]{2}",
+          "result": [
+            "17",
+            "42"
+          ],
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Rover 17 reports sector 42.'",
+          "rule": "'[0-9]{2}'",
+          "result": "['17', '42']",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Pass result to print to display the collection. The quotes in the output show which values are strings.",
+        "values": {
+          "text": "Rover 17 reports sector 42.",
+          "rule": "[0-9]{2}",
+          "result": [
+            "17",
+            "42"
+          ],
+          "findall": "findall"
+        },
+        "output": "['17', '42']\n",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Rover 17 reports sector 42.'",
+          "rule": "'[0-9]{2}'",
+          "result": "['17', '42']",
+          "findall": "'findall'"
+        }
+      }
+    ],
+    "questions": [
+      "from re import findall\ntext = \"Rover 17 reports sector 42.\"\n___\nresult = findall(rule, text)\nprint(result)",
+      "from re import findall\ntext = \"Probe 402\"\n___\nresult = findall(rule, text)\nprint(result)"
+    ],
+    "answers": [
+      "rule = \"[0-9]{2}\"",
+      "rule = \"[0-9]{3}\""
+    ],
+    "prompt": "Bay 07",
+    "prediction": "['07']"
+  },
+  {
+    "sample": "Salary £48,000 to £56,000. Kit budget £12,000.",
+    "fields": {
+      "amounts": "£[0-9]{2},[0-9]{3}\\b"
+    },
+    "matches": {
+      "amounts": [
+        [
+          "£48,000",
+          7,
+          14
+        ],
+        [
+          "£56,000",
+          18,
+          25
+        ],
+        [
+          "£12,000",
+          38,
+          45
+        ]
+      ]
+    },
+    "lines": [
+      "from re import findall",
+      "text = \"Salary £48,000 to £56,000. Kit budget £12,000.\"",
+      "rule = r\"£[0-9]{2},[0-9]{3}\\b\"",
+      "result = findall(rule, text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from re import findall",
+        "note": "from names Python’s regular expression module re. import makes its findall function available for finding all non-overlapping matches.",
+        "values": {
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "findall": "function"
+        },
+        "display": {
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "text = \"Salary £48,000 to £56,000. Kit budget £12,000.\"",
+        "note": "Assign the quoted source string to text. The search leaves it unchanged.",
+        "values": {
+          "text": "Salary £48,000 to £56,000. Kit budget £12,000.",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Salary £48,000 to £56,000. Kit budget £12,000.'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "rule = r\"£[0-9]{2},[0-9]{3}\\b\"",
+        "note": "The r prefix keeps backslashes intact. Match £, two digits, a literal comma and three digits. The final backslash b checks a word boundary without consuming a character.",
+        "values": {
+          "text": "Salary £48,000 to £56,000. Kit budget £12,000.",
+          "rule": "£[0-9]{2},[0-9]{3}\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Salary £48,000 to £56,000. Kit budget £12,000.'",
+          "rule": "'£[0-9]{2},[0-9]{3}\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = findall(rule, text)",
+        "note": "Parentheses call findall. The comma separates the pattern from the source. Store the matching strings in order as a list. Empty brackets mean no matches.",
+        "values": {
+          "text": "Salary £48,000 to £56,000. Kit budget £12,000.",
+          "rule": "£[0-9]{2},[0-9]{3}\\b",
+          "result": [
+            "£48,000",
+            "£56,000",
+            "£12,000"
+          ],
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Salary £48,000 to £56,000. Kit budget £12,000.'",
+          "rule": "'£[0-9]{2},[0-9]{3}\\\\b'",
+          "result": "['£48,000', '£56,000', '£12,000']",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Pass result to print to display the collection. The quotes in the output show which values are strings.",
+        "values": {
+          "text": "Salary £48,000 to £56,000. Kit budget £12,000.",
+          "rule": "£[0-9]{2},[0-9]{3}\\b",
+          "result": [
+            "£48,000",
+            "£56,000",
+            "£12,000"
+          ],
+          "findall": "findall"
+        },
+        "output": "['£48,000', '£56,000', '£12,000']\n",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Salary £48,000 to £56,000. Kit budget £12,000.'",
+          "rule": "'£[0-9]{2},[0-9]{3}\\\\b'",
+          "result": "['£48,000', '£56,000', '£12,000']",
+          "findall": "'findall'"
+        }
+      }
+    ],
+    "questions": [
+      "from re import findall\ntext = \"Salary £48,000 to £56,000. Kit budget £12,000.\"\n___\nresult = findall(rule, text)\nprint(result)",
+      "from re import findall\ntext = \"Salary £54k\"\n___\nresult = findall(rule, text)\nprint(result)"
+    ],
+    "answers": [
+      "rule = r\"£[0-9]{2},[0-9]{3}\\b\"",
+      "rule = r\"£[0-9]{2}k\\b\""
+    ],
+    "prompt": "Pay £62,000",
+    "prediction": "['£62,000']"
+  },
+  {
+    "sample": "Launch 04/05/2027. Backup 31/02/2027.",
+    "fields": {
+      "dates": "\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b"
+    },
+    "matches": {
+      "dates": [
+        [
+          "04/05/2027",
+          7,
+          17
+        ],
+        [
+          "31/02/2027",
+          26,
+          36
+        ]
+      ]
+    },
+    "lines": [
+      "from re import findall",
+      "text = \"Launch 04/05/2027. Backup 31/02/2027.\"",
+      "rule = r\"\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b\"",
+      "result = findall(rule, text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from re import findall",
+        "note": "from names Python’s regular expression module re. import makes its findall function available for finding all non-overlapping matches.",
+        "values": {
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "findall": "function"
+        },
+        "display": {
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "text = \"Launch 04/05/2027. Backup 31/02/2027.\"",
+        "note": "Assign the quoted source string to text. The search leaves it unchanged.",
+        "values": {
+          "text": "Launch 04/05/2027. Backup 31/02/2027.",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Launch 04/05/2027. Backup 31/02/2027.'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "rule = r\"\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b\"",
+        "note": "The r prefix preserves backslashes. Backslash b checks word boundaries at both ends. Count two digits, a slash, two digits, another slash and four digits. This checks shape only.",
+        "values": {
+          "text": "Launch 04/05/2027. Backup 31/02/2027.",
+          "rule": "\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Launch 04/05/2027. Backup 31/02/2027.'",
+          "rule": "'\\\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = findall(rule, text)",
+        "note": "Parentheses call findall. The comma separates the pattern from the source. Store the matching strings in order as a list. Empty brackets mean no matches.",
+        "values": {
+          "text": "Launch 04/05/2027. Backup 31/02/2027.",
+          "rule": "\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b",
+          "result": [
+            "04/05/2027",
+            "31/02/2027"
+          ],
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Launch 04/05/2027. Backup 31/02/2027.'",
+          "rule": "'\\\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\\\b'",
+          "result": "['04/05/2027', '31/02/2027']",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Pass result to print to display the collection. The quotes in the output show which values are strings.",
+        "values": {
+          "text": "Launch 04/05/2027. Backup 31/02/2027.",
+          "rule": "\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b",
+          "result": [
+            "04/05/2027",
+            "31/02/2027"
+          ],
+          "findall": "findall"
+        },
+        "output": "['04/05/2027', '31/02/2027']\n",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Launch 04/05/2027. Backup 31/02/2027.'",
+          "rule": "'\\\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\\\b'",
+          "result": "['04/05/2027', '31/02/2027']",
+          "findall": "'findall'"
+        }
+      }
+    ],
+    "questions": [
+      "from re import findall\ntext = \"Launch 04/05/2027. Backup 31/02/2027.\"\n___\nresult = findall(rule, text)\nprint(result)",
+      "from re import findall\ntext = \"Due 2028-07-21\"\n___\nresult = findall(rule, text)\nprint(result)"
+    ],
+    "answers": [
+      "rule = r\"\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b\"",
+      "rule = r\"\\b[0-9]{4}-[0-9]{2}-[0-9]{2}\\b\""
+    ],
+    "prompt": "Due 07/08/2028",
+    "prediction": "['07/08/2028']"
+  },
+  {
+    "sample": "Python, SQL and NoSQL. Try Pythonista.",
+    "fields": {
+      "tools": "\\bPython\\b|\\bSQL\\b"
+    },
+    "matches": {
+      "tools": [
+        [
+          "Python",
+          0,
+          6
+        ],
+        [
+          "SQL",
+          8,
+          11
+        ]
+      ]
+    },
+    "lines": [
+      "from re import findall",
+      "text = \"Python, SQL and NoSQL. Try Pythonista.\"",
+      "rule = r\"\\bPython\\b|\\bSQL\\b\"",
+      "result = findall(rule, text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from re import findall",
+        "note": "from names Python’s regular expression module re. import makes its findall function available for finding all non-overlapping matches.",
+        "values": {
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "findall": "function"
+        },
+        "display": {
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "text = \"Python, SQL and NoSQL. Try Pythonista.\"",
+        "note": "Assign the quoted source string to text. The search leaves it unchanged.",
+        "values": {
+          "text": "Python, SQL and NoSQL. Try Pythonista.",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Python, SQL and NoSQL. Try Pythonista.'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "rule = r\"\\bPython\\b|\\bSQL\\b\"",
+        "note": "The r prefix preserves backslashes. Each backslash b checks a word boundary. The vertical bar means try the left pattern or the right one. Letter case matters.",
+        "values": {
+          "text": "Python, SQL and NoSQL. Try Pythonista.",
+          "rule": "\\bPython\\b|\\bSQL\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Python, SQL and NoSQL. Try Pythonista.'",
+          "rule": "'\\\\bPython\\\\b|\\\\bSQL\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "result = findall(rule, text)",
+        "note": "Parentheses call findall. The comma separates the pattern from the source. Store the matching strings in order as a list. Empty brackets mean no matches.",
+        "values": {
+          "text": "Python, SQL and NoSQL. Try Pythonista.",
+          "rule": "\\bPython\\b|\\bSQL\\b",
+          "result": [
+            "Python",
+            "SQL"
+          ],
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Python, SQL and NoSQL. Try Pythonista.'",
+          "rule": "'\\\\bPython\\\\b|\\\\bSQL\\\\b'",
+          "result": "['Python', 'SQL']",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "print(result)",
+        "note": "Pass result to print to display the collection. The quotes in the output show which values are strings.",
+        "values": {
+          "text": "Python, SQL and NoSQL. Try Pythonista.",
+          "rule": "\\bPython\\b|\\bSQL\\b",
+          "result": [
+            "Python",
+            "SQL"
+          ],
+          "findall": "findall"
+        },
+        "output": "['Python', 'SQL']\n",
+        "types": {
+          "text": "str",
+          "rule": "str",
+          "result": "list",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Python, SQL and NoSQL. Try Pythonista.'",
+          "rule": "'\\\\bPython\\\\b|\\\\bSQL\\\\b'",
+          "result": "['Python', 'SQL']",
+          "findall": "'findall'"
+        }
+      }
+    ],
+    "questions": [
+      "from re import findall\ntext = \"Python, SQL and NoSQL. Try Pythonista.\"\n___\nresult = findall(rule, text)\nprint(result)",
+      "from re import findall\ntext = \"Rust or Java\"\n___\nresult = findall(rule, text)\nprint(result)"
+    ],
+    "answers": [
+      "rule = r\"\\bPython\\b|\\bSQL\\b\"",
+      "rule = r\"\\bJava\\b|\\bRust\\b\""
+    ],
+    "prompt": "SQL or NoSQL",
+    "prediction": "['SQL']"
+  },
+  {
+    "sample": "SQL engineer. Salary £52,000.",
+    "fields": {
+      "tools": "\\bPython\\b|\\bSQL\\b",
+      "amounts": "£[0-9]{2},[0-9]{3}\\b"
+    },
+    "matches": {
+      "tools": [
+        [
+          "SQL",
+          0,
+          3
+        ]
+      ],
+      "amounts": [
+        [
+          "£52,000",
+          21,
+          28
+        ]
+      ]
+    },
+    "lines": [
+      "from re import findall",
+      "text = \"SQL engineer. Salary £52,000.\"",
+      "def extract(pattern, source):",
+      "    return findall(pattern, source)",
+      "tools = extract(r\"\\bPython\\b|\\bSQL\\b\", text)",
+      "amounts = extract(r\"£[0-9]{2},[0-9]{3}\\b\", text)",
+      "result = [tools, amounts]",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from re import findall",
+        "note": "from names Python’s regular expression module re. import makes its findall function available for finding all non-overlapping matches.",
+        "values": {
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "findall": "function"
+        },
+        "display": {
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "text = \"SQL engineer. Salary £52,000.\"",
+        "note": "Assign the quoted source string to text. The search leaves it unchanged.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "def extract(pattern, source):",
+        "note": "def names the function extract. The two parameters in parentheses receive a search rule and some text. A colon starts the indented body.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "findall": "findall",
+          "extract": "extract"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function",
+          "extract": "function"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "findall": "'findall'",
+          "extract": "'extract'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "tools = extract(r\"\\bPython\\b|\\bSQL\\b\", text)",
+        "note": "Python pauses the caller. The first input becomes the local pattern and the second becomes the local source. The assignment finishes after return.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "findall": "findall",
+          "extract": "extract",
+          "local pattern": "\\bPython\\b|\\bSQL\\b",
+          "local source": "SQL engineer. Salary £52,000."
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function",
+          "extract": "function",
+          "local pattern": "str",
+          "local source": "str"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "findall": "'findall'",
+          "extract": "'extract'",
+          "local pattern": "'\\\\bPython\\\\b|\\\\bSQL\\\\b'",
+          "local source": "'SQL engineer. Salary £52,000.'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    return findall(pattern, source)",
+        "note": "Four spaces place return inside extract. Pass the pattern first and source second. Return the matching list to the caller.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "findall": "findall",
+          "extract": "extract",
+          "local pattern": "\\bPython\\b|\\bSQL\\b",
+          "local source": "SQL engineer. Salary £52,000.",
+          "returned": [
+            "SQL"
+          ]
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function",
+          "extract": "function",
+          "local pattern": "str",
+          "local source": "str",
+          "returned": "list"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "findall": "'findall'",
+          "extract": "'extract'",
+          "local pattern": "'\\\\bPython\\\\b|\\\\bSQL\\\\b'",
+          "local source": "'SQL engineer. Salary £52,000.'",
+          "returned": "['SQL']"
+        }
+      },
+      {
+        "number": 5,
+        "line": "tools = extract(r\"\\bPython\\b|\\bSQL\\b\", text)",
+        "note": "Store the returned list of whole technology names in tools. The raw string keeps the word boundaries and the bar separates alternatives.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "tools": [
+            "SQL"
+          ],
+          "findall": "findall",
+          "extract": "extract"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "tools": "list",
+          "findall": "function",
+          "extract": "function"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "tools": "['SQL']",
+          "findall": "'findall'",
+          "extract": "'extract'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "amounts = extract(r\"£[0-9]{2},[0-9]{3}\\b\", text)",
+        "note": "Python pauses the caller. The first input becomes the local pattern and the second becomes the local source. The assignment finishes after return.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "tools": [
+            "SQL"
+          ],
+          "findall": "findall",
+          "extract": "extract",
+          "local pattern": "£[0-9]{2},[0-9]{3}\\b",
+          "local source": "SQL engineer. Salary £52,000."
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "tools": "list",
+          "findall": "function",
+          "extract": "function",
+          "local pattern": "str",
+          "local source": "str"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "tools": "['SQL']",
+          "findall": "'findall'",
+          "extract": "'extract'",
+          "local pattern": "'£[0-9]{2},[0-9]{3}\\\\b'",
+          "local source": "'SQL engineer. Salary £52,000.'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "    return findall(pattern, source)",
+        "note": "Four spaces place return inside extract. Pass the pattern first and source second. Return the matching list to the caller.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "tools": [
+            "SQL"
+          ],
+          "findall": "findall",
+          "extract": "extract",
+          "local pattern": "£[0-9]{2},[0-9]{3}\\b",
+          "local source": "SQL engineer. Salary £52,000.",
+          "returned": [
+            "£52,000"
+          ]
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "tools": "list",
+          "findall": "function",
+          "extract": "function",
+          "local pattern": "str",
+          "local source": "str",
+          "returned": "list"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "tools": "['SQL']",
+          "findall": "'findall'",
+          "extract": "'extract'",
+          "local pattern": "'£[0-9]{2},[0-9]{3}\\\\b'",
+          "local source": "'SQL engineer. Salary £52,000.'",
+          "returned": "['£52,000']"
+        }
+      },
+      {
+        "number": 6,
+        "line": "amounts = extract(r\"£[0-9]{2},[0-9]{3}\\b\", text)",
+        "note": "Reuse extract with the pound pattern and the same text. Store the returned amount strings separately.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "tools": [
+            "SQL"
+          ],
+          "amounts": [
+            "£52,000"
+          ],
+          "findall": "findall",
+          "extract": "extract"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "tools": "list",
+          "amounts": "list",
+          "findall": "function",
+          "extract": "function"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "tools": "['SQL']",
+          "amounts": "['£52,000']",
+          "findall": "'findall'",
+          "extract": "'extract'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "result = [tools, amounts]",
+        "note": "Square brackets build a list. The comma separates two items, which are themselves lists of matches.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "tools": [
+            "SQL"
+          ],
+          "amounts": [
+            "£52,000"
+          ],
+          "result": [
+            [
+              "SQL"
+            ],
+            [
+              "£52,000"
+            ]
+          ],
+          "findall": "findall",
+          "extract": "extract"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "tools": "list",
+          "amounts": "list",
+          "result": "list",
+          "findall": "function",
+          "extract": "function"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "tools": "['SQL']",
+          "amounts": "['£52,000']",
+          "result": "[['SQL'], ['£52,000']]",
+          "findall": "'findall'",
+          "extract": "'extract'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "print(result)",
+        "note": "Pass result to print to display the collection. The quotes in the output show which values are strings.",
+        "values": {
+          "text": "SQL engineer. Salary £52,000.",
+          "tools": [
+            "SQL"
+          ],
+          "amounts": [
+            "£52,000"
+          ],
+          "result": [
+            [
+              "SQL"
+            ],
+            [
+              "£52,000"
+            ]
+          ],
+          "findall": "findall",
+          "extract": "extract"
+        },
+        "output": "[['SQL'], ['£52,000']]\n",
+        "types": {
+          "text": "str",
+          "tools": "list",
+          "amounts": "list",
+          "result": "list",
+          "findall": "function",
+          "extract": "function"
+        },
+        "display": {
+          "text": "'SQL engineer. Salary £52,000.'",
+          "tools": "['SQL']",
+          "amounts": "['£52,000']",
+          "result": "[['SQL'], ['£52,000']]",
+          "findall": "'findall'",
+          "extract": "'extract'"
+        }
+      }
+    ],
+    "questions": [
+      "from re import findall\ntext = \"SQL engineer. Salary £52,000.\"\ndef extract(pattern, source):\n    ___\ntools = extract(r\"\\bPython\\b|\\bSQL\\b\", text)\namounts = extract(r\"£[0-9]{2},[0-9]{3}\\b\", text)\nresult = [tools, amounts]\nprint(result)",
+      "from re import findall\ntext = \"Python £65,000\"\ndef extract(mask, message):\n    ___\ntools = extract(r\"\\bPython\\b|\\bSQL\\b\", text)\namounts = extract(r\"£[0-9]{2},[0-9]{3}\\b\", text)\nresult = [tools, amounts]\nprint(result)"
+    ],
+    "answers": [
+      "return findall(pattern, source)",
+      "return findall(mask, message)"
+    ],
+    "prompt": "Python £44,000",
+    "prediction": "[['Python'], ['£44,000']]"
+  },
+  {
+    "sample": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+    "fields": {
+      "amounts": "£[0-9]{2},[0-9]{3}\\b",
+      "dates": "\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b",
+      "tools": "\\bPython\\b|\\bSQL\\b"
+    },
+    "matches": {
+      "amounts": [
+        [
+          "£48,000",
+          40,
+          47
+        ]
+      ],
+      "dates": [
+        [
+          "04/05/2027",
+          58,
+          68
+        ]
+      ],
+      "tools": [
+        [
+          "Python",
+          17,
+          23
+        ],
+        [
+          "SQL",
+          28,
+          31
+        ]
+      ]
+    },
+    "lines": [
+      "from re import findall",
+      "text = \"Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.\"",
+      "result = {}",
+      "rule = r\"£[0-9]{2},[0-9]{3}\\b\"",
+      "result[\"amounts\"] = findall(rule, text)",
+      "rule = r\"\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b\"",
+      "result[\"dates\"] = findall(rule, text)",
+      "rule = r\"\\bPython\\b|\\bSQL\\b\"",
+      "result[\"tools\"] = findall(rule, text)",
+      "print(result)"
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "line": "from re import findall",
+        "note": "from names Python’s regular expression module re. import makes its findall function available for finding all non-overlapping matches.",
+        "values": {
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "findall": "function"
+        },
+        "display": {
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 2,
+        "line": "text = \"Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.\"",
+        "note": "Assign the quoted source string to text. The search leaves it unchanged.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 3,
+        "line": "result = {}",
+        "note": "Empty curly brackets create a dictionary. Give each kind of match its own key so missing fields stay visible.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "result": {},
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "dict",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "result": "{}",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 4,
+        "line": "rule = r\"£[0-9]{2},[0-9]{3}\\b\"",
+        "note": "The r prefix keeps backslashes intact. Match £, two digits, a literal comma and three digits. The final backslash b checks a word boundary without consuming a character.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "result": {},
+          "rule": "£[0-9]{2},[0-9]{3}\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "dict",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "result": "{}",
+          "rule": "'£[0-9]{2},[0-9]{3}\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 5,
+        "line": "result[\"amounts\"] = findall(rule, text)",
+        "note": "Brackets select the quoted key amounts. Store the matching list under that key, even if it is empty. Previous keys remain intact.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "result": {
+            "amounts": [
+              "£48,000"
+            ]
+          },
+          "rule": "£[0-9]{2},[0-9]{3}\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "dict",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "result": "{'amounts': ['£48,000']}",
+          "rule": "'£[0-9]{2},[0-9]{3}\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 6,
+        "line": "rule = r\"\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b\"",
+        "note": "The r prefix preserves backslashes. Backslash b checks word boundaries at both ends. Count two digits, a slash, two digits, another slash and four digits. This checks shape only.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "result": {
+            "amounts": [
+              "£48,000"
+            ]
+          },
+          "rule": "\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "dict",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "result": "{'amounts': ['£48,000']}",
+          "rule": "'\\\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 7,
+        "line": "result[\"dates\"] = findall(rule, text)",
+        "note": "Brackets select the quoted key dates. Store the matching list under that key, even if it is empty. Previous keys remain intact.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "result": {
+            "amounts": [
+              "£48,000"
+            ],
+            "dates": [
+              "04/05/2027"
+            ]
+          },
+          "rule": "\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "dict",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "result": "{'amounts': ['£48,000'], 'dates': ['04/05/2027']}",
+          "rule": "'\\\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 8,
+        "line": "rule = r\"\\bPython\\b|\\bSQL\\b\"",
+        "note": "The r prefix preserves backslashes. Each backslash b checks a word boundary. The vertical bar means try the left pattern or the right one. Letter case matters.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "result": {
+            "amounts": [
+              "£48,000"
+            ],
+            "dates": [
+              "04/05/2027"
+            ]
+          },
+          "rule": "\\bPython\\b|\\bSQL\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "dict",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "result": "{'amounts': ['£48,000'], 'dates': ['04/05/2027']}",
+          "rule": "'\\\\bPython\\\\b|\\\\bSQL\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 9,
+        "line": "result[\"tools\"] = findall(rule, text)",
+        "note": "Brackets select the quoted key tools. Store the matching list under that key, even if it is empty. Previous keys remain intact.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "result": {
+            "amounts": [
+              "£48,000"
+            ],
+            "dates": [
+              "04/05/2027"
+            ],
+            "tools": [
+              "Python",
+              "SQL"
+            ]
+          },
+          "rule": "\\bPython\\b|\\bSQL\\b",
+          "findall": "findall"
+        },
+        "output": "",
+        "types": {
+          "text": "str",
+          "result": "dict",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "result": "{'amounts': ['£48,000'], 'dates': ['04/05/2027'], 'tools': ['Python', 'SQL']}",
+          "rule": "'\\\\bPython\\\\b|\\\\bSQL\\\\b'",
+          "findall": "'findall'"
+        }
+      },
+      {
+        "number": 10,
+        "line": "print(result)",
+        "note": "Pass result to print to display the collection. The quotes in the output show which values are strings.",
+        "values": {
+          "text": "Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.",
+          "result": {
+            "amounts": [
+              "£48,000"
+            ],
+            "dates": [
+              "04/05/2027"
+            ],
+            "tools": [
+              "Python",
+              "SQL"
+            ]
+          },
+          "rule": "\\bPython\\b|\\bSQL\\b",
+          "findall": "findall"
+        },
+        "output": "{'amounts': ['£48,000'], 'dates': ['04/05/2027'], 'tools': ['Python', 'SQL']}\n",
+        "types": {
+          "text": "str",
+          "result": "dict",
+          "rule": "str",
+          "findall": "function"
+        },
+        "display": {
+          "text": "'Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.'",
+          "result": "{'amounts': ['£48,000'], 'dates': ['04/05/2027'], 'tools': ['Python', 'SQL']}",
+          "rule": "'\\\\bPython\\\\b|\\\\bSQL\\\\b'",
+          "findall": "'findall'"
+        }
+      }
+    ],
+    "questions": [
+      "from re import findall\ntext = \"Orbit Robotics · Python and SQL. Salary £48,000. Apply by 04/05/2027.\"\nresult = {}\nrule = r\"£[0-9]{2},[0-9]{3}\\b\"\nresult[\"amounts\"] = findall(rule, text)\nrule = r\"\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b\"\nresult[\"dates\"] = findall(rule, text)\nrule = r\"\\bPython\\b|\\bSQL\\b\"\n___\nprint(result)",
+      "from re import findall\ntext = \"SQL role £77,000\"\nresult = {}\nrule = r\"£[0-9]{2},[0-9]{3}\\b\"\nresult[\"amounts\"] = findall(rule, text)\n___\nresult[\"dates\"] = findall(rule, text)\nrule = r\"\\bPython\\b|\\bSQL\\b\"\nresult[\"tools\"] = findall(rule, text)\nprint(result)"
+    ],
+    "answers": [
+      "result[\"tools\"] = findall(rule, text)",
+      "rule = r\"\\b[0-9]{2}/[0-9]{2}/[0-9]{4}\\b\""
+    ],
+    "prompt": "SQL",
+    "prediction": "{'amounts': [], 'dates': [], 'tools': ['SQL']}"
+  }
+]

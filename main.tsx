@@ -346,7 +346,18 @@ function App() {
               Cleaning comparisons reported ·{" "}
               {
                 events.filter(
-                  (e) => e.kind === "AI observation" && e.lesson >= 19,
+                  (e) =>
+                    e.kind === "AI observation" &&
+                    e.lesson >= 19 &&
+                    e.lesson < 26,
+                ).length
+              }
+            </p>
+            <p>
+              Pattern evidence checks reported ·{" "}
+              {
+                events.filter(
+                  (e) => e.kind === "AI observation" && e.lesson >= 26,
                 ).length
               }
             </p>

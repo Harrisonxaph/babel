@@ -1,9 +1,7 @@
 """Author-only CPython recordings for the Cleaning Laboratory."""
-import contextlib
-import io
 import json
-import sys
 from pathlib import Path
+from lesson_trace import record_script
 
 # Sample, prediction, transfer input, script body, missing line(s) and notes.
 # The first two exercises require both the header and the indented return.
@@ -73,52 +71,8 @@ def script(index, sample, variant=False):
 
 def record(index, sample, variant=False):
     lines, notes = script(index, sample, variant)
-    code = compile("\n".join(lines), "<cleaning>", "exec")
-    steps, pending, output = [], {}, io.StringIO()
-
-    def snapshot(frame, number, explanation, returned=None):
-        bindings = {k: v for k, v in frame.f_globals.items() if k != "__builtins__"}
-        data = {k: v for k, v in bindings.items() if not callable(v)}
-        # Represent references by stable names instead of process addresses.
-        for key, func in bindings.items():
-            if callable(func):
-                data[key] = func.__name__
-        if frame.f_code is not code:
-            data.update({"local " + k: v for k, v in frame.f_locals.items()})
-        if returned is not None:
-            data["returned"] = returned
-        steps.append(dict(number=number, line=lines[number-1], note=explanation,
-                          values=json.loads(json.dumps(data)), output=output.getvalue(),
-                          types={k: type(bindings.get(k, v)).__name__ for k, v in data.items()},
-                          display={k: repr(v) for k, v in data.items()}))
-
-    def visit(frame, event, arg):
-        if frame.f_code.co_filename != code.co_filename:
-            return None
-        if event == "call" and frame.f_code is not code:
-            snapshot(frame, frame.f_back.f_lineno,
-                     "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.")
-        if event in ("line", "return"):
-            previous = pending.pop(frame, None)
-            if previous:
-                note = notes[previous-1]
-                if lines[previous-1].strip().startswith("for ") and frame.f_lineno != previous+1:
-                    note = "No more items. Leave the loop and continue at the smaller indentation."
-                if lines[previous-1].strip().startswith("if "):
-                    note += " Keep this word." if frame.f_lineno == previous+1 else " Skip this word."
-                snapshot(frame, previous, note, arg if event == "return" else None)
-            if event == "line":
-                pending[frame] = frame.f_lineno
-        return visit
-
-    previous_trace = sys.gettrace()
-    with contextlib.redirect_stdout(output):
-        try:
-            sys.settrace(visit)
-            exec(code, {})
-        finally:
-            sys.settrace(previous_trace)
-    return steps
+    return record_script(lines, notes,
+                         "Call the function. Python binds the inputs in order to temporary names called parameters. See the local values below. Assignment to result waits for return.")
 
 
 def build_cleaning():

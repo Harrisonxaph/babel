@@ -21,3 +21,9 @@ Read the robot commands aloud. Predict which word comes next and why Python retu
 ## M4 session
 
 Start with an everyday task, trimming a message. Predict what the caller receives if the body prints instead of returning. Write the two-line function, then add a separator parameter in the next lesson. Use NFC to inspect equivalent spellings. Try a fictional C++ job title and the robot message “the robot is not safe”. Identify which operation changes the meaning. Compare the suffix rule with a dictionary lookup on “running”. Explain why an unfamiliar form or ambiguous use may need a language-aware tool.
+
+## M5 session
+
+First find Mars and notice the match inside MarsBot. Change only the word boundary. Then inspect a rover ID to see how a digit range and repetition work. Ask which of three pound amounts represent pay. Verify each against nearby words. Compare an ambiguous launch date with an impossible one and explain why matching the shape is insufficient.
+
+Write a rule from memory. Reuse it with different text and try a second pattern with the same function. Inspect a record with a missing field. A successful session includes explaining one false positive and repairing a rule, beyond obtaining a list of matches.

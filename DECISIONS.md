@@ -12,3 +12,6 @@
 
 8. Record function frames separately from the M3 module-only hook. Show parameter binding and assignment as different events on the same line. Keep exact-form checking for multiline practice and supply an indentation control on touch devices.
 9. Demonstrate cleaning with standard-library NFC, a small punctuation list, a two-word stop list, one ending and a four-entry base-form table. These are auditable and work offline. They provide no general linguistic accuracy guarantee. Browser previews use local string operations and exact token matches. Recompute from the original to reverse destructive changes.
+
+10. Share the author-only recorder between Cleaning Laboratory and Pattern Detective. Exact Python output remains the reference. Keep the interactive pattern language intentionally small to avoid unbounded regular expression execution on the main thread. Limit input at both the UI and parser. Use standard-library re only for authoring. No new runtime dependency.
+11. Keep raw matches and interpretation separate. Amounts retain currency signs and separators. Dates retain source order, with an explicit calendar review. Technology rules are case-sensitive. Dictionary entries describe what was searched, not verified facts. Keep document ingestion, batch export and recruitment workflows outside M5.

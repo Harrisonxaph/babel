@@ -1,3 +1,5 @@
+import { Detective } from "./Detective";
+import patterns from "./patterns.json" with { type: "json" };
 import { Cleaning } from "./CleaningLab";
 import cleaning from "./cleaning.json" with { type: "json" };
 import { Tally } from "./Tally";
@@ -21,6 +23,15 @@ import {
 import traces from "./traces.json" with { type: "json" };
 import { preview, lessons, type Entry } from "./lessons";
 
+const transferInstructions = [
+  "Assign the literal name Indie to rule.",
+  "Assign a three-digit rule using [0-9] and braces.",
+  "Assign a raw rule for £, two digits, lowercase k and a final word boundary.",
+  "Assign a raw year-first pattern with four, two and two digits separated by hyphens between word boundaries.",
+  "Assign a raw rule for whole Java or Rust names, in that order.",
+  "Return findall using the two local parameters in order.",
+  "Assign the raw slash-date rule for two, two and four digits between word boundaries.",
+];
 type Log = (kind: Entry["kind"], pass?: boolean) => void;
 const show = JSON.stringify;
 function explain(i: number, line: string) {
@@ -75,7 +86,7 @@ function Trace({ i, log }: { i: number; log: Log }) {
             <span>{k + 1}</span>
             {line
               .split(
-                /("[^"]*"|print|len|lower|upper|strip|replace|join|split|\bfor\b|\bin\b|\bif\b|def|return|normalize|removesuffix|Counter|most_common|get|import|from)/g,
+                /("[^"]*"|print|len|lower|upper|strip|replace|join|split|\bfor\b|\bin\b|\bif\b|findall|def|return|normalize|removesuffix|Counter|most_common|get|import|from)/g,
               )
               .map((part, j) => (
                 <b
@@ -334,21 +345,29 @@ export function Practice({
     [hint, help] = useState(false);
   const lesson = lessons[i],
     trace =
-      i >= 19 ? cleaning[i - 19] : i >= 13 ? recordings[i - 13] : traces[i],
+      i >= 26
+        ? patterns[i - 26]
+        : i >= 19
+          ? cleaning[i - 19]
+          : i >= 13
+            ? recordings[i - 13]
+            : traces[i],
     name = mode === 3 ? "signal" : i >= 8 && i <= 11 ? "words" : "text";
   const fullFunction = mode > 0 && (i === 19 || i === 20);
   const Field = fullFunction ? "textarea" : "input";
   const answer = mode ? trace.answers[Number(mode === 3)] : trace.prediction;
   const task = ["Prediction", "Repair", "Implementation", "Transfer"] as const;
+  const feedback =
+    i >= 26 && mode === 3 ? transferInstructions[i - 26] : lesson[3];
   function check() {
     const pass = value === answer;
     log(hint ? "Assisted" : task[mode], pass);
     say(
       pass
-        ? "Correct. " + (mode ? lesson[3] : lesson[7])
+        ? "Correct. " + (mode ? feedback : lesson[7])
         : mode
           ? "Try again. " +
-            lesson[3] +
+            feedback +
             " Check the punctuation and try tracing just one item."
           : "Try again. " + lesson[7] + " Try it with one letter first.",
     );
@@ -390,32 +409,32 @@ export function Practice({
                     ? "Repair the proposed function."
                     : "Repair the proposed line."
                   : mode === 3
-                    ? "A satellite receives signals. Complete its script."
+                    ? i >= 26
+                      ? "Complete a new search."
+                      : "A satellite receives signals. Complete its script."
                     : fullFunction
                       ? "Write the missing function."
                       : "Fill in the missing line."}{" "}
-                {mode === 3 && fullFunction
-                  ? lesson[5]
-                      .replace("clean", "decode")
-                      .replace("value", "packet")
-                  : lesson[5]}{" "}
+                {i >= 26 && mode === 3
+                  ? transferInstructions[i - 26]
+                  : mode === 3 && fullFunction
+                    ? lesson[5]
+                        .replace("clean", "decode")
+                        .replace("value", "packet")
+                    : lesson[5]}{" "}
                 {fullFunction
                   ? "Write both lines. Start the return line with four spaces."
                   : "Enter the line without leading spaces. The blank supplies the indentation."}
               </p>
               <pre>
-                {
-                  (i >= 19 ? cleaning[i - 19] : recordings[i - 13]).questions[
-                    Number(mode === 3)
-                  ]
-                }
+                {"questions" in trace && trace.questions[Number(mode === 3)]}
               </pre>
             </>
           ) : (
             <p>
               With <code>{show(trace.prompt)}</code> instead of the sample, what
               is the last printed line? Enter the output exactly.{" "}
-              {i >= 19
+              {i >= 19 && i < 26
                 ? "Use the recorded rule, with no surrounding quotes."
                 : "Use straight single quotes inside collections."}
             </p>
@@ -485,7 +504,7 @@ export function Practice({
       </div>
       {hint && (
         <pre>
-          {answer} — {mode ? lesson[3] : lesson[7]}
+          {answer} — {mode ? feedback : lesson[7]}
         </pre>
       )}
       <p role="status">{message}</p>
@@ -545,7 +564,13 @@ export function Lab({
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        {i >= 19 ? (
+        {i >= 26 ? (
+          <Detective
+            i={i}
+            openRecord={() => go(32)}
+            observe={() => log("AI observation")}
+          />
+        ) : i >= 19 ? (
           <Cleaning i={i} observe={() => log("AI observation")} />
         ) : i >= 13 ? (
           <Tally i={i} observe={() => log("AI observation")} />
