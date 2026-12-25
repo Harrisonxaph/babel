@@ -83,6 +83,8 @@ if __name__ == "__main__":
     from intelligence import write_intelligence
     from cleaning import write_cleaning
     from patterns import write_patterns
+    from language_math import write_language_math
+    write_language_math()
     write_patterns()
     write_cleaning()
     write_intelligence()

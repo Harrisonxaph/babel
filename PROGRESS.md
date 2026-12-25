@@ -52,3 +52,11 @@ Inspected Chromium captures at [375](docs/375.png), [820](docs/820.png) and [144
 * Mobile review covered [phone](docs/m5-375.png), [tablet](docs/m5-820.png) and [desktop](docs/m5-1440.png) captures. Numbered buttons and source positions supplement the highlight. Ten buttons per page keep a very long match list navigable.
 * The browser uses a restricted pattern language. Fixed Python scripts and exact-form exercises remain separate. Physical iOS and screen reader testing are outstanding. Next proposed gate is M6 Language Mathematics.
 * Final npm test passed with nine Python tests, TypeScript, production build and 26 Playwright project cases across Chromium and WebKit. Seven requested viewport widths checked. Limited axe scans passed. Main JavaScript was 104.00 kB gzip. Lucide client directive warnings persist.
+
+## M6 · Language Mathematics
+
+* Engineering review verified a shared vocabulary, aligned rows and count provenance against the Python fixtures. The browser guards zero-length comparisons, retains full precision through weighting and keeps old progress IDs valid. The additional report changes document frequency without changing A or B’s raw counts.
+* Beginner review starts with exact word counts before introducing arrays of numbers, tables, products, lengths and logarithms. Each lesson includes fixed prediction, repair, implementation and transfer. The TF-IDF lab uses raw counts, smooth IDF and no row normalisation. The same string can receive different weights in different document collections.
+* Mobile review covered explicit input labels, scrollable matrix columns and six module buttons arranged in two columns at narrow widths. Visual evidence is available for [phone](docs/m6-375.png), [tablet](docs/m6-820.png) and [desktop](docs/m6-1440.png).
+* Physical iOS and screen reader testing remain outstanding. The next proposed milestone is M7 Document Classifier.
+* npm test -- --workers=2 passed with 11 Python tests, TypeScript, the production build and 32 Playwright cases across Chromium and WebKit. The seven viewport widths and scoped axe checks passed. Main JavaScript was 112.28 kB gzip. Lucide client directive warnings persist.

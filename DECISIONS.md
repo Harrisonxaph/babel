@@ -15,3 +15,5 @@
 
 10. Share the author-only recorder between Cleaning Laboratory and Pattern Detective. Exact Python output remains the reference. Keep the interactive pattern language intentionally small to avoid unbounded regular expression execution on the main thread. Limit input at both the UI and parser. Use standard-library re only for authoring. No new runtime dependency.
 11. Keep raw matches and interpretation separate. Amounts retain currency signs and separators. Dates retain source order, with an explicit calendar review. Technology rules are case-sensitive. Dictionary entries describe what was searched, not verified facts. Keep document ingestion, batch export and recruitment workflows outside M5.
+
+12. Teach counts, vectors, matrix rows, products and lengths before cosine and weighting. Reuse the same two space reports for the worked calculations. Keep raw term frequency, smoothed IDF and no row normalisation so each weight can be reproduced by hand. A third document demonstrates corpus dependence. Standard-library Python and TypeScript supply the calculations. NumPy and scikit-learn remain planned for later modules.

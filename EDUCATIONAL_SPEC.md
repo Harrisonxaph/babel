@@ -27,3 +27,7 @@ Start with an everyday task, trimming a message. Predict what the caller receive
 First find Mars and notice the match inside MarsBot. Change only the word boundary. Then inspect a rover ID to see how a digit range and repetition work. Ask which of three pound amounts represent pay. Verify each against nearby words. Compare an ambiguous launch date with an impossible one and explain why matching the shape is insufficient.
 
 Write a rule from memory. Reuse it with different text and try a second pattern with the same function. Inspect a record with a missing field. A successful session includes explaining one false positive and repairing a rule, beyond obtaining a list of matches.
+
+## M6 session
+
+Count moon in both reports before inspecting its column. Assemble one document row in vocabulary order and explain the zero under dog. Multiply two aligned counts and add the contributions. Compare dot product and cosine after doubling a report. Diagnose a zero-length vector. In TF-IDF, predict what happens to dog when a third report also contains it. Work through the selected weight using the displayed document frequency and check it with the Python recording. Explain why a rare typo can gain weight and why using counts loses word order.

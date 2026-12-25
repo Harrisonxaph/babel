@@ -37,3 +37,11 @@ lesson_trace.py contains the trusted script tracer shared by M4 and M5. patterns
 The lab accepts up to 1,200 source and 96 pattern UTF-16 units. Four alternatives at most can combine literal characters, word boundaries, escaped punctuation, ASCII digit classes and fixed digit repeats from one to six. Each alternative must consume text. Unsupported constructions produce a diagnostic. There is no dynamic regular expression compilation, recursion or backtracking. Work per field is bounded by source length times total rule width. Only ten evidence buttons appear at once.
 
 Detective.tsx preserves the source separately from lesson rules and offers one explicit handoff into Records. Results use half-open code point offsets. Every field has a selectable list of literal source matches. A missing match yields an empty list. Invalid rules block the combined record. Browser-only calendar checks distinguish invalid dates and ambiguous slash dates. No output silently normalises a date or classifies a money match as pay. Raw text, patterns and records never enter backups or service worker caches.
+
+## M6 document mathematics
+
+languageMath.ts tokenises short editable documents using the existing whitespace splitter. A first-seen vocabulary gives both rows the same positions. A Map tallies exact spellings before the rows are assembled. Vector comparisons use paired products and Euclidean lengths. The cosine result is null if either length is zero. The component exposes that state as undefined and keeps it distinct from a numerical zero.
+
+The TF-IDF page can include a third document in the corpus. Document frequency counts rows with a positive value for a term. The weight uses the raw term count times smoothed IDF, calculated as 1 + ln((1 + N) / (1 + df)). The rows remain unnormalised. Cosine is calculated separately on counts and weights. Browser figures use full floating point precision before formatting.
+
+language_math.py uses standard-library math and the existing author-only tracer. It records fixed Python programs, predictions and solved templates. Browser edits are transient and stay outside the trace data and progress backup.
