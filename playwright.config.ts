@@ -3,9 +3,9 @@ export default defineConfig({
   timeout: 90000,
   use: { baseURL: "http://127.0.0.1:4173", hasTouch: true },
   webServer: {
-    command: "npx vite preview --host 127.0.0.1",
+    command: "npx vite preview --host 127.0.0.1 --strictPort --bypass-lock",
     url: "http://127.0.0.1:4173",
-    reuseExistingServer: true,
+    reuseExistingServer: false,
   },
   projects: [
     {

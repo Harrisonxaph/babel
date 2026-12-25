@@ -28,3 +28,11 @@ Inspected Chromium captures at [375](docs/375.png), [820](docs/820.png) and [144
 * Mobile review included touch interactions and Chromium screenshots at [375](docs/m2-375.png), [820](docs/m2-820.png) and [1440](docs/m2-1440.png). No physical device or screen reader tests.
 * npm test passed with three Python tests, typecheck, production build and twelve Playwright project cases across Chromium and WebKit. The limited axe scans passed. Lucide client directive warnings remain.
 * The language-aware comparison uses browser English rules and can vary by engine. No unrestricted code execution. Next proposed milestone is M3 Word Intelligence.
+
+## M3 · Word Intelligence
+
+* Engineering review covered repeated CPython line events, skipped blocks, loop exit, immutable snapshots of mutable dictionaries, empty input, repeated commands and stable ties. The inspector uses Python representations to distinguish tuples and Counter objects from JSON lists and mappings.
+* Teaching review separated loop assignment, branching, a single key, all keys, Counter and sorting. The live command reader and fixed Python stepper have independent positions. The recorded sample covers every line and exercises use real scripts with a missing line. Marking still checks a specific form.
+* Mobile review found an accessible name in a different order from the visible word and position. Removed the override. [Phone](docs/m3-375.png), [tablet](docs/m3-820.png) and [desktop](docs/m3-1440.png) show the third update of the manual dictionary.
+* No physical iOS device, screen reader or learner study. No hosted code execution. Next proposed gate is M4 Cleaning Laboratory.
+* npm test passed with five Python tests, TypeScript, production build and 16 Playwright project cases across Chromium and WebKit. All four M3 cases passed again after adjusting screenshot scroll position. Seven widths checked. Limited axe scans passed. Lucide client directive warnings remain.

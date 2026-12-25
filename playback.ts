@@ -1,0 +1,65 @@
+import recordings from "./intelligence.json" with { type: "json" };
+import traces from "./traces.json" with { type: "json" };
+import { lessons } from "./lessons";
+export type Step = {
+  number: number;
+  line: string;
+  output: string;
+  values: Record<string, unknown>;
+  display?: Record<string, string | undefined>;
+  types?: Record<string, string | undefined>;
+};
+export function recording(i: number): { steps: Step[]; lines: string[] } {
+  if (i >= 13) return recordings[i - 13];
+  const steps = traces[i].steps.map((s, k) => ({ ...s, number: k + 1 }));
+  return { steps, lines: steps.map((s) => s.line) };
+}
+export function reasoning(i: number, step: Step, next?: Step) {
+  const line = step.line.trim(),
+    word = JSON.stringify(step.values.word);
+  if (line.startsWith("for ")) {
+    if (!next || next.number <= step.number || next.number > step.number + 1)
+      return "Python checks for another item. The list is exhausted, so the loop ends. The last value of word stays available.";
+    return (
+      lessons[13][3] + " Python assigns " + word + " to word for this pass."
+    );
+  }
+  if (line.startsWith("if "))
+    return (
+      lessons[14][3] +
+      (next?.number === step.number + 1
+        ? " The comparison is True. Run the next line."
+        : " The comparison is False. Skip the indented line and return to for.")
+    );
+  if (line.startsWith("counts = {"))
+    return (
+      "Curly brackets create a dictionary. " +
+      (i === 15
+        ? "The quoted go is a key. The colon pairs it with the starting value zero."
+        : "Empty curly brackets here mean there are no keys yet.")
+    );
+  if (line.startsWith("old ="))
+    return (
+      "The dot selects get. In parentheses the comma separates the key from a fallback. Look up " +
+      word +
+      " or use zero if missing. Store that value in old."
+    );
+  if (line.startsWith("counts["))
+    return (
+      lessons[i][3] +
+      " The block is complete. Python goes back to for to check for another item."
+    );
+  if (line.startsWith("from "))
+    return "collections is part of Python’s standard library. from selects that module and import makes its Counter tool available by name.";
+  if (line.startsWith("counts = Counter")) return lessons[17][3];
+  if (line.startsWith("ranking")) return lessons[i][3];
+  if (line === "print(word)")
+    return (
+      "Parentheses pass the current word to print. It writes " +
+      word +
+      " on a new output line. The indented block ends here, so Python returns to for."
+    );
+  if (line.startsWith("print(counts["))
+    return "The brackets look up the count for the quoted key go. Parentheses pass that number to print. This line has no indentation, so it runs once after counting.";
+  return "";
+}
