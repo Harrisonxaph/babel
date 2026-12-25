@@ -54,7 +54,7 @@ test("a failed precache keeps the old release usable and a completed upgrade pre
           /<title>(.*)<\/title>/,
         )![1];
   let stage: "before" | "interrupted" | "after" = "before";
-  const temporaryKey = "babel-" + "1".repeat(64);
+  const temporaryDigest = "1".repeat(64);
   const unrelated = "babel-upgrade-audit-sentinel";
   const server = createServer(async (request, response) => {
     const relative =
@@ -87,7 +87,10 @@ test("a failed precache keeps the old release usable and a completed upgrade pre
         if (relative === "sw.js")
           content = content
             .toString()
-            .replace(/babel-[a-f0-9]{64}/, temporaryKey);
+            .replace(
+              /const digest = "[a-f0-9]{64}"/,
+              'const digest = "' + temporaryDigest + '"',
+            );
       }
       if (stage === "interrupted" && relative === "sw.js")
         content = content.toString() + "\n// Interrupted release fixture";

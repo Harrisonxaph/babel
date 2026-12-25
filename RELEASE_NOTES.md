@@ -21,6 +21,8 @@ Babel is a local-first Python and language engineering lab. The course starts wi
 
 Use Node 24, run `npm ci` and `npm run build`, and serve the complete `dist` directory at the root of one HTTPS origin. Serve `sw.js` with revalidation and preserve the files' content types, including `application/wasm` for optional Python. Missing assets should return an error so an incomplete cache cannot replace a working copy. A localhost preview supports browser verification without publishing the site. [Verification](TESTING.md)
 
+For [Babel on GitHub Pages](https://harrisonxaph.github.io/babel/), run `npm run build:pages`. Publish the contents of `dist-pages` at the root of the `gh-pages` branch. GitHub serves that branch under `/babel/`, with the service worker and optional Python cache scoped to that path. The publication branch contains generated files, and changes to `main` need a new build and publication. To bring data from the private preview, export progress in Settings and documents in Document Workspace, then import both on the Pages site.
+
 ## Release boundaries
 
 The regular lessons work without Python or model downloads. The optional Academy runtime uses about 13.2 MiB of local files and runs a defined Python subset. Model labs replay recorded inference or score text with exported classical model coefficients. Document findings follow fixed rules and can miss varied wording. PDF and DOCX remain outside the supported formats.

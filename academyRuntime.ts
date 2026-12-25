@@ -1,7 +1,10 @@
 import config from "./academy_runtime.json" with { type: "json" };
 
-export const PYTHON_URL = "/python/" + config.version + "/";
-export const PYTHON_CACHE = "babel-python-" + config.version;
+const base = import.meta.env.BASE_URL;
+const cachePrefix =
+  base === "/" ? "babel-" : "babel@" + encodeURIComponent(base) + "-";
+export const PYTHON_URL = base + "python/" + config.version + "/";
+export const PYTHON_CACHE = cachePrefix + "python-" + config.version;
 const runtimeFiles = config.files.map((file) => PYTHON_URL + file);
 
 export type JudgeResult =
