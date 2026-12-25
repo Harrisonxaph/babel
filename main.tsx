@@ -390,7 +390,18 @@ function App() {
               Entity and syntax checks reported ·{" "}
               {
                 events.filter(
-                  (e) => e.kind === "AI observation" && e.lesson >= 47,
+                  (e) =>
+                    e.kind === "AI observation" &&
+                    e.lesson >= 47 &&
+                    e.lesson < 54,
+                ).length
+              }
+            </p>
+            <p>
+              Similarity comparisons reported ·{" "}
+              {
+                events.filter(
+                  (e) => e.kind === "AI observation" && e.lesson >= 54,
                 ).length
               }
             </p>

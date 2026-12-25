@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M8
+Build 03 · Catalogue 17 · M0–M9
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -94,3 +94,11 @@ python -c 'from entity_model import annotations; print(annotations("NASA tested 
 ```
 
 [Phone](docs/m8-375.png) · [Tablet](docs/m8-820.png) · [Desktop](docs/m8-1440.png)
+
+## Meaning Laboratory
+
+Open **09 · Meaning Laboratory** and inspect coordinates from a recorded sentence vector. Compare the telescope query with an observatory paraphrase and a museum sentence. Switch between embedding and word-count rankings to see why the leaders differ. In Failure, check how the model ranks a denial of the dog chase.
+
+The browser computes scores from bundled MiniLM vectors and supports editable word-count experiments. The optional Python authoring setup regenerates the recorded embeddings. [Model and regeneration instructions](TESTING.md)
+
+[Phone](docs/m9-375.png) · [Tablet](docs/m9-820.png) · [Desktop](docs/m9-1440.png)

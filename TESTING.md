@@ -31,3 +31,17 @@ M6 tests reference counts, matrices, products, lengths, cosine and weights from 
 M7 compares every browser prediction, probability and contribution sum against exported scikit-learn reference cases. Python tests enforce family isolation, canonical-copy isolation, deduplication and train-only vocabulary. They check model parameters within floating-point tolerance and reconstruct the lesson solutions. Touch checks cover label practice, copy inspection, unseen terms, a model disagreement, metric denominators, offline resume and version 1 compatibility. The metrics view is checked by axe at 375 and 1440 and captured at three widths.
 
 M8 regenerates spaCy fixtures using the pinned model in requirements-authoring.txt. Python tests check exact generated records, source slices, model sentence roots, prediction mistakes and solved exercise reconstruction. Playwright checks offsets after emoji, label and boundary differences, navigation from a token to its head, trace changes on sentence selection, coding practice, offline resume and all seven widths. Axe scans the Review view at 375 and 1440. SHOTS=1 captures a missing entity at three widths.
+
+## Optional M9 recording verification
+
+The normal tests check stored vectors and browser score parity. To reproduce the MiniLM vectors, activate the authoring virtual environment and install the optional packages. The following CPU wheel was used on Linux. On macOS install PyTorch 2.8.0 from PyPI. Run these commands only when regenerating or verifying the model output.
+
+```sh
+python -m pip install 'torch==2.8.0+cpu' --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-meaning.txt
+python -c 'from huggingface_hub import snapshot_download; from meaning_model import MODEL_ID, MODEL_FILES, REVISION; snapshot_download(MODEL_ID, revision=REVISION, allow_patterns=list(MODEL_FILES), local_dir="/tmp/babel-minilm")'
+BABEL_MEANING_MODEL_DIR=/tmp/babel-minilm python meaning_record.py
+BABEL_MEANING_MODEL_DIR=/tmp/babel-minilm python -m unittest
+```
+
+The explicit snapshot command obtains the weight and tokenizer files. The recorder verifies the file digests and loads from the local directory with remote code disabled. Vector comparisons tolerate small floating-point differences. Playwright covers coordinate inspection, rank changes, the negation example, empty input, code practice and offline resume. It scans the Failure view with axe at 375 and 1440. SHOTS=1 captures it at 375, 820 and 1440.

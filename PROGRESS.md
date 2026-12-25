@@ -76,3 +76,11 @@ Inspected Chromium captures at [375](docs/375.png), [820](docs/820.png) and [144
 * The mobile review covered [phone](docs/m8-375.png), [tablet](docs/m8-820.png) and [desktop](docs/m8-1440.png) captures. Source highlights are backed by labelled findings and selectable evidence.
 * The browser replays curated spaCy recordings. The editable comparison uses whitespace splitting. Physical iOS and screen reader sessions remain outstanding. Next milestone is M9 Meaning Laboratory.
 * npm test -- --workers=2 passed with 16 Python tests, TypeScript, the production build and 44 Playwright cases across Chromium and WebKit. All seven requested widths and scoped axe checks passed. Main JavaScript was 136.12 kB gzip. The existing Lucide client directive warnings remain.
+
+## M9 · Meaning Laboratory
+
+* Engineering review reproduced the recorded vectors using a pinned MiniLM revision on CPU and checked browser cosine against the model outputs. The fixtures preserve model provenance. The browser can score the recorded examples offline and gives undefined cosine for an empty word-count query.
+* The beginner review followed the actual model values from 384 coordinates through individual products, cosine and ranking. The telescope example changes its leading passage when the scoring method changes. The negation and instruction-order examples show why ranking alone cannot verify a sentence’s meaning.
+* The mobile review covered [phone](docs/m9-375.png), [tablet](docs/m9-820.png) and [desktop](docs/m9-1440.png) captures. Numeric labels accompany the score bars. The walkthrough exercises the coordinate pager, ranking switch and editable zero-vector case.
+* Edited queries use word counts. Embedding comparisons use the curated recordings. Physical iOS and screen reader sessions remain outstanding. Next milestone is M10 Transformer Explorer.
+* npm test -- --workers=2 passed with 18 Python tests including optional CPU regeneration, TypeScript, the production build and 50 Playwright cases across Chromium and WebKit. All seven requested widths and scoped axe checks passed. Main JavaScript was 165.74 kB gzip. The existing Lucide client directive warnings remain.
