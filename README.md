@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M4
+Build 03 · Catalogue 17 · M0–M5
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -52,3 +52,13 @@ In Stop words, switch on removal of “not” and compare the warning with the o
 The suffix and lemma lessons demonstrate one English ending and a four-entry dictionary. They deliberately expose errors, including damage to “spring”. They cannot infer sentence meaning.
 
 [Phone](docs/m4-375.png) · [Tablet](docs/m4-820.png) · [Desktop](docs/m4-1440.png)
+
+## Pattern Detective
+
+Choose **05 · Pattern Detective**. Work from literal text through digit patterns, advertised pay, dates, technology names, reusable functions and dictionary records. Paste only fictional or authorised text. Press a numbered match to see its exact source and position. Expand Read and edit the pattern to inspect each piece.
+
+In Salary, add “£50k” and try Include £50k. Choose Use this rule in Records to carry the active rule and source into a three-field record. Only the most recently copied rule is carried. Switch fields to check individual matches. Reset clears the copy and restores the lesson sample. Source edits and copied rules last only in the current module.
+
+The live inspector supports a bounded subset of patterns. The Python stepper uses fixed CPython recordings. Matches are candidates. A budget can look like pay, a date can be impossible, and a technology name can have another meaning. No salary period, date order or hiring judgement is assumed.
+
+[Phone](docs/m5-375.png) · [Tablet](docs/m5-820.png) · [Desktop](docs/m5-1440.png)

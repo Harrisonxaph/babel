@@ -1,3 +1,4 @@
+import patterns from "./patterns.json" with { type: "json" };
 import cleaning from "./cleaning.json" with { type: "json" };
 import recordings from "./intelligence.json" with { type: "json" };
 import traces from "./traces.json" with { type: "json" };
@@ -12,6 +13,7 @@ export type Step = {
   types?: Record<string, string | undefined>;
 };
 export function recording(i: number): { steps: Step[]; lines: string[] } {
+  if (i >= 26) return patterns[i - 26];
   if (i >= 19) return cleaning[i - 19];
   if (i >= 13) return recordings[i - 13];
   const steps = traces[i].steps.map((s, k) => ({ ...s, number: k + 1 }));

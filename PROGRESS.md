@@ -44,3 +44,11 @@ Inspected Chromium captures at [375](docs/375.png), [820](docs/820.png) and [144
 * Mobile review covered the [phone](docs/m4-375.png), [tablet](docs/m4-820.png) and [desktop](docs/m4-1440.png) captures. Re-centred the active lesson on resize, arranged module buttons in two columns on smaller screens and explained line wrapping beside the stepper.
 * No physical iOS or assistive technology session. No model files or hosted execution. M5 Pattern Detective is the next proposed milestone.
 * Final npm test passed with seven Python tests, TypeScript, production build and 20 Playwright cases across Chromium and WebKit. All seven requested viewport widths passed. Limited axe scans passed. Main JavaScript was 95.79 kB gzip. Lucide client directive warnings persist.
+
+## M5 · Pattern Detective
+
+* Engineering review compared fixed browser matches and code point offsets with Python re.finditer. Extraction calls use the same author-only recorder as M4. Earlier recording files remained unchanged. The live parser rejects unsupported patterns and oversized input before scanning. A copied rule stays in memory.
+* Beginner review connected literal matching, repeated digits, currency, ambiguous dates, exact technology names, function reuse and named fields. The worked advert includes a kit budget so the learner can diagnose a false salary match. No missing information is invented. A narrow pattern can miss other valid spellings or capture part of a longer value.
+* Mobile review covered [phone](docs/m5-375.png), [tablet](docs/m5-820.png) and [desktop](docs/m5-1440.png) captures. Numbered buttons and source positions supplement the highlight. Ten buttons per page keep a very long match list navigable.
+* The browser uses a restricted pattern language. Fixed Python scripts and exact-form exercises remain separate. Physical iOS and screen reader testing are outstanding. Next proposed gate is M6 Language Mathematics.
+* Final npm test passed with nine Python tests, TypeScript, production build and 26 Playwright project cases across Chromium and WebKit. Seven requested viewport widths checked. Limited axe scans passed. Main JavaScript was 104.00 kB gzip. Lucide client directive warnings persist.
