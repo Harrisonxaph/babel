@@ -77,3 +77,5 @@ The release tests exercise keyboard and focus state, reduced motion, a recorded 
 Run the upgrade test against a saved M12 build by setting `BABEL_PREVIOUS_DIST=/absolute/path/to/m12/dist`. The default test creates its own earlier-shell fixture. Run `npm test -- --workers=2` for both engines. Set SHOTS=1 for the M13 keyboard navigation and Settings captures.
 
 For local measurements, run the production preview in one terminal. In another terminal use `node scripts/measure-release.mjs http://127.0.0.1:4173`. The tool reports fresh-context and offline timings and, on Linux, samples total browser-process-tree RSS. That aggregate includes shared pages and browser infrastructure. Run it separately from the regression suite when recording results. Physical-device procedures and recovery steps are in the [qualification record](RELEASE_QUALIFICATION.md).
+
+To verify the GitHub Pages build, run `npm run build:pages`, then `npx vite preview --outDir dist-pages --base /babel/ --port 4174 --strictPort`. Run `node scripts/check-pages.mjs http://127.0.0.1:4174/babel/` in a separate terminal. The same check accepts the published Pages URL.

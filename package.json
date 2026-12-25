@@ -7,7 +7,9 @@
     "predev": "node stage-python.mjs",
     "dev": "vite",
     "prebuild": "node stage-python.mjs",
-    "build": "tsc && vite build && node cache.mjs"
+    "build": "tsc && vite build && node cache.mjs",
+    "prebuild:pages": "node stage-python.mjs",
+    "build:pages": "tsc && vite build --base /babel/ --outDir dist-pages && node cache.mjs dist-pages"
   },
   "repository": {
     "type": "git",

@@ -187,17 +187,20 @@ test("production shell budget, app manifest and distribution licences", async ({
     shell.some((path) => path.startsWith("python/") || path.endsWith(".wasm")),
   ).toBe(false);
 
-  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  const manifestResponse = await request.get("/manifest.webmanifest");
+  const manifest = await manifestResponse.json();
   expect(manifest).toMatchObject({
-    id: "/",
-    start_url: "/",
+    start_url: "./",
+    scope: "./",
     display: "standalone",
   });
   for (const icon of [
     ...manifest.icons,
     { src: "/icons/apple-touch-icon.png", sizes: "180x180" },
   ]) {
-    const response = await request.get(icon.src);
+    const response = await request.get(
+      new URL(icon.src, manifestResponse.url()).href,
+    );
     expect(response.headers()["content-type"]).toContain("image/png");
     const png = await response.body();
     const [width, height] = icon.sizes.split("x").map(Number);

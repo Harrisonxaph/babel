@@ -250,7 +250,7 @@ function App() {
         }}
       >
         <div className="brand">
-          <img src="/mark.svg" alt="" />
+          <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
           Babel
         </div>
         <div className="academy">AI Engineering Academy</div>
@@ -671,18 +671,24 @@ function App() {
                 <summary>Software licences</summary>
                 <ul>
                   <li>
-                    <a href="/licenses/Babel.txt">Babel</a>
+                    <a href={import.meta.env.BASE_URL + "licenses/Babel.txt"}>
+                      Babel
+                    </a>
                   </li>
                   <li>
-                    <a href="/licenses/frontend.md">
+                    <a href={import.meta.env.BASE_URL + "licenses/frontend.md"}>
                       Bundled browser libraries
                     </a>
                   </li>
                   <li>
-                    <a href="/licenses/Pyodide.txt">Pyodide</a>
+                    <a href={import.meta.env.BASE_URL + "licenses/Pyodide.txt"}>
+                      Pyodide
+                    </a>
                   </li>
                   <li>
-                    <a href="/licenses/CPython.txt">CPython</a>
+                    <a href={import.meta.env.BASE_URL + "licenses/CPython.txt"}>
+                      CPython
+                    </a>
                   </li>
                 </ul>
               </details>

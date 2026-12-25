@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-pages/
 public/python/
 test-results/
 __pycache__/

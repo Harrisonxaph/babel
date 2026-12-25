@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 const offlineRegistration =
   import.meta.env.PROD && "serviceWorker" in navigator
     ? navigator.serviceWorker
-        .register("/sw.js", { updateViaCache: "none" })
+        .register(import.meta.env.BASE_URL + "sw.js", {
+          updateViaCache: "none",
+        })
         .catch(() => null)
     : Promise.resolve(null);
 
