@@ -128,6 +128,8 @@ test("mobile learner controls and practice modes", async ({ page }) => {
   ]) {
     await page.getByRole("button", { name: "Navigation", exact: true }).tap();
     await page.getByRole("button", { name: area }).tap();
+    if (area === "Challenges")
+      await page.getByRole("button", { name: "Lesson transfers" }).tap();
     await expect(page.getByText(mode, { exact: true })).toHaveAttribute(
       "aria-pressed",
       "true",

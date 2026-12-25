@@ -1,0 +1,225 @@
+[
+  {
+    "id": "words-complete",
+    "track": "Word frequencies",
+    "phase": "Complete",
+    "title": "Build a tally",
+    "parameters": ["text"],
+    "brief": "A robot sends a string of commands. Return a dictionary that counts each whitespace-separated word. Keep the spelling and case. Empty input returns an empty dictionary.",
+    "starter": "def solve(text):\n    counts = {}\n    for word in text.split():\n        counts[word] = ___\n    return counts",
+    "hint": "Ask the dictionary for the old count. Give get a default of zero for a word it has never seen, then add one.",
+    "solution": "def solve(text):\n    counts = {}\n    for word in text.split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts",
+    "samples": [
+      {
+        "args": ["turn scan turn"],
+        "why": "The second turn increases the first count."
+      }
+    ],
+    "checks": [
+      {
+        "args": ["  pause\t pause  move "],
+        "why": "Extra whitespace separates words."
+      },
+      { "args": [""], "why": "An empty message has no words." },
+      { "args": ["Go go"], "why": "Letter case stays as written." }
+    ]
+  },
+  {
+    "id": "words-debug",
+    "track": "Word frequencies",
+    "phase": "Debug",
+    "title": "Find the lost counts",
+    "parameters": ["text"],
+    "brief": "A kennel sensor reports one per sound even when a sound repeats. Run the supplied function to find the failing case. Repair it to count each whitespace-separated word, preserving case and punctuation.",
+    "starter": "def solve(text):\n    counts = {}\n    for word in text.split():\n        counts[word] = 1\n    return counts",
+    "hint": "Trace the assignment when you visit bark the second time. Decide what the right-hand side should read before it writes.",
+    "solution": "def solve(text):\n    counts = {}\n    for word in text.split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts",
+    "samples": [
+      { "args": ["bark click bark"], "why": "A repeat should accumulate." },
+      {
+        "args": ["whine click"],
+        "why": "Distinct sounds should still count once."
+      }
+    ],
+    "checks": [
+      { "args": ["Bark bark Bark"], "why": "Case remains significant." },
+      { "args": ["bark! bark"], "why": "Punctuation remains in the word." },
+      { "args": ["\u2003"], "why": "Whitespace-only input has no words." }
+    ]
+  },
+  {
+    "id": "words-implement",
+    "track": "Word frequencies",
+    "phase": "Implement",
+    "title": "Count inconsistent commands",
+    "parameters": ["text"],
+    "brief": "Operators type the same command with different capitalisation. Write the whole function. Return a dictionary of lowercased whitespace-separated words and their counts. Keep punctuation. Empty input returns an empty dictionary.",
+    "starter": "",
+    "hint": "Try applying lower to the message before splitting. A dictionary can use the resulting words as keys.",
+    "solution": "def solve(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts",
+    "samples": [
+      {
+        "args": ["SCAN scan Turn"],
+        "why": "The two spellings of scan share a key."
+      }
+    ],
+    "checks": [
+      {
+        "args": ["  PAUSE\tPause pause!"],
+        "why": "Whitespace and punctuation have different jobs."
+      },
+      {
+        "args": ["KELVIN kelvin CAFÉ café"],
+        "why": "Python lowercase handles these Unicode letters."
+      },
+      { "args": ["\n"], "why": "A blank report has no counts." }
+    ]
+  },
+  {
+    "id": "words-transfer",
+    "track": "Word frequencies",
+    "phase": "Transfer",
+    "title": "Spot recurring game alerts",
+    "parameters": ["first", "second"],
+    "brief": "Two game sessions produce separate alert strings. Return a dictionary containing only alerts that occur at least twice across the two sessions, with their combined counts. Split on whitespace, ignore capitalisation using lowercase, and keep punctuation.",
+    "starter": "",
+    "hint": "Build the combined tally first. On a second pass through its items, copy the keys and totals that reach the threshold.",
+    "solution": "def solve(first, second):\n    counts = {}\n    for alert in (first + ' ' + second).lower().split():\n        counts[alert] = counts.get(alert, 0) + 1\n    recurring = {}\n    for alert, count in counts.items():\n        if count >= 2:\n            recurring[alert] = count\n    return recurring",
+    "samples": [
+      {
+        "args": ["lag jump LAG", "Jump win"],
+        "why": "Keep alerts repeated within a session or across sessions."
+      }
+    ],
+    "checks": [
+      {
+        "args": ["", "shield shield drop"],
+        "why": "One session may be empty."
+      },
+      {
+        "args": ["lag", "tag"],
+        "why": "Session boundaries must keep adjacent alerts separate."
+      },
+      {
+        "args": ["ping! Ping ping", " PING "],
+        "why": "Punctuation separates keys and case does not."
+      },
+      { "args": ["", ""], "why": "Empty input returns an empty dictionary." }
+    ]
+  },
+  {
+    "id": "spans-complete",
+    "track": "Source evidence",
+    "phase": "Complete",
+    "title": "Recover the quoted words",
+    "parameters": ["text", "start", "end"],
+    "brief": "A fictional advert marks a phrase with two positions. Return exactly the text between start and the excluded end. The positions are zero-based Python string positions.",
+    "starter": "def solve(text, start, end):\n    return ___",
+    "hint": "Put start and end either side of a colon inside the square brackets.",
+    "solution": "def solve(text, start, end):\n    return text[start:end]",
+    "samples": [
+      {
+        "args": ["Role: pilot", 6, 11],
+        "why": "The slice starts at p and stops after t."
+      }
+    ],
+    "checks": [
+      {
+        "args": ["🚀 Role", 2, 6],
+        "why": "Python counts the rocket as one code point."
+      },
+      { "args": ["Dog", 1, 1], "why": "Equal positions give an empty string." },
+      { "args": ["a.b", 0, 2], "why": "A slice preserves punctuation." }
+    ]
+  },
+  {
+    "id": "spans-debug",
+    "track": "Source evidence",
+    "phase": "Debug",
+    "title": "Fix the extra character",
+    "parameters": ["text", "start", "end"],
+    "brief": "A rover log sometimes returns an extra character when it quotes an alert. Run the function to see where the error appears. Return the exact slice from start up to the excluded end.",
+    "starter": "def solve(text, start, end):\n    return text[start:end + 1]",
+    "hint": "Python already excludes the second slice position. Ask what extending that position by one does when another character exists.",
+    "solution": "def solve(text, start, end):\n    return text[start:end]",
+    "samples": [
+      {
+        "args": ["heat! reset", 0, 4],
+        "why": "The exclamation mark starts at the excluded position."
+      },
+      {
+        "args": ["heat! reset", 6, 11],
+        "why": "At the end of the string the same bug can be invisible."
+      }
+    ],
+    "checks": [
+      { "args": ["🌙 OK!", 2, 4], "why": "Emoji still count as one position." },
+      { "args": ["loop", 3, 3], "why": "The empty slice should stay empty." },
+      {
+        "args": ["logs", 0, 4],
+        "why": "The full length may be the end position."
+      }
+    ]
+  },
+  {
+    "id": "spans-implement",
+    "track": "Source evidence",
+    "phase": "Implement",
+    "title": "Locate the first match",
+    "parameters": ["text", "phrase"],
+    "brief": "Write a function that finds the first occurrence of phrase in text. Return a list containing its zero-based start and excluded end. Return None for an empty or missing phrase. Search case-sensitively.",
+    "starter": "",
+    "hint": "The find method returns -1 for a missing match. For an existing match, adding the phrase length gives the excluded end.",
+    "solution": "def solve(text, phrase):\n    if not phrase:\n        return None\n    start = text.find(phrase)\n    if start < 0:\n        return None\n    return [start, start + len(phrase)]",
+    "samples": [
+      { "args": ["SQL and SQL", "SQL"], "why": "Take the first occurrence." }
+    ],
+    "checks": [
+      {
+        "args": ["🚀 test 🚀", "test"],
+        "why": "The match starts after an emoji and a space."
+      },
+      {
+        "args": ["python", "Python"],
+        "why": "Differently cased words do not match."
+      },
+      {
+        "args": ["alert", ""],
+        "why": "An empty phrase has no useful evidence."
+      },
+      {
+        "args": ["é and é", "é"],
+        "why": "Search uses the exact code points in each form."
+      }
+    ]
+  },
+  {
+    "id": "spans-transfer",
+    "track": "Source evidence",
+    "phase": "Transfer",
+    "title": "Find the latest sensor alert",
+    "parameters": ["log", "alert"],
+    "brief": "A telescope app keeps older alerts in the same log. Write a function that returns the zero-based start and excluded end of the last occurrence of alert as a two-item list. Keep case sensitivity. Return None when the alert is missing or empty.",
+    "starter": "",
+    "hint": "Python's rfind has the same missing-match result as find and starts the search from the right.",
+    "solution": "def solve(log, alert):\n    if not alert:\n        return None\n    start = log.rfind(alert)\n    if start < 0:\n        return None\n    return [start, start + len(alert)]",
+    "samples": [
+      {
+        "args": ["clear | cloud | clear", "clear"],
+        "why": "The earlier clear is historical."
+      }
+    ],
+    "checks": [
+      {
+        "args": ["aaa", "aa"],
+        "why": "The rightmost match can overlap the first match."
+      },
+      {
+        "args": ["🌌 dry\n🌌 dry", "🌌"],
+        "why": "Count line breaks and Unicode code points."
+      },
+      { "args": ["CLEAR", "clear"], "why": "Do not ignore case in evidence." },
+      { "args": ["", ""], "why": "Empty alerts have no evidence." }
+    ]
+  }
+]

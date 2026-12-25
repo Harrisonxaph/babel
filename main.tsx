@@ -18,6 +18,13 @@ import {
 } from "lucide-react";
 import { Lab, Practice } from "./Lab";
 import {
+  academyTasks,
+  attemptLevel,
+  emptyAcademy,
+  levelLabels,
+  type AcademyEvent,
+} from "./academyProgress";
+import {
   modules,
   moduleOf,
   lessons,
@@ -27,6 +34,7 @@ import {
 } from "./lessons";
 import "./style.css";
 const DocumentWorkspace = lazy(() => import("./DocumentWorkspace"));
+const Academy = lazy(() => import("./Academy"));
 const names = [
   "Start Here",
   "Language Laboratory",
@@ -49,17 +57,22 @@ const icons = [
   ChartNoAxesColumn,
   Settings,
 ];
-const key = "babel.v1";
+const key = "babel.v2";
 function read() {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = localStorage.getItem(key) ?? localStorage.getItem("babel.v1");
     if (raw) return parse(raw);
   } catch {
     return null;
   }
 }
 const stored = read();
-const blank: Progress = { version: 1, lesson: 0, events: [] };
+const blank: Progress = {
+  version: 2,
+  lesson: 0,
+  events: [],
+  academy: emptyAcademy,
+};
 function Wave() {
   return (
     <svg className="wave" viewBox="0 0 420 130" aria-hidden="true">
@@ -85,7 +98,10 @@ function Wave() {
 }
 function App() {
   const [p, update] = useState(stored ?? blank),
-    [page, setPage] = useState(stored?.events.length ? 1 : 0),
+    [page, setPage] = useState(
+      stored?.academy.resume ? 5 : stored?.events.length ? 1 : 0,
+    ),
+    [challenge, setChallenge] = useState<"academy" | "lessons">("academy"),
     [menu, open] = useState(false),
     [saved, save] = useState(false),
     [notice, tell] = useState("");
@@ -121,10 +137,36 @@ function App() {
   function nav(k: number, n = i) {
     open(false);
     setPage(k);
+    if (k === 5) {
+      setChallenge("academy");
+      setAcademyResume(true);
+    } else if (k === 0 || k === 1 || k === 2) setAcademyResume(false);
     if (k === 1) log("Viewed", true, n);
     window.scrollTo(0, 0);
   }
   const go = (n: number) => nav(1, n);
+  function setAcademyResume(resume: boolean) {
+    update((old) =>
+      old.academy.resume === resume
+        ? old
+        : {
+            ...old,
+            academy: { ...old.academy, resume },
+          },
+    );
+  }
+  function selectAcademyTask(task: string) {
+    update((old) => ({
+      ...old,
+      academy: { ...old.academy, task, resume: true },
+    }));
+  }
+  function recordAcademy(event: AcademyEvent) {
+    update((old) => ({
+      ...old,
+      academy: { ...old.academy, events: [...old.academy.events, event] },
+    }));
+  }
   return (
     <>
       <div className="top" role="banner">
@@ -192,9 +234,11 @@ function App() {
           <label>
             {page === 3
               ? "LOCAL DOCUMENT ANALYSIS"
-              : "MODULE " +
-                String(modules.indexOf(currentModule) + 1).padStart(2, "0") +
-                " / NLP FOUNDATIONS"}
+              : page === 5
+                ? "PYTHON PRACTICE"
+                : "MODULE " +
+                  String(modules.indexOf(currentModule) + 1).padStart(2, "0") +
+                  " / NLP FOUNDATIONS"}
           </label>
           <h1>{page <= 1 ? currentModule.title : names[page]}</h1>
         </div>
@@ -239,7 +283,42 @@ function App() {
             <DocumentWorkspace learn={() => go(68)} />
           </Suspense>
         )}
-        {[2, 5].includes(page) && (
+        {page === 5 && (
+          <div
+            className="row academy-tabs"
+            role="group"
+            aria-label="Challenge type"
+          >
+            <button
+              aria-pressed={challenge === "academy"}
+              onClick={() => {
+                setChallenge("academy");
+                setAcademyResume(true);
+              }}
+            >
+              Independent exercises
+            </button>
+            <button
+              aria-pressed={challenge === "lessons"}
+              onClick={() => {
+                setChallenge("lessons");
+                setAcademyResume(false);
+              }}
+            >
+              Lesson transfers
+            </button>
+          </div>
+        )}
+        {page === 5 && challenge === "academy" && (
+          <Suspense fallback={<p>Opening Independent Engineering Academy…</p>}>
+            <Academy
+              progress={p.academy}
+              select={selectAcademyTask}
+              record={recordAcademy}
+            />
+          </Suspense>
+        )}
+        {(page === 2 || (page === 5 && challenge === "lessons")) && (
           <>
             <label htmlFor="lesson">Practise a lesson</label>
             <select
@@ -283,11 +362,50 @@ function App() {
         {page === 7 && (
           <>
             <p>
-              Python practice · Attempts are evidence, not certified mastery.
-              Levels show the highest guided or checked activity. Open a skill
-              to see retries. Levels 6 and 7 require independent validation
-              outside these templates. AI engineering observations are separate.
+              Levels show the highest recorded activity. Open a skill to see
+              retries. Independent Python checks, lesson practice and AI
+              engineering observations have separate records.
             </p>
+            <h2>Independent Python checks</h2>
+            {academyTasks.map((task) => {
+              const items = p.academy.events.filter(
+                (event) => event.task === task.id,
+              );
+              const level = items.reduce(
+                (highest, event) =>
+                  Math.max(highest, attemptLevel(task, event)),
+                0,
+              );
+              return (
+                <details key={task.id}>
+                  <summary>
+                    {task.title} · {level ? level + " " : ""}
+                    {levelLabels[level]}
+                  </summary>
+                  {items
+                    .slice()
+                    .reverse()
+                    .map((event, index) => (
+                      <p key={index}>
+                        {new Date(event.time).toLocaleString()} ·{" "}
+                        {event.kind === "Attempt"
+                          ? (event.assisted ? "Assisted" : task.phase) +
+                            (event.pass ? " · Passed" : " · Try again")
+                          : event.kind + " opened"}
+                      </p>
+                    ))}
+                  <button
+                    onClick={() => {
+                      nav(5);
+                      selectAcademyTask(task.id);
+                    }}
+                  >
+                    Open {task.title}
+                  </button>
+                </details>
+              );
+            })}
+            <h2>Lesson practice</h2>
             {lessons.map(([x], k) => {
               const items = events.filter(
                 (e) => e.lesson === k && e.kind !== "AI observation",
@@ -457,7 +575,7 @@ function App() {
               Export progress
             </a>
             <label>
-              Import progress (v1 JSON)
+              Import progress (v1 or v2 JSON)
               <input
                 type="file"
                 accept=".json"

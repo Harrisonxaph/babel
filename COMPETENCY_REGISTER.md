@@ -1,4 +1,4 @@
-# Competency register v1
+# Competency register v2
 
 Each event contains a zero-based lesson index, evidence kind, success flag and timestamp in milliseconds since the Unix epoch. Attempts append, including retries. No raw submissions. Imports are user-editable and carry no credential value.
 
@@ -12,8 +12,8 @@ Python skill tracks cover string literals and naming, length, lowercase, upperca
 |3 Prediction|An unrevealed output matched the CPython sample.|
 |4 Application|A blank implementation or near-transfer line matched a tested form.|
 |5 Diagnosis|A supplied broken line was corrected in the constrained exercise.|
-|6 Independent implementation|Requires independently tested code on unseen cases. Unavailable in M1.|
-|7 Transfer|Requires validated independent work in a new setting. Unavailable in M1.|
+|6 Independent implementation|A blank-editor Academy function passed the public and additional cases without opening task help.|
+|7 Transfer|An Academy function passed the cases for a new application without opening task help.|
 
 The display takes the highest observed activity per track. This does not prove earlier levels or unaided work. Reveal flags apply to the current prompt. Template answers can be memorised. Multiple choice is unused and must remain a separate recognition signal if added. Never equate self-report or a score with independent validation.
 
@@ -36,3 +36,9 @@ M9 appends IDs 54–60 for encoding, coordinate inspection, embedding cosine, le
 M10 appends IDs 61–67 for subword tokenisation, vocabulary IDs, contextual states, attention rows, logits, full probability distributions and intervention. Inspecting a model output records a self-reported AI observation. Prediction, repair and coding checks use the existing evidence categories.
 
 M11 appends IDs 68–71 for CSV field lookup, JSON parsing, source slicing and spreadsheet text protection. Prediction, repair and constrained implementation use the existing evidence policy. Saving, comparing and exporting documents grants no competency credit. Workspace data is excluded from version 1 progress backups.
+
+M12 stores a separate Academy history with stable exercise IDs. Debug passes count as tested diagnosis. Implement and Transfer passes may reach levels 6 and 7 for the specific exercises. Completion exercises start as assisted. Opening a task hint or solution makes later attempts on that task assisted, including after a reload or backup import. It does not change the category of earlier work. Failed checks and opened help remain in the history. Infrastructure failures and cancelled checks confer no evidence.
+
+The additional cases are hidden in the normal interface and inspectable in the static app bundle. A pass demonstrates what the submitted function did on these cases. Babel cannot verify the learner's external assistance. The new evidence belongs to the Academy track and does not promote a lesson's constrained practice record or an AI observation.
+
+Version 2 backups include the last Academy exercise, resume preference and event metadata. Version 1 backups retain the original lesson IDs and all their event kinds on import. No submissions, assessment inputs or answers are saved in progress.

@@ -1,0 +1,486 @@
+{
+  "words-complete": {
+    "parameters": [
+      "text"
+    ],
+    "cases": [
+      {
+        "args": [
+          "turn scan turn"
+        ],
+        "why": "The second turn increases the first count.",
+        "visible": true,
+        "expected": {
+          "turn": 2,
+          "scan": 1
+        },
+        "display": "{'turn': 2, 'scan': 1}"
+      },
+      {
+        "args": [
+          "  pause\t pause  move "
+        ],
+        "why": "Extra whitespace separates words.",
+        "visible": false,
+        "expected": {
+          "pause": 2,
+          "move": 1
+        },
+        "display": "{'pause': 2, 'move': 1}"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "why": "An empty message has no words.",
+        "visible": false,
+        "expected": {},
+        "display": "{}"
+      },
+      {
+        "args": [
+          "Go go"
+        ],
+        "why": "Letter case stays as written.",
+        "visible": false,
+        "expected": {
+          "Go": 1,
+          "go": 1
+        },
+        "display": "{'Go': 1, 'go': 1}"
+      }
+    ]
+  },
+  "words-debug": {
+    "parameters": [
+      "text"
+    ],
+    "cases": [
+      {
+        "args": [
+          "bark click bark"
+        ],
+        "why": "A repeat should accumulate.",
+        "visible": true,
+        "expected": {
+          "bark": 2,
+          "click": 1
+        },
+        "display": "{'bark': 2, 'click': 1}"
+      },
+      {
+        "args": [
+          "whine click"
+        ],
+        "why": "Distinct sounds should still count once.",
+        "visible": true,
+        "expected": {
+          "whine": 1,
+          "click": 1
+        },
+        "display": "{'whine': 1, 'click': 1}"
+      },
+      {
+        "args": [
+          "Bark bark Bark"
+        ],
+        "why": "Case remains significant.",
+        "visible": false,
+        "expected": {
+          "Bark": 2,
+          "bark": 1
+        },
+        "display": "{'Bark': 2, 'bark': 1}"
+      },
+      {
+        "args": [
+          "bark! bark"
+        ],
+        "why": "Punctuation remains in the word.",
+        "visible": false,
+        "expected": {
+          "bark!": 1,
+          "bark": 1
+        },
+        "display": "{'bark!': 1, 'bark': 1}"
+      },
+      {
+        "args": [
+          " "
+        ],
+        "why": "Whitespace-only input has no words.",
+        "visible": false,
+        "expected": {},
+        "display": "{}"
+      }
+    ]
+  },
+  "words-implement": {
+    "parameters": [
+      "text"
+    ],
+    "cases": [
+      {
+        "args": [
+          "SCAN scan Turn"
+        ],
+        "why": "The two spellings of scan share a key.",
+        "visible": true,
+        "expected": {
+          "scan": 2,
+          "turn": 1
+        },
+        "display": "{'scan': 2, 'turn': 1}"
+      },
+      {
+        "args": [
+          "  PAUSE\tPause pause!"
+        ],
+        "why": "Whitespace and punctuation have different jobs.",
+        "visible": false,
+        "expected": {
+          "pause": 2,
+          "pause!": 1
+        },
+        "display": "{'pause': 2, 'pause!': 1}"
+      },
+      {
+        "args": [
+          "KELVIN kelvin CAFÉ café"
+        ],
+        "why": "Python lowercase handles these Unicode letters.",
+        "visible": false,
+        "expected": {
+          "kelvin": 2,
+          "café": 2
+        },
+        "display": "{'kelvin': 2, 'café': 2}"
+      },
+      {
+        "args": [
+          "\n"
+        ],
+        "why": "A blank report has no counts.",
+        "visible": false,
+        "expected": {},
+        "display": "{}"
+      }
+    ]
+  },
+  "words-transfer": {
+    "parameters": [
+      "first",
+      "second"
+    ],
+    "cases": [
+      {
+        "args": [
+          "lag jump LAG",
+          "Jump win"
+        ],
+        "why": "Keep alerts repeated within a session or across sessions.",
+        "visible": true,
+        "expected": {
+          "lag": 2,
+          "jump": 2
+        },
+        "display": "{'lag': 2, 'jump': 2}"
+      },
+      {
+        "args": [
+          "",
+          "shield shield drop"
+        ],
+        "why": "One session may be empty.",
+        "visible": false,
+        "expected": {
+          "shield": 2
+        },
+        "display": "{'shield': 2}"
+      },
+      {
+        "args": [
+          "lag",
+          "tag"
+        ],
+        "why": "Session boundaries must keep adjacent alerts separate.",
+        "visible": false,
+        "expected": {},
+        "display": "{}"
+      },
+      {
+        "args": [
+          "ping! Ping ping",
+          " PING "
+        ],
+        "why": "Punctuation separates keys and case does not.",
+        "visible": false,
+        "expected": {
+          "ping": 3
+        },
+        "display": "{'ping': 3}"
+      },
+      {
+        "args": [
+          "",
+          ""
+        ],
+        "why": "Empty input returns an empty dictionary.",
+        "visible": false,
+        "expected": {},
+        "display": "{}"
+      }
+    ]
+  },
+  "spans-complete": {
+    "parameters": [
+      "text",
+      "start",
+      "end"
+    ],
+    "cases": [
+      {
+        "args": [
+          "Role: pilot",
+          6,
+          11
+        ],
+        "why": "The slice starts at p and stops after t.",
+        "visible": true,
+        "expected": "pilot",
+        "display": "'pilot'"
+      },
+      {
+        "args": [
+          "🚀 Role",
+          2,
+          6
+        ],
+        "why": "Python counts the rocket as one code point.",
+        "visible": false,
+        "expected": "Role",
+        "display": "'Role'"
+      },
+      {
+        "args": [
+          "Dog",
+          1,
+          1
+        ],
+        "why": "Equal positions give an empty string.",
+        "visible": false,
+        "expected": "",
+        "display": "''"
+      },
+      {
+        "args": [
+          "a.b",
+          0,
+          2
+        ],
+        "why": "A slice preserves punctuation.",
+        "visible": false,
+        "expected": "a.",
+        "display": "'a.'"
+      }
+    ]
+  },
+  "spans-debug": {
+    "parameters": [
+      "text",
+      "start",
+      "end"
+    ],
+    "cases": [
+      {
+        "args": [
+          "heat! reset",
+          0,
+          4
+        ],
+        "why": "The exclamation mark starts at the excluded position.",
+        "visible": true,
+        "expected": "heat",
+        "display": "'heat'"
+      },
+      {
+        "args": [
+          "heat! reset",
+          6,
+          11
+        ],
+        "why": "At the end of the string the same bug can be invisible.",
+        "visible": true,
+        "expected": "reset",
+        "display": "'reset'"
+      },
+      {
+        "args": [
+          "🌙 OK!",
+          2,
+          4
+        ],
+        "why": "Emoji still count as one position.",
+        "visible": false,
+        "expected": "OK",
+        "display": "'OK'"
+      },
+      {
+        "args": [
+          "loop",
+          3,
+          3
+        ],
+        "why": "The empty slice should stay empty.",
+        "visible": false,
+        "expected": "",
+        "display": "''"
+      },
+      {
+        "args": [
+          "logs",
+          0,
+          4
+        ],
+        "why": "The full length may be the end position.",
+        "visible": false,
+        "expected": "logs",
+        "display": "'logs'"
+      }
+    ]
+  },
+  "spans-implement": {
+    "parameters": [
+      "text",
+      "phrase"
+    ],
+    "cases": [
+      {
+        "args": [
+          "SQL and SQL",
+          "SQL"
+        ],
+        "why": "Take the first occurrence.",
+        "visible": true,
+        "expected": [
+          0,
+          3
+        ],
+        "display": "[0, 3]"
+      },
+      {
+        "args": [
+          "🚀 test 🚀",
+          "test"
+        ],
+        "why": "The match starts after an emoji and a space.",
+        "visible": false,
+        "expected": [
+          2,
+          6
+        ],
+        "display": "[2, 6]"
+      },
+      {
+        "args": [
+          "python",
+          "Python"
+        ],
+        "why": "Differently cased words do not match.",
+        "visible": false,
+        "expected": null,
+        "display": "None"
+      },
+      {
+        "args": [
+          "alert",
+          ""
+        ],
+        "why": "An empty phrase has no useful evidence.",
+        "visible": false,
+        "expected": null,
+        "display": "None"
+      },
+      {
+        "args": [
+          "é and é",
+          "é"
+        ],
+        "why": "Search uses the exact code points in each form.",
+        "visible": false,
+        "expected": [
+          7,
+          8
+        ],
+        "display": "[7, 8]"
+      }
+    ]
+  },
+  "spans-transfer": {
+    "parameters": [
+      "log",
+      "alert"
+    ],
+    "cases": [
+      {
+        "args": [
+          "clear | cloud | clear",
+          "clear"
+        ],
+        "why": "The earlier clear is historical.",
+        "visible": true,
+        "expected": [
+          16,
+          21
+        ],
+        "display": "[16, 21]"
+      },
+      {
+        "args": [
+          "aaa",
+          "aa"
+        ],
+        "why": "The rightmost match can overlap the first match.",
+        "visible": false,
+        "expected": [
+          1,
+          3
+        ],
+        "display": "[1, 3]"
+      },
+      {
+        "args": [
+          "🌌 dry\n🌌 dry",
+          "🌌"
+        ],
+        "why": "Count line breaks and Unicode code points.",
+        "visible": false,
+        "expected": [
+          6,
+          7
+        ],
+        "display": "[6, 7]"
+      },
+      {
+        "args": [
+          "CLEAR",
+          "clear"
+        ],
+        "why": "Do not ignore case in evidence.",
+        "visible": false,
+        "expected": null,
+        "display": "None"
+      },
+      {
+        "args": [
+          "",
+          ""
+        ],
+        "why": "Empty alerts have no evidence.",
+        "visible": false,
+        "expected": null,
+        "display": "None"
+      }
+    ]
+  }
+}
