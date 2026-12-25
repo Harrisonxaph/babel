@@ -1,6 +1,6 @@
 # Milestone gates
 
-M0 through M8 are in this build. Each later gate also requires the teaching, privacy, accessibility, local backup, offline fallback and viewport checks in AGENTS.md and TESTING.md. Teach with fictional examples. A learner must be able to reproduce a result and diagnose a failure at every gate.
+M0 through M9 are in this build. Each later gate also requires the teaching, privacy, accessibility, local backup, offline fallback and viewport checks in AGENTS.md and TESTING.md. Teach with fictional examples. A learner must be able to reproduce a result and diagnose a failure at every gate.
 
 |Gate|Acceptance checks|
 |---|---|

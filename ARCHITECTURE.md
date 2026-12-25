@@ -61,3 +61,11 @@ entity_model.py loads the pinned English spaCy pipeline once per authoring proce
 All ranges use Python’s half-open Unicode code point convention. Browser highlighting slices Array.from(text) to account for characters outside the basic multilingual plane. Review pairs exact ranges first. Remaining authored spans can pair with one unmatched overlapping prediction, choosing the largest overlap in source order. The browser reports label and boundary differences and unpaired predictions. Reference readings come from the fictional examples. The corpus demonstrates specific behaviours and cannot estimate overall accuracy.
 
 The browser bundles about 200 kB of source fixture JSON before minification. It uses static data for all spaCy views. The Tokens lesson also uses the existing local whitespace splitter for editable text. Neither edited text nor selected spans enter progress storage.
+
+## M9 sentence embeddings
+
+meaning_record.py sends the original fictional examples through Sentence Transformers with the pinned all-MiniLM-L6-v2 model on CPU. It keeps 384 unit-normalised coordinates per sentence, rounded to eight decimal places for storage. Reference scores come from the full model outputs. The Python stepper captures real execution and shows a six-value summary for long vectors. Source strings, model revision, tool versions, recorded coordinates and reproducible examples are included in a single compact fixture.
+
+The browser reuses the M6 cosine implementation and recomputes similarities and rankings on the stored vectors. It breaks ties by input order. The word-count comparison uses lowercase ASCII letter sequences and a shared vocabulary. Edited queries only use this method. An empty query has a zero count vector and undefined cosine. The lab compares three authored candidates at a time. It stores no user text and has no vector index or external query endpoint.
+
+The optional author workflow only loads the model from a local directory. The hash list in meaning_model_files.json validates the expected weight and configuration files. The static bundle contains vectors and replay data. Browsers use the same offline cache as earlier lessons.

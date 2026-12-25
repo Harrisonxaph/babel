@@ -1,17 +1,12 @@
+import { MeaningLab } from "./MeaningLab";
 import { EntityLab } from "./EntityLab";
-import entityFixtures from "./entity_fixtures.json" with { type: "json" };
 import { ClassifierLab } from "./ClassifierLab";
-import classifierLessons from "./classifier_lessons.json" with { type: "json" };
 import { LanguageMathLab } from "./LanguageMathLab";
-import languageMath from "./language_math.json" with { type: "json" };
 import { Detective } from "./Detective";
-import patterns from "./patterns.json" with { type: "json" };
 import { Cleaning } from "./CleaningLab";
-import cleaning from "./cleaning.json" with { type: "json" };
 import { Tally } from "./Tally";
 import { moduleOf, modules } from "./lessons";
-import { recording, reasoning } from "./playback";
-import recordings from "./intelligence.json" with { type: "json" };
+import { practiceFor, recording, reasoning } from "./playback";
 import { Disassembly } from "./Disassembly";
 import { useEffect, useState } from "react";
 import {
@@ -358,20 +353,7 @@ export function Practice({
     [message, say] = useState(""),
     [hint, help] = useState(false);
   const lesson = lessons[i],
-    trace =
-      i >= 47
-        ? entityFixtures.lessons[i - 47]
-        : i >= 40
-          ? classifierLessons[i - 40]
-          : i >= 33
-            ? languageMath[i - 33]
-            : i >= 26
-              ? patterns[i - 26]
-              : i >= 19
-                ? cleaning[i - 19]
-                : i >= 13
-                  ? recordings[i - 13]
-                  : traces[i],
+    trace = practiceFor(i),
     name = mode === 3 ? "signal" : i >= 8 && i <= 11 ? "words" : "text";
   const fullFunction = mode > 0 && (i === 19 || i === 20);
   const Field = fullFunction ? "textarea" : "input";
@@ -432,7 +414,7 @@ export function Practice({
                     ? i >= 26
                       ? i >= 40
                         ? i >= 47
-                          ? "Use the same operation on the alternate sentence."
+                          ? "Use the same operation with the alternate example."
                           : "Complete the classification example with the new data."
                         : i >= 33
                           ? "Complete the calculation with the new values."
@@ -599,7 +581,9 @@ export function Lab({
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        {i >= 47 ? (
+        {i >= 54 ? (
+          <MeaningLab key={i} i={i} observe={() => log("AI observation")} />
+        ) : i >= 47 ? (
           <EntityLab
             i={i}
             example={example}

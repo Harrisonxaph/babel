@@ -247,3 +247,51 @@ class EntityExplorer(unittest.TestCase):
         self.assertEqual((wrong_label["entities"][0]["label"], wrong_label["expected"][0]["label"]), ("DATE", "PERSON"))
         self.assertEqual((wrong_bounds["entities"][0]["text"], wrong_bounds["expected"][0]["text"]), ("New York City", "New York City Hall"))
         self.assertEqual(extra["entities"][0]["text"], "🌕")
+
+
+class MeaningLaboratory(unittest.TestCase):
+    def test_recorded_vectors_and_scores(self):
+        from math import isclose
+        from meaning_data import CASES
+        from meaning_methods import cosine, lexical
+
+        data = json.loads(Path("meaning_fixtures.json").read_text())
+        self.assertEqual(data["provenance"]["dimensions"], 384)
+        self.assertEqual(data["provenance"]["revision"], "1110a243fdf4706b3f48f1d95db1a4f5529b4d41")
+        for authored, replay in zip(CASES, data["cases"], strict=True):
+            self.assertEqual(authored["query"], replay["query"])
+            self.assertEqual(len(replay["vector"]), 384)
+            for candidate, stored in zip(authored["candidates"], replay["candidates"], strict=True):
+                self.assertEqual(candidate["text"], stored["text"])
+                self.assertEqual(len(stored["vector"]), 384)
+                self.assertAlmostEqual(sum(value * value for value in stored["vector"]), 1.0, places=6)
+                self.assertTrue(isclose(cosine(replay["vector"], stored["vector"]), stored["semantic"], abs_tol=1e-7))
+                self.assertEqual(lexical(authored["query"], candidate["text"]), stored["lexical"])
+        space, dog, robot = data["cases"]
+        self.assertGreater(space["candidates"][0]["semantic"], space["candidates"][1]["semantic"])
+        self.assertLess(space["candidates"][0]["lexical"], space["candidates"][1]["lexical"])
+        self.assertGreater(dog["candidates"][1]["semantic"], dog["candidates"][0]["semantic"])
+        self.assertGreater(robot["candidates"][1]["semantic"], robot["candidates"][0]["semantic"])
+        self.assertIsNone(lexical("", "robot"))
+        self.assertIsNone(cosine([0, 0], [1, 2]))
+        with self.assertRaises(ValueError):
+            cosine([1], [1, 2])
+
+    def test_optional_cpu_regeneration(self):
+        import os
+        if not os.environ.get("BABEL_MEANING_MODEL_DIR"):
+            self.skipTest("Set BABEL_MEANING_MODEL_DIR for the optional MiniLM regeneration check")
+        from meaning_record import build_meaning
+        generated = build_meaning()
+        saved = json.loads(Path("meaning_fixtures.json").read_text())
+        for current, stored in zip(generated["cases"], saved["cases"], strict=True):
+            for a, b in zip(current["vector"], stored["vector"], strict=True):
+                self.assertAlmostEqual(a, b, delta=1e-6)
+            for left, right in zip(current["candidates"], stored["candidates"], strict=True):
+                for a, b in zip(left["vector"], right["vector"], strict=True):
+                    self.assertAlmostEqual(a, b, delta=1e-6)
+                self.assertAlmostEqual(left["semantic"], right["semantic"], delta=1e-6)
+        for current, stored in zip(generated["lessons"], saved["lessons"], strict=True):
+            for key in ("lines", "questions", "answers", "prompt", "prediction"):
+                self.assertEqual(current[key], stored[key])
+            self.assertEqual(current["steps"][-1]["output"], stored["steps"][-1]["output"])

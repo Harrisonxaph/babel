@@ -39,3 +39,7 @@ Label the mixed report “orbit motor controller” and explain your choice. Fin
 ## M8 session
 
 Follow the contraction through tokenisation, then predict the role of “book” in each sentence. Select a dependent word and trace its head. Say aloud which part of the sentence “with a telescope” could modify. Compare the two uses of “Jordan” and explain the role of context. Recover one entity with its source offsets. In Review, propose a correction before revealing the authored reference. Explain how two annotation sets can have the same count and still disagree.
+
+## M9 session
+
+Inspect the first few coordinates of two real sentence vectors. Compare a positive and a negative product, then connect their sum to cosine from M6. Predict the closer telescope sentence before switching from word-count to embedding ranking. Read the model’s highest-scored dog sentence. Explain why the denial still disagrees with the query. In the editable experiment, clear the source and explain what makes word-count cosine undefined.

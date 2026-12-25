@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. The first nine entries, scikit-learn and spaCy have working examples through M8. Planned entries are a guide to future choices, with no model files or inference in this build.
+Mode refers to the learner’s device. The first nine entries, scikit-learn, spaCy and Sentence Transformers have working examples through M9. Planned entries are a guide to future choices, with no model files or inference in this build.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -18,7 +18,7 @@ Mode refers to the learner’s device. The first nine entries, scikit-learn and 
 |scikit-learn 1.8 · fitted at authoring, browser scoring|CountVectorizer fits a vocabulary to training text. Pipelines learn LogisticRegression or MultinomialNB parameters from counts and topic labels. The exported coefficients score text locally.|Shows supervised learning beyond fixed patterns. Duplicate leakage, small corpora and ambiguity limit evaluation. Model probabilities are uncalibrated on these examples.|
 |NLTK · planned|Traditional NLP toolkit converts text to tokens or words to stems using rules and optional resources.|Richer than splitting spaces. Language-specific rules can remove useful endings.|
 |spaCy 3.8.11 · recorded|The English en_core_web_sm 3.8.0 pipeline turns a string into a Doc with tokens, word roles, heads and named spans.|Adds context to literal matching. Ambiguity, unfamiliar names and domain shifts cause errors. The browser displays recorded predictions.|
-|Sentence Transformers · planned|Encoder maps sentences to dense vectors for semantic comparison.|Can relate different words unlike raw counts. Similarity is neither truth nor intent.|
+|Sentence Transformers 5.1.2 · recorded CPU inference|all-MiniLM-L6-v2 turns a lightweight sentence example into a 384-coordinate embedding. Browser cosine compares recorded unit vectors.|Can match paraphrases with low word overlap. Negation, order reversals and other changes in meaning can still receive high scores. Individual coordinates have no assigned topics.|
 |Hugging Face Transformers · planned|Pretrained tokenizers and models convert text into IDs then task-specific scores.|Exposes contextual model internals beyond a single sentence vector. Heavy, model-specific and fallible.|
 |PyTorch · planned|Tensor engine runs neural computations over numeric arrays to produce tensors, such as logits.|Lower-level inspection than a pretrained pipeline. Requires compatible weights and sufficient memory.|
 
@@ -31,3 +31,9 @@ The repository’s MIT licence covers the original fictional examples and author
 ### M8 authoring footprint
 
 spaCy 3.8.11 and en_core_web_sm 3.8.0 have MIT licences. The model wheel download is 12.8 MB. Installed model files occupied about 14.5 MiB and the spaCy distribution about 117 MiB in the tested Linux environment, excluding spaCy’s dependencies. A Python process that imported the pipeline and annotated one short sentence peaked at roughly 132 MiB RSS on Linux. Fixture generation runs on CPU with Python 3.12. The deployed browser bundle contains static annotations and traces. The weights and authoring libraries stay on the authoring machine. [Model card](https://spacy.io/models/en#en_core_web_sm)
+
+### M9 model
+
+The authoring workflow uses all-MiniLM-L6-v2 at revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Model licence is Apache-2.0. The safetensors checkpoint is 90,868,376 bytes, or about 86.7 MiB. The required tokenizer and configuration files add less than 1 MiB. The measured Linux CPU wheel for PyTorch 2.8.0 was about 184 MB before installation. Install the optional authoring packages only to regenerate the M9 fixture.
+
+Inference was run on Linux with Python 3.12 and one CPU thread. The pipeline accepts up to 256 input wordpiece tokens and exports 384 unit-length values. The browser bundle has about 89 kB of source fixture data before compression. Device inference, weights, and Python are outside the browser path. [Model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41)

@@ -1,3 +1,4 @@
+import meaningFixtures from "./meaning_fixtures.json" with { type: "json" };
 import entityFixtures from "./entity_fixtures.json" with { type: "json" };
 import classifierLessons from "./classifier_lessons.json" with { type: "json" };
 import languageMath from "./language_math.json" with { type: "json" };
@@ -19,6 +20,7 @@ export function recording(
   i: number,
   example = 0,
 ): { steps: Step[]; lines: string[] } {
+  if (i >= 54) return meaningFixtures.lessons[i - 54];
   if (i >= 47) return entityFixtures.lessons[i - 47].examples[example];
   if (i >= 40) return classifierLessons[i - 40];
   if (i >= 33) return languageMath[i - 33];
@@ -77,4 +79,15 @@ export function reasoning(i: number, step: Step, next?: Step) {
   if (line.startsWith("print(counts["))
     return "The brackets look up the count for the quoted key go. Parentheses pass that number to print. This line has no indentation, so it runs once after counting.";
   return "";
+}
+
+export function practiceFor(i: number) {
+  if (i >= 54) return meaningFixtures.lessons[i - 54];
+  if (i >= 47) return entityFixtures.lessons[i - 47];
+  if (i >= 40) return classifierLessons[i - 40];
+  if (i >= 33) return languageMath[i - 33];
+  if (i >= 26) return patterns[i - 26];
+  if (i >= 19) return cleaning[i - 19];
+  if (i >= 13) return recordings[i - 13];
+  return traces[i];
 }
