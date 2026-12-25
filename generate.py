@@ -86,6 +86,8 @@ if __name__ == "__main__":
     from language_math import write_language_math
     from classifier_demo import write_models
     from classifier_lessons import write_classifier_lessons
+    from entity_lessons import write_entity_lessons
+    write_entity_lessons()
     write_models()
     write_classifier_lessons()
     write_language_math()

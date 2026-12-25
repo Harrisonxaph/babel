@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M7
+Build 03 · Catalogue 17 · M0–M8
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -80,3 +80,17 @@ Open Logistic or Naive Bayes and select Orbital repair. Try changing the mixed t
 The lab scores edited text locally on four preset fits from scikit-learn. The editable label practice stays in the session. Only the mixed example has two trained variants. Install the authoring requirements to regenerate the Python fixtures or run the complete test suite. [Testing guide](TESTING.md)
 
 [Phone](docs/m7-375.png) · [Tablet](docs/m7-820.png) · [Desktop](docs/m7-1440.png)
+
+## Entity Explorer
+
+Open **08 · Entity Explorer** and compare how spaCy breaks a contraction into tokens. In Word roles, compare “book” in two sentences. In Relationships, follow the selected word to its head. Choosing a recorded sentence also loads its Python steps.
+
+In Names and Offsets, select a span and use its half-open range to recover the source text. In Review, compare the model with an authored reference for a missing name, wrong type, boundary error or extra prediction. The browser uses recorded spaCy results. The Tokens lesson also has an editable whitespace comparison.
+
+The course uses spaCy 3.8.11 with the English pipeline en_core_web_sm 3.8.0. To reproduce the annotation locally, install the authoring requirements and run Python from the repo.
+
+```sh
+python -c 'from entity_model import annotations; print(annotations("NASA tested a rover in London."))'
+```
+
+[Phone](docs/m8-375.png) · [Tablet](docs/m8-820.png) · [Desktop](docs/m8-1440.png)

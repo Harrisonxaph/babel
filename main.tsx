@@ -379,7 +379,18 @@ function App() {
               Classifier evidence checks reported ·{" "}
               {
                 events.filter(
-                  (e) => e.kind === "AI observation" && e.lesson >= 40,
+                  (e) =>
+                    e.kind === "AI observation" &&
+                    e.lesson >= 40 &&
+                    e.lesson < 47,
+                ).length
+              }
+            </p>
+            <p>
+              Entity and syntax checks reported ·{" "}
+              {
+                events.filter(
+                  (e) => e.kind === "AI observation" && e.lesson >= 47,
                 ).length
               }
             </p>

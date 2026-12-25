@@ -991,3 +991,88 @@ label select {
 .metrics span {
   font-size: 0.85rem;
 }
+
+.mode-label {
+  color: #b9ede7;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.entity-lab select {
+  max-width: 100%;
+}
+.entity-source {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.9;
+  background: #101629;
+}
+.entity-source mark {
+  padding: 2px 1px;
+  color: #eceaff;
+  background: #394063;
+}
+.entity-source mark.selected {
+  color: #112228;
+  background: #8af4dd;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.entity-tiles {
+  margin: 12px 0;
+}
+.entity-tiles button,
+.entity-findings button {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.entity-tiles small {
+  margin: 0;
+}
+.entity-readout,
+.dependency {
+  background: #192537;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+.entity-readout p {
+  margin: 6px 0 0;
+}
+.dependency {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #111a2e;
+  margin: 10px 0;
+}
+.dependency small {
+  margin-left: 0;
+}
+.dependency button {
+  flex-direction: column;
+  gap: 2px;
+}
+.entity-context {
+  margin-top: 12px;
+}
+.entity-findings {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0;
+}
+.entity-findings button {
+  width: 100%;
+  text-align: left;
+}
+.entity-source + .fine {
+  margin-top: 8px;
+}
+.entity-details {
+  margin-top: 8px;
+}
