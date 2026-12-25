@@ -26,3 +26,5 @@ M4 appends IDs 19–25 for functions and return, parameters, Unicode NFC, punctu
 M5 appends IDs 26–32 for literal searches, digit ranges and repetition, money patterns, date patterns, technology alternatives, reusable extraction and dictionary records. Predictions use CPython output. Constrained coding exercises use the same evidence scale. A pattern evidence check is a separate self-reported AI observation. It never certifies extraction quality. Version 1 backups keep their original IDs.
 
 M6 appends IDs 33–39 for term counts, bag-of-words vectors, document-term matrices, dot products, vector lengths, cosine and TF-IDF. Numerical comparisons are learner-reported AI observations. Exact output predictions and line completion use the existing evidence categories and version 1 backups.
+
+M7 appends IDs 40–46 for label alignment, splitting, train-only features, logistic regression, multinomial Naive Bayes, confusion counts and precision/recall. Labelling choices are ephemeral practice. Evidence checks are self-reported AI observations. The Python register still distinguishes predictions, repairs and implementation, and progress backups retain version 1.

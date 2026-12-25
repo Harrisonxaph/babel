@@ -31,3 +31,7 @@ Write a rule from memory. Reuse it with different text and try a second pattern 
 ## M6 session
 
 Count moon in both reports before inspecting its column. Assemble one document row in vocabulary order and explain the zero under dog. Multiply two aligned counts and add the contributions. Compare dot product and cosine after doubling a report. Diagnose a zero-length vector. In TF-IDF, predict what happens to dog when a third report also contains it. Work through the selected weight using the displayed document frequency and check it with the Python recording. Explain why a rare typo can gain weight and why using counts loses word order.
+
+## M7 session
+
+Label the mixed report “orbit motor controller” and explain your choice. Find the copy in the held-out list and check why it contributes no second count. Try spectrometer in Features and identify the missing column. In the model lessons predict how changing the mixed training label will affect Orbital repair. Compare the term scores and choose one mistake to investigate. Use the confusion counts to calculate precision and recall aloud. Select a practice subset that makes the denominator zero and explain why that metric becomes undefined.

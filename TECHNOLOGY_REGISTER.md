@@ -1,6 +1,6 @@
 # Technology register
 
-Mode refers to the learner’s device. The first nine entries have working examples through M6. Planned entries are a guide to future choices, with no model files or inference in this build.
+Mode refers to the learner’s device. The first nine entries and scikit-learn have working examples through M7. Planned entries are a guide to future choices, with no model files or inference in this build.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
@@ -15,7 +15,7 @@ Mode refers to the learner’s device. The first nine entries have working examp
 |Python math · recorded, JavaScript Math · live|sqrt computes vector length from squared counts. log computes the natural logarithm for smoothed IDF. Arithmetic combines them with the count matrix.|Tiny calculations expose individual contributions. Rounded display can hide small differences. Counts omit word order. Cosine is undefined at zero length.|
 |Pandas · planned|Table library turns records into DataFrames and text columns into derived columns.|Convenient over row loops. Memory and missing values need explicit handling.|
 |NumPy · planned|Numerical arrays turn sequences into vectors and array arithmetic into scores.|More compact than nested loops. Requires compatible shapes and numeric precision.|
-|scikit-learn · planned|Feature extraction and supervised pipelines turn documents and labels into fitted estimators, then new text into predictions.|Learns beyond fixed rules. Leakage and dataset bias distort evaluation.|
+|scikit-learn 1.8 · fitted at authoring, browser scoring|CountVectorizer fits a vocabulary to training text. Pipelines learn LogisticRegression or MultinomialNB parameters from counts and topic labels. The exported coefficients score text locally.|Shows supervised learning beyond fixed patterns. Duplicate leakage, small corpora and ambiguity limit evaluation. Model probabilities are uncalibrated on these examples.|
 |NLTK · planned|Traditional NLP toolkit converts text to tokens or words to stems using rules and optional resources.|Richer than splitting spaces. Language-specific rules can remove useful endings.|
 |spaCy · planned|Linguistic pipelines convert text into annotated tokens, relationships and named spans.|Adds context to rules. Ambiguity and domain shifts produce errors.|
 |Sentence Transformers · planned|Encoder maps sentences to dense vectors for semantic comparison.|Can relate different words unlike raw counts. Similarity is neither truth nor intent.|
@@ -23,3 +23,7 @@ Mode refers to the learner’s device. The first nine entries have working examp
 |PyTorch · planned|Tensor engine runs neural computations over numeric arrays to produce tensors, such as logits.|Lower-level inspection than a pretrained pipeline. Requires compatible weights and sufficient memory.|
 
 Before adding a model, record exact revision, licence, compressed and installed sizes, peak memory, target hardware, supported engine, consent, offline fallback and deletion procedure.
+
+### M7 authoring footprint
+
+The repository’s MIT licence covers the original fictional examples and authored fixtures. scikit-learn uses BSD-3-Clause. NumPy, SciPy, joblib and threadpoolctl are authoring dependencies with BSD-style licences. Their pinned versions are in requirements-authoring.txt. Together these installed packages occupied about 244 MiB in the tested Linux environment. A regular Python 3.12 machine with compatible wheels can regenerate the four tiny fits on CPU. No pretrained component, network inference or GPU is needed. The model fixture is about 21 kB before bundling, including the corpus and reference results.

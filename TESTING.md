@@ -1,8 +1,11 @@
 # Verification
 
-Use Node 24 and CPython 3.12 from the repository root.
+Use Node 24 and CPython 3.12 from the repository root. Activate a Python virtual environment for the authoring and verification dependencies. On Windows activate with .venv\Scripts\Activate.ps1.
 
 ```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-authoring.txt
 npm ci
 npx playwright install --with-deps chromium webkit
 npm test
@@ -24,3 +27,5 @@ M4 compares each browser rule with a fixed CPython result. Check call order, par
 M5 adds CPython checks for regenerated scripts, reused calls, dictionary fields, solved exercises and source spans. Playwright compares all seven samples with Python, tests astral offsets, boundaries, repeated matches, hostile and oversized patterns, calendar ambiguity, leap years, false positives, missing fields and offline resume. Touch checks include a 1,200-match input, changing rules, inspecting components and reusing a rule in Records. Axe scans Salary at 375 and 1440. SHOTS=1 records the budget example at 375, 820 and 1440.
 
 M6 tests reference counts, matrices, products, lengths, cosine and weights from CPython, including distinct spellings, nested-loop snapshots, proportional vectors, orthogonal vectors, empty inputs and corpus size changes. Touch checks cover editing, zero-vector guidance, adding a third report, exact-form implementation and offline resume. Axe scans the TF-IDF lab at 375 and 1440. SHOTS=1 records the weighted comparison at three widths.
+
+M7 compares every browser prediction, probability and contribution sum against exported scikit-learn reference cases. Python tests enforce family isolation, canonical-copy isolation, deduplication and train-only vocabulary. They check model parameters within floating-point tolerance and reconstruct the lesson solutions. Touch checks cover label practice, copy inspection, unseen terms, a model disagreement, metric denominators, offline resume and version 1 compatibility. The metrics view is checked by axe at 375 and 1440 and captured at three widths.

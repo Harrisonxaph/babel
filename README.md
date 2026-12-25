@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M6
+Build 03 · Catalogue 17 · M0–M7
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -70,3 +70,13 @@ Open **06 · Language Mathematics**. Count one word in the two reports, compare 
 In TF-IDF, select dog and add document C. B’s count of dog stays at one while its weight changes. The lab uses raw term counts and smoothed inverse document frequency. The table displays rounded values.
 
 [Phone](docs/m6-375.png) · [Tablet](docs/m6-820.png) · [Desktop](docs/m6-1440.png)
+
+## Document Classifier
+
+Open **07 · Document Classifier** to label fictional space and robotics reports. In Split, find the duplicate kept out of each partition’s count. In Features, try a word seen only in evaluation and inspect why it has no column.
+
+Open Logistic or Naive Bayes and select Orbital repair. Try changing the mixed training report’s label to Space. Compare the predictions, then open each confusion matrix cell to see the evaluated reports behind its count. In Metrics, change the positive topic or narrow the report list to explore a zero denominator.
+
+The lab scores edited text locally on four preset fits from scikit-learn. The editable label practice stays in the session. Only the mixed example has two trained variants. Install the authoring requirements to regenerate the Python fixtures or run the complete test suite. [Testing guide](TESTING.md)
+
+[Phone](docs/m7-375.png) · [Tablet](docs/m7-820.png) · [Desktop](docs/m7-1440.png)

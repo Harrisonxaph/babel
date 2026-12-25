@@ -368,7 +368,18 @@ function App() {
               Numerical comparisons reported ·{" "}
               {
                 events.filter(
-                  (e) => e.kind === "AI observation" && e.lesson >= 33,
+                  (e) =>
+                    e.kind === "AI observation" &&
+                    e.lesson >= 33 &&
+                    e.lesson < 40,
+                ).length
+              }
+            </p>
+            <p>
+              Classifier evidence checks reported ·{" "}
+              {
+                events.filter(
+                  (e) => e.kind === "AI observation" && e.lesson >= 40,
                 ).length
               }
             </p>

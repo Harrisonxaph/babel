@@ -60,3 +60,11 @@ Inspected Chromium captures at [375](docs/375.png), [820](docs/820.png) and [144
 * Mobile review covered explicit input labels, scrollable matrix columns and six module buttons arranged in two columns at narrow widths. Visual evidence is available for [phone](docs/m6-375.png), [tablet](docs/m6-820.png) and [desktop](docs/m6-1440.png).
 * Physical iOS and screen reader testing remain outstanding. The next proposed milestone is M7 Document Classifier.
 * npm test -- --workers=2 passed with 11 Python tests, TypeScript, the production build and 32 Playwright cases across Chromium and WebKit. The seven viewport widths and scoped axe checks passed. Main JavaScript was 112.28 kB gzip. Lucide client directive warnings persist.
+
+## M7 · Document Classifier
+
+* The engineering review reproduced both scikit-learn pipelines and both training-label variants, then compared local scores with recorded Python predictions. Duplicate families and token-equivalent copies cannot cross the split. The held-out vocabulary stays out of the fitted features.
+* The beginner review checked that the learner can label each training report, identify an unseen word, explain a model disagreement and trace a matrix cell back to examples. The lab distinguishes a zero score from an undefined metric. Training is replayed through genuine Python snapshots while the browser scores with preset fits.
+* The mobile review covered [phone](docs/m7-375.png), [tablet](docs/m7-820.png) and [desktop](docs/m7-1440.png) captures. Touch verification includes the model comparison and the metric subset view. Physical iOS and screen reader sessions remain outstanding.
+* Model probabilities are illustrative for this small fictional corpus. Practice labels stay in memory. The model lessons offer a choice of two fitted editorial variants for the mixed report. Next milestone is M8 Entity Explorer.
+* npm test -- --workers=2 passed with 14 Python tests, the TypeScript and production build checks, and 38 Playwright cases across Chromium and WebKit. The seven requested widths and scoped axe checks passed. The JavaScript bundle was 124.96 kB gzip. Vite reported the existing Lucide client directive warnings.
