@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M1
+Build 03 · Catalogue 17 · M0–M2
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -28,3 +28,9 @@ Open the address Vite prints. For the offline build use `npm run build` then `np
 The live preview uses browser string operations. Only the fixed examples are CPython recordings. Exercises check a specific course form, never run typed code and cannot certify independent mastery. No document uploads or models in this release.
 
 See [testing](TESTING.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), [progress](PROGRESS.md) and [contributor rules](AGENTS.md).
+
+## Text Disassembly
+
+Open Language Laboratory and choose **02 · Text Disassembly**. Select a word, then try First, Last, Slice and Join with the same sentence. In Tokens, compare three ways to break a message into pieces. Edits persist between these six lessons until you leave the module or reset.
+
+[Phone](docs/m2-375.png) · [Tablet](docs/m2-820.png) · [Desktop](docs/m2-1440.png)

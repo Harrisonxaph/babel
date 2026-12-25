@@ -1,3 +1,4 @@
+import { Disassembly } from "./Disassembly";
 import { useEffect, useState } from "react";
 import {
   Play,
@@ -19,11 +20,13 @@ const show = JSON.stringify;
 function explain(i: number, line: string) {
   if (line.startsWith("text ="))
     return "Read from right to left. Quotes mark where the string starts and ends. The = sign assigns that value to a name called a variable, here text. The quotes stay out of the value.";
+  if (line.startsWith("words ="))
+    return "The dot selects split. Empty parentheses call it to break the string at whitespace. The equals sign stores the ordered list under words.";
   if (line.startsWith("print"))
     return (
       "Parentheses call print with the value of " +
       line.slice(6, -1) +
-      ". It displays the value and ends the line. Neither variable changes. Printing returns None."
+      ". It displays the value and ends the line. The stored values stay the same. Printing returns None."
     );
   if (line === "text.lower()")
     return "The dot selects lower. The parentheses run it. Python returns “moon”, but without assignment or print that value is discarded in this script.";
@@ -63,7 +66,9 @@ function Trace({ i, log }: { i: number; log: Log }) {
           <code className={n === k ? "active" : ""} key={k}>
             <span>{k + 1}</span>
             {line
-              .split(/("[^"]*"|print|len|lower|upper|strip|replace)/g)
+              .split(
+                /("[^"]*"|print|len|lower|upper|strip|replace|join|split)/g,
+              )
               .map((part, j) => (
                 <b
                   key={j}
@@ -125,7 +130,14 @@ function Trace({ i, log }: { i: number; log: Log }) {
         <label>Variables · previous → current</label>
         {Object.entries(current.values).map(([key, v]) => (
           <pre key={key}>
-            {key} <em>{typeof v === "string" ? "str" : "int"}</em>{" "}
+            {key}{" "}
+            <em>
+              {Array.isArray(v)
+                ? "list"
+                : typeof v === "string"
+                  ? "str"
+                  : "int"}
+            </em>{" "}
             {show((steps[n - 1]?.values as Record<string, unknown>)?.[key]) ??
               "unset"}{" "}
             → {show(v)}
@@ -299,10 +311,8 @@ export function Practice({
     [hint, help] = useState(false);
   const lesson = lessons[i],
     trace = traces[i],
-    name = mode === 3 ? "signal" : "text";
-  const answer = mode
-    ? trace.answers[Number(mode === 3)]
-    : String(trace.prediction);
+    name = mode === 3 ? "signal" : i >= 8 && i <= 11 ? "words" : "text";
+  const answer = mode ? trace.answers[Number(mode === 3)] : trace.prediction;
   const task = ["Prediction", "Repair", "Implementation", "Transfer"] as const;
   function check() {
     const pass = value === answer;
@@ -346,8 +356,10 @@ export function Practice({
         {!mode ? (
           <>
             For <code>{show(trace.prompt)}</code>, what will{" "}
-            {i === 6 ? "the last print" : "print(result)"} display? Enter only
-            the output, without quotes.
+            {i === 6 ? "the last print" : "print(result)"} display?{" "}
+            {Array.isArray(trace.steps.at(-1)?.values.result)
+              ? "Use square brackets, straight single quotes around each item and a space after each comma."
+              : "Enter only the output, without quotes."}
           </>
         ) : (
           <>
@@ -357,7 +369,8 @@ export function Practice({
               : mode === 3
                 ? "A spacecraft receives a message. Write one line."
                 : "Write one line from memory."}{" "}
-            Use <code>{name}</code> to {lesson[5]} in <code>result</code>.
+            {i >= 8 && i <= 11 ? "Assume a nonempty list of strings. " : ""}Use{" "}
+            <code>{name}</code> to {lesson[5]} in <code>result</code>.
           </>
         )}
       </p>
@@ -413,28 +426,43 @@ export function Lab({
   }, [i]);
   return (
     <>
+      <div className="modules">
+        <button aria-pressed={i < 7} onClick={() => go(0)}>
+          01 · Word Laboratory
+        </button>
+        <button aria-pressed={i >= 7} onClick={() => go(7)}>
+          02 · Text Disassembly
+        </button>
+      </div>
       <div className="track">
-        {lessons.map(([x], k) => (
-          <button
-            key={k}
-            aria-current={i === k ? "step" : undefined}
-            onClick={() => go(k)}
-          >
-            <span>{k + 1}</span>
-            {x}
-          </button>
-        ))}
+        {lessons.map(
+          ([x], k) =>
+            i < 7 === k < 7 && (
+              <button
+                key={k}
+                aria-current={i === k ? "step" : undefined}
+                onClick={() => go(k)}
+              >
+                <span>{k < 7 ? k + 1 : k - 6}</span>
+                {x}
+              </button>
+            ),
+        )}
       </div>
       <h2>{lessons[i][1]}</h2>
       <p>{lessons[i][2]}</p>
       <div className="grid">
-        <Experiment i={i} log={log} />
-        <Trace i={i} log={log} />
+        {i >= 7 ? (
+          <Disassembly i={i} observe={() => log("AI observation")} />
+        ) : (
+          <Experiment i={i} log={log} />
+        )}
+        <Trace key={i} i={i} log={log} />
       </div>
-      <Practice i={i} log={log} />
+      <Practice key={i} i={i} log={log} />
       <div className="row">
         <button onClick={() => log("Self-report")}>I understand this</button>
-        {i < 6 && (
+        {i < lessons.length - 1 && (
           <button className="primary" onClick={() => go(i + 1)}>
             Next lesson <ArrowRight />
           </button>

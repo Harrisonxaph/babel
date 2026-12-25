@@ -1,12 +1,13 @@
 # Technology register
 
-Mode refers to the learner’s device. Only the first three entries have working M1 examples. Planned entries are a guide to future choices, with no model files or inference in this build.
+Mode refers to the learner’s device. The first four entries have working examples through M2. Planned entries are a guide to future choices, with no model files or inference in this build.
 
 |Technology and mode|Purpose and data path|Comparison and limitation|
 |---|---|---|
 |Python 3.12 · authoring and recorded playback|General programming language. Assign text to names. len maps a string to an integer. print sends values to output and returns None.|Reproducible scripts explain operations a manual edit would hide. Playback has fixed inputs.|
-|Python str · recorded|Built-in text tools. lower and upper change case, strip removes outer whitespace, replace swaps literal matches. Strings go in and string values come back.|Faster to express than manual character handling. Cannot understand meaning. M2 will add split from string to list and join from strings to string.|
-|JavaScript · live|Browser operations transform edited strings into a number or string immediately.|No Python download. Unicode versions may differ. Limited to seven preview rules.|
+|Python str · recorded|Built-in text tools. lower and upper change case, strip removes outer whitespace, replace swaps literal matches. Strings go in and string values come back.|Faster to express than manual character handling. Cannot understand meaning. M2 adds split from string to list and join from strings to string.|
+|JavaScript · live|Browser operations transform edited strings into a number or string immediately.|No Python download. Unicode versions may differ. Fixed previews only.|
+|Intl.Segmenter · live when supported|The browser uses English word boundaries to turn a string into segments. The comparison hides whitespace.|Separates more punctuation than the explicit ! rule. Can divide names and varies by locale and browser. No trained model runs.|
 |collections.Counter · planned|Standard-library counter turns items into a mapping from item to count.|Replaces a manual counting loop. Depends on token quality.|
 |re · planned|Python regular expressions turn a pattern and text into matches with positions.|More flexible than literal replacement. Ambiguity and expensive patterns need care.|
 |Pandas · planned|Table library turns records into DataFrames and text columns into derived columns.|Convenient over row loops. Memory and missing values need explicit handling.|

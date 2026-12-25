@@ -165,16 +165,31 @@ function App() {
           })}
         </nav>
         <footer>
-          <label>Word Laboratory</label>
-          <progress max={7} value={done} aria-label="Recordings completed" />
-          <p>{done} of 7 recordings completed</p>Build 03 · Catalogue 17
+          <label>Language Laboratory</label>
+          <progress
+            max={lessons.length}
+            value={done}
+            aria-label="Recordings completed"
+          />
+          <p>
+            {done} of {lessons.length} recordings completed
+          </p>
+          Build 03 · Catalogue 17
         </footer>
       </aside>
       <main inert={menu}>
         <div className="hero">
           <Wave />
-          <label>MODULE 01 / NLP FOUNDATIONS</label>
-          <h1>{page <= 1 ? "Word Laboratory" : names[page]}</h1>
+          <label>
+            MODULE {i >= 7 && page !== 0 ? "02" : "01"} / NLP FOUNDATIONS
+          </label>
+          <h1>
+            {page <= 1
+              ? page === 1 && i >= 7
+                ? "Text Disassembly"
+                : "Word Laboratory"
+              : names[page]}
+          </h1>
         </div>
         {page === 0 && (
           <>
@@ -203,11 +218,12 @@ function App() {
             </p>
           </>
         )}
-        {page === 1 && <Lab key={i} i={i} log={log} go={go} />}
+        {page === 1 && <Lab key={Math.min(i, 7)} i={i} log={log} go={go} />}
         {[2, 5].includes(page) && (
           <>
-            <label>Practise a lesson</label>
+            <label htmlFor="lesson">Practise a lesson</label>
             <select
+              id="lesson"
               value={i}
               onChange={(e) => update({ ...p, lesson: +e.target.value })}
             >
