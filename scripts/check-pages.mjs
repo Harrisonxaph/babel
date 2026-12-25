@@ -47,9 +47,14 @@ for (const [engine, executablePath] of [
         .evaluate((icon) => icon.href),
       new URL("icons/apple-touch-icon.png", url).href,
     );
-    const manifest = await (
-      await page.request.get(new URL("manifest.webmanifest", url).href)
-    ).json();
+    const manifest = await page.evaluate(async () => {
+      const link = document.querySelector('link[rel="manifest"]');
+      if (!link) throw new Error("Missing application manifest");
+      const response = await fetch(link.href);
+      if (!response.ok)
+        throw new Error("Application manifest returned " + response.status);
+      return response.json();
+    });
     assert.equal(new URL(manifest.start_url, url).href, url.href);
     assert.equal(new URL(manifest.scope, url).href, url.href);
     assert(
