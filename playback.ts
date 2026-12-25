@@ -1,3 +1,4 @@
+import transformerLessons from "./transformer_lessons.json" with { type: "json" };
 import meaningFixtures from "./meaning_fixtures.json" with { type: "json" };
 import entityFixtures from "./entity_fixtures.json" with { type: "json" };
 import classifierLessons from "./classifier_lessons.json" with { type: "json" };
@@ -20,6 +21,7 @@ export function recording(
   i: number,
   example = 0,
 ): { steps: Step[]; lines: string[] } {
+  if (i >= 61) return transformerLessons[i - 61];
   if (i >= 54) return meaningFixtures.lessons[i - 54];
   if (i >= 47) return entityFixtures.lessons[i - 47].examples[example];
   if (i >= 40) return classifierLessons[i - 40];
@@ -82,6 +84,7 @@ export function reasoning(i: number, step: Step, next?: Step) {
 }
 
 export function practiceFor(i: number) {
+  if (i >= 61) return transformerLessons[i - 61];
   if (i >= 54) return meaningFixtures.lessons[i - 54];
   if (i >= 47) return entityFixtures.lessons[i - 47];
   if (i >= 40) return classifierLessons[i - 40];

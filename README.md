@@ -1,5 +1,5 @@
 # Babel · AI Engineering Academy
-Build 03 · Catalogue 17 · M0–M9
+Build 03 · Catalogue 17 · M0–M10
 
 A local-first introduction to how programs handle human language. Edit a sentence, compare the result, then replay a recorded CPython script. Try writing a line from memory in Python Workshop.
 
@@ -102,3 +102,11 @@ Open **09 · Meaning Laboratory** and inspect coordinates from a recorded senten
 The browser computes scores from bundled MiniLM vectors and supports editable word-count experiments. The optional Python authoring setup regenerates the recorded embeddings. [Model and regeneration instructions](TESTING.md)
 
 [Phone](docs/m9-375.png) · [Tablet](docs/m9-820.png) · [Desktop](docs/m9-1440.png)
+
+## Transformer Explorer
+
+Open **10 · Transformer Explorer**. Start with the subwords in “robodog” and look up their token IDs. Compare the input and final states of “bank” in two contexts. In Attention, choose a layer, head and token pair. In Probabilities, change one recorded logit and watch the distribution re-normalise.
+
+The browser uses recorded output from a small pretrained BERT masked-language model. The Intervention lesson compares two recorded runs of the same prompt, with one attention head removed for the second run. [Optional authoring setup](TESTING.md)
+
+[Phone](docs/m10-375.png) · [Tablet](docs/m10-820.png) · [Desktop](docs/m10-1440.png)

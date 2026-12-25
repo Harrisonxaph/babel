@@ -189,7 +189,8 @@ function App() {
         <div className="hero">
           <Wave />
           <label>
-            MODULE 0{modules.indexOf(currentModule) + 1} / NLP FOUNDATIONS
+            MODULE {String(modules.indexOf(currentModule) + 1).padStart(2, "0")}{" "}
+            / NLP FOUNDATIONS
           </label>
           <h1>{page <= 1 ? currentModule.title : names[page]}</h1>
         </div>
@@ -401,7 +402,18 @@ function App() {
               Similarity comparisons reported ·{" "}
               {
                 events.filter(
-                  (e) => e.kind === "AI observation" && e.lesson >= 54,
+                  (e) =>
+                    e.kind === "AI observation" &&
+                    e.lesson >= 54 &&
+                    e.lesson < 61,
+                ).length
+              }
+            </p>
+            <p>
+              Transformer output checks reported ·{" "}
+              {
+                events.filter(
+                  (e) => e.kind === "AI observation" && e.lesson >= 61,
                 ).length
               }
             </p>

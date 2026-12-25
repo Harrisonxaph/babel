@@ -1181,3 +1181,90 @@ label select {
 .meaning-shared {
   margin: 12px 0 6px;
 }
+
+.transformer-lab select {
+  max-width: 100%;
+}
+.transformer-switch {
+  margin: 10px 0;
+}
+.transformer-coordinate {
+  justify-content: flex-start;
+}
+.transformer-controls {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(112px, 1fr);
+  gap: 7px;
+  align-items: center;
+}
+.transformer-controls label {
+  margin: 0;
+}
+.attention-scroll {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.attention-scroll:focus-visible {
+  outline: 2px solid var(--c);
+}
+.attention-matrix {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.attention-matrix caption {
+  text-align: left;
+  padding: 8px;
+  color: var(--quiet);
+}
+.attention-matrix td,
+.attention-matrix th {
+  border-radius: 4px;
+  padding: 5px;
+  min-width: 56px;
+  white-space: nowrap;
+}
+.attention-matrix th {
+  background: #202a41;
+}
+.attention-matrix th[scope="row"],
+.attention-matrix thead th:first-child {
+  position: sticky;
+  left: 0;
+}
+.attention-matrix th small {
+  justify-content: center;
+}
+.attention-matrix .query-cell {
+  box-shadow: inset 0 -1px 0 #b3a5f4;
+}
+.attention-matrix .selected-cell {
+  outline: 2px solid var(--c);
+  outline-offset: -2px;
+}
+.transformer-results {
+  padding-left: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.transformer-results li {
+  border-bottom: 1px solid var(--edge);
+  padding: 8px 4px;
+}
+.transformer-results li span {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.85rem;
+  color: var(--quiet);
+}
+.transformer-results li > strong:last-child {
+  float: right;
+  color: #a9eada;
+}
+#logit-boost {
+  accent-color: #a2e7dc;
+}

@@ -25,3 +25,6 @@
 
 16. Use actual MiniLM embeddings on three fixed sets to demonstrate paraphrases, negation and instruction order. Include recorded cases where embeddings improve on word overlap and where both methods favor an incorrect reading. Treat cosine as a comparative score. Keep live editing in the explicit word-count comparison.
 17. Keep heavy authoring dependencies and model files optional. Standard fixture generation and core tests require no MiniLM download. A separate opt-in command records local CPU inference and a separate test verifies the generated embeddings numerically.
+
+18. Use Google’s two-layer pretrained BERT checkpoint to expose real WordPiece IDs, token states and masked-token probabilities at teaching scale. Record all heads for the curated prompts. Keep numeric snapshots separate from checkpoint files and load them with the inspector.
+19. Quantify the rest of the vocabulary as a single log-sum-exp so the softmax experiment preserves probability mass. Record a one-head intervention with a fixed prompt to distinguish attention visualisation from changing model computation.
